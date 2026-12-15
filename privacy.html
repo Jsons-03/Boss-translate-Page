@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · Boss翻译助手</title>
+<meta name="description" content="Boss翻译助手浏览器扩展的隐私政策：处理哪些数据、交给谁、保存多久、如何删除。">
+<style>
+  :root{
+    --green:#059669; --green-d:#047857; --green-soft:#ecfdf5;
+    --ink:#0f172a; --ink2:#475569; --line:#e5e7eb; --bg:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--green-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,#10b981,#047857);color:#fff;padding:14px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  .logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:800;font-size:18px}
+  header b{font-size:17px}
+  header nav{margin-left:auto;font-size:14px}
+  header nav a{color:rgba(255,255,255,.92)}
+  main{padding:36px 0 20px}
+  h1{font-size:28px;margin:0 0 8px;letter-spacing:-.3px}
+  .meta{color:var(--ink2);font-size:14px;margin:0 0 26px}
+  .lead{background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);
+    border-radius:10px;padding:16px 18px;font-size:15px;margin:0 0 30px}
+  .toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 32px;
+    font-size:14.5px;columns:2;column-gap:28px}
+  .toc a{display:block;padding:3px 0}
+  h2{font-size:19px;margin:34px 0 10px;padding-top:10px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:0}
+  h3{font-size:15.5px;margin:20px 0 6px}
+  p,li{font-size:15px;color:#1e293b}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;font-size:14px;margin:14px 0}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f1f5f9;font-size:13px;color:var(--ink2);font-weight:650}
+  tr:last-child td{border-bottom:0}
+  code{background:#f1f5f9;border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .strong{background:var(--green-soft);border:1px solid #a7f3d0;border-radius:10px;
+    padding:12px 16px;font-size:14.5px;color:#065f46;margin:16px 0}
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 44px;font-size:13px;color:var(--ink2)}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
+  @media (max-width:680px){ .toc{columns:1} h1{font-size:23px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">译</div>
+    <b>Boss翻译助手</b>
+    <nav><a href="index.html">返回首页</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>隐私政策</h1>
+  <p class="meta">最后更新：2026 年 12 月 15 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.14.0 及以后</p>
+
+  <div class="lead">
+    本扩展<strong>没有账号体系，不收集浏览历史，不投放广告，不出售任何数据</strong>。它只做一件事：把你<strong>主动在输入框里触发翻译的那段文字</strong>，发给你自己选定（或订阅）的翻译接口，再把译文写回输入框。API Key、授权码、偏好设置只存在你本机的浏览器存储里。
+  </div>
+
+  <div class="toc">
+    <a href="#data">一、我们处理哪些数据</a>
+    <a href="#who">二、数据交给谁</a>
+    <a href="#keep">三、保存多久</a>
+    <a href="#control">四、你的控制权</a>
+    <a href="#perm">五、权限与用途对照</a>
+    <a href="#security">六、安全措施</a>
+    <a href="#child">七、儿童</a>
+    <a href="#update">八、政策更新</a>
+    <a href="#contact">九、联系我们</a>
+    <a href="#en">English Summary</a>
+  </div>
+
+  <h2 id="data">一、我们处理哪些数据</h2>
+  <table>
+    <thead><tr><th>数据类别</th><th>具体内容</th><th>何时产生</th><th>存放位置</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>待翻译文本</td>
+        <td>你在输入框中触发翻译的那一段原文</td>
+        <td>你按空格 / 快捷键 / 后缀 / 点浮层按钮时</td>
+        <td>默认不落地；开启「翻译缓存」时存本机</td>
+        <td>发送给你选定的翻译接口以生成译文</td>
+      </tr>
+      <tr>
+        <td>接口凭据</td>
+        <td>你填写的 API Key、Secret Key、Base URL、Model 名</td>
+        <td>你主动填写并保存时</td>
+        <td>仅存于 <code>chrome.storage.sync</code></td>
+        <td>调用你选择的翻译接口</td>
+      </tr>
+      <tr>
+        <td>偏好设置</td>
+        <td>源/目标语言、语气、呈现方式、触发方式、快捷键、缓存开关</td>
+        <td>你保存设置时</td>
+        <td><code>chrome.storage.sync</code></td>
+        <td>让扩展按你的习惯工作</td>
+      </tr>
+      <tr>
+        <td>授权信息</td>
+        <td>离线激活码、由码解出的序列号/档位/到期日、本机设备码（随机安装 ID 的哈希，不含硬件指纹）</td>
+        <td>你激活或已激活时</td>
+        <td><code>chrome.storage.local</code> + <code>sync</code></td>
+        <td>判断是否解锁 Pro 语言</td>
+      </tr>
+      <tr>
+        <td>订阅用量</td>
+        <td>订阅码、本月已用字符数、设备绑定数</td>
+        <td>使用「订阅服务」作为接口时</td>
+        <td>订阅中转服务（Cloudflare Workers + D1）保存，本机只存展示镜像</td>
+        <td>计量额度、设备数限制、续费提醒</td>
+      </tr>
+      <tr>
+        <td>诊断结果</td>
+        <td>当前页面输入框的标签名、是否 contenteditable、框架类型等结构信息</td>
+        <td>你<strong>手动点击</strong>「诊断当前输入框」时</td>
+        <td>只在弹窗里显示，不上传</td>
+        <td>帮你排查「为什么不触发」</td>
+      </tr>
+      <tr>
+        <td>更新检查</td>
+        <td>扩展版本号</td>
+        <td>每 6 小时一次 / 你点「立即检查」</td>
+        <td>只发出版本号，服务器返回最新版本信息</td>
+        <td>提示有新版本</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="strong">
+    我们<strong>不会</strong>处理：姓名、手机号、身份证件、精确地理位置、通讯录、浏览历史、剪贴板内容（除非你点「粘贴」读取激活码）、键盘记录、页面截图。
+  </div>
+
+  <h2 id="who">二、数据交给谁</h2>
+  <p>译文生成必须调用第三方翻译 / 大模型接口。<strong>具体发给谁，由你在设置页选择的服务商决定</strong>，本扩展不转售、不代理你的文本。</p>
+  <table>
+    <thead><tr><th>你选择的接口</th><th>数据接收方</th><th>对方隐私政策</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek</td><td>深度求索（DeepSeek 开放平台）</td><td><a href="https://platform.deepseek.com/" rel="noopener nofollow">platform.deepseek.com</a></td></tr>
+      <tr><td>DeepL</td><td>DeepL SE（德国）</td><td><a href="https://www.deepl.com/privacy" rel="noopener nofollow">deepl.com/privacy</a></td></tr>
+      <tr><td>百度千帆 ERNIE</td><td>北京百度网讯科技有限公司</td><td><a href="https://cloud.baidu.com/doc/Agreements/s/1k38zzhhl" rel="noopener nofollow">cloud.baidu.com</a></td></tr>
+      <tr><td>OpenAI</td><td>OpenAI, L.L.C.</td><td><a href="https://openai.com/policies/privacy-policy" rel="noopener nofollow">openai.com/policies</a></td></tr>
+      <tr><td>自定义网关</td><td>你自行填写的服务地址（你或你的服务商）</td><td>由你填写的服务方决定</td></tr>
+      <tr><td>订阅服务（本产品自带）</td><td>本产品的订阅中转服务（Cloudflare Workers，节点位于 Cloudflare 全球网络），上游模型为 DeepSeek</td><td>本政策适用；上游见上一行</td></tr>
+    </tbody>
+  </table>
+  <p>发送内容仅包含：<strong>待翻译原文 + 语言方向 + 语气要求 + 系统提示词</strong>。不发送你的身份信息、页面 URL、Cookie 或账号。</p>
+  <p>除上述情形外，我们不会向任何第三方共享、出售、出租你的数据，也不会用于广告投放、信用评估或贷款资格判断。</p>
+
+  <h2 id="keep">三、保存多久</h2>
+  <ul>
+    <li><strong>待翻译文本</strong>：默认不保存。开启「翻译缓存」时，原文与译文以哈希键存在本机 <code>chrome.storage.local</code>，可点「清空」随时删除，卸载扩展也会一并删除。</li>
+    <li><strong>API Key / 偏好 / 授权信息</strong>：存于浏览器本地，直到你手动清除或卸载扩展。</li>
+    <li><strong>订阅用量</strong>：订阅有效期内保存月度字符计数；到期后最长保留 12 个月用于对账与续费，之后删除或匿名化。</li>
+  </ul>
+
+  <h2 id="control">四、你的控制权</h2>
+  <ol>
+    <li><strong>随时查看 / 修改</strong>：设置页所有字段可见可改。</li>
+    <li><strong>随时删除</strong>：「清空缓存」删除翻译记录；「解除本机」解绑激活码；浏览器扩展管理页「移除」清空全部本地数据。</li>
+    <li><strong>不授权也能用</strong>：除 <code>raw.githubusercontent.com</code>（仅查版本号）外，所有翻译接口域名都是运行时按需申请的可选权限。</li>
+    <li><strong>不想联网就不联网</strong>：不触发翻译时，扩展不发起任何翻译请求。</li>
+  </ol>
+
+  <h2 id="perm">五、权限与用途对照</h2>
+  <table>
+    <thead><tr><th>权限</th><th>为什么需要</th></tr></thead>
+    <tbody>
+      <tr><td><code>storage</code></td><td>保存 API Key、语言与语气偏好、授权与订阅镜像</td></tr>
+      <tr><td><code>activeTab</code></td><td>你点扩展图标时，才临时获得当前标签页的操作权（诊断用）</td></tr>
+      <tr><td><code>scripting</code></td><td>诊断按钮需要在当前页读取输入框结构（注入本地函数，不加载远程代码）</td></tr>
+      <tr><td><code>alarms</code></td><td>每 6 小时检查一次新版本</td></tr>
+      <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>读取版本清单 <code>update.json</code>，仅 GET，不含你的任何内容</td></tr>
+      <tr><td><code>optional_host_permissions: https://*/*</code></td><td>你选择的翻译接口域名在保存设置时按需申请，可随时在 Chrome 权限页撤销</td></tr>
+      <tr><td>内容脚本 <code>&lt;all_urls&gt;</code> + <code>all_frames</code></td><td>核心功能：任何网站的输入框（含 WhatsApp Web 等 iframe 内聊天框）都能按空格翻译。脚本本地运行，不读取页面内容，除非你在输入框里触发翻译</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="security">六、安全措施</h2>
+  <ul>
+    <li>全站 HTTPS；扩展不做任何远程代码加载（无 <code>eval</code>、无远程脚本、无 CDN 依赖）。</li>
+    <li>内容安全策略：<code>script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'</code>。</li>
+    <li>API Key 仅存本机，弹窗内默认掩码显示；订阅中转服务只校验签名与额度，不记录你的 Key。</li>
+    <li>离线激活码使用 Ed25519 签名；设备码为本机随机 ID 的哈希，不含硬件序列号。</li>
+  </ul>
+
+  <h2 id="child">七、儿童</h2>
+  <p>本扩展面向商务与日常办公场景，不面向 13 岁以下儿童，也不会有意收集儿童数据。</p>
+
+  <h2 id="update">八、政策更新</h2>
+  <p>政策有实质变更时，会在扩展更新说明与本页面同时标注版本与日期。继续使用即视为接受更新后的政策。</p>
+
+  <h2 id="contact">九、联系我们</h2>
+  <p>与数据相关的请求（查询、删除、投诉）请发送至 <a href="mailto:support@example.com">support@example.com</a>，我们会在 7 个工作日内回复。</p>
+
+  <h2 id="en">English Summary</h2>
+  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; the only automatic network call is a version check to <code>raw.githubusercontent.com</code> (no user content). Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Boss翻译助手</span>
+    <a href="index.html">购买与激活</a>
+    <span>联系：<a href="mailto:support@example.com">support@example.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
