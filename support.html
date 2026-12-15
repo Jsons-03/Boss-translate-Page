@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术支持 · Boss翻译助手</title>
+<meta name="description" content="Boss翻译助手技术支持页面：联系方式、激活与续费、常见故障排查、退款与发票说明。">
+<style>
+  :root{
+    --green:#059669; --green-d:#047857; --green-soft:#ecfdf5;
+    --ink:#0f172a; --ink2:#475569; --line:#e5e7eb; --bg:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--green-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,#10b981,#047857);color:#fff;padding:14px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  .logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:800;font-size:18px}
+  header b{font-size:17px;letter-spacing:.2px}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+  header nav a{color:rgba(255,255,255,.9)}
+  main{padding:34px 0 56px}
+  h1{font-size:28px;margin:0 0 8px;letter-spacing:-.3px}
+  .lead{color:var(--ink2);font-size:15px;margin:0 0 26px}
+  h2{font-size:20px;margin:34px 0 10px;letter-spacing:-.2px}
+  p{margin:0 0 12px;font-size:15px;color:var(--ink2)}
+  .contact{background:#fff;border:1px solid var(--line);border-left:3px solid var(--green);
+    border-radius:12px;padding:18px 20px;margin:0 0 8px}
+  .contact dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:8px 14px;font-size:15px}
+  .contact dt{color:#94a3b8}
+  .contact dd{margin:0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;word-break:break-all}
+  .faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 20px;margin:0 0 16px}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details:last-child{border-bottom:0}
+  details summary{cursor:pointer;font-weight:650;font-size:15px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋ ";color:var(--green);font-weight:800}
+  details[open] summary::before{content:"－ "}
+  details p{margin:10px 0 0;font-size:14.5px}
+  ul{margin:0 0 12px;padding-left:20px;font-size:15px;color:var(--ink2)}
+  li{margin:4px 0}
+  .note{background:var(--green-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;
+    font-size:14px;color:#065f46;margin:16px 0}
+  code{background:#f1f5f9;border-radius:5px;padding:1px 6px;font-size:13.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13.5px;color:var(--ink2)}
+  footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+  @media (max-width:640px){
+    .contact dl{grid-template-columns:1fr;gap:2px}
+    .contact dt{margin-top:8px}
+    h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">译</div>
+    <b>Boss翻译助手</b>
+    <nav>
+      <a href="./">购买与激活</a>
+      <a href="privacy.html">隐私政策</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>技术支持</h1>
+  <p class="lead">Chrome / Edge 扩展「Boss翻译助手」的帮助页。先看下面的常见问题，多数情况能自己解决；解决不了再发邮件。</p>
+
+  <div class="contact">
+    <dl>
+      <dt>支持邮箱</dt>
+      <dd><a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></dd>
+      <dt>回复时间</dt>
+      <dd style="font-family:inherit">工作日 24 小时内，周末可能延到周一</dd>
+      <dt>问题反馈</dt>
+      <dd><a href="https://github.com/Jsons-03/Boss-translate-Page/issues">github.com/Jsons-03/Boss-translate-Page/issues</a></dd>
+      <dt>购买与激活</dt>
+      <dd><a href="./">jsons-03.github.io/Boss-translate-Page</a></dd>
+      <dt>隐私政策</dt>
+      <dd><a href="privacy.html">jsons-03.github.io/Boss-translate-Page/privacy.html</a></dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    发邮件时请一并提供：扩展版本号（设置页底部）、Chrome 版本、出问题的网站地址、你输入的那段文字。有截图更快。
+  </div>
+
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details open>
+      <summary>装了扩展，按空格没反应</summary>
+      <p>依次检查三件事：① 设置页「触发」里「按空格翻译」开关是否打开；② 光标是否真的在网页的<strong>输入框 / 文本框</strong>里（在网页正文上按空格不会触发，这是故意的）；③ 刷新一次当前网页——扩展是在页面加载时注入的，装完不刷新旧标签页不生效。</p>
+    </details>
+    <details>
+      <summary>提示「翻译失败」</summary>
+      <p>先在设置页「接口」里点「测试连接」。能出译文说明接口正常，问题多半在那段文字本身：超过单次长度上限会被拒。免费档建议一次不超过 2,000 字符，订阅档不超过 8,000 字符；长文请分段。仍然失败就把设置页「诊断」里的错误信息复制发我。</p>
+    </details>
+    <details>
+      <summary>翻译很慢或一直转圈</summary>
+      <p>换一个翻译接口试试（接口页可切换 DeepSeek / DeepL / 百度千帆 / 订阅服务）；公司网络若有防火墙，可能拦了对 API 域名的请求，换手机热点验证一下。</p>
+    </details>
+    <details>
+      <summary>订阅码怎么激活？提示无效怎么办</summary>
+      <p>点工具栏的「译」图标 → 上方状态条点「免费版」进「授权」页 → 粘贴 <code>BTK.</code> 开头的码 → 点「激活」。提示「订阅码不存在」多半是少粘了几位或多带了空格；提示「已绑定其它设备」说明设备名额用完了，发邮件给我清空旧绑定，码不变。</p>
+    </details>
+    <details>
+      <summary>换电脑了，订阅码还能用吗</summary>
+      <p>能。在新电脑用同一枚码激活一次即可，占一个设备名额（基础档 1 台、Pro 档 3 台）。名额满了发邮件清空旧绑定，码本身不变。</p>
+    </details>
+    <details>
+      <summary>到期了会怎样？会自动扣钱吗</summary>
+      <p>不会。这套订阅<strong>没有自动续费，也没有绑定任何支付方式</strong>，不可能自动扣款。到期后自动回到免费档（英/西 + 外语译中），已翻译的内容不受影响。</p>
+    </details>
+    <details>
+      <summary>能不能用我自己的 API Key</summary>
+      <p>可以，而且不花订阅费。设置页「接口」里选 DeepSeek / DeepL / 百度千帆 / OpenAI / 自定义网关，填入自己的 Key 即可，Key 只存在你本机的浏览器存储里，不会上传到我这。</p>
+    </details>
+    <details>
+      <summary>Edge 能用吗？手机能用吗</summary>
+      <p>Edge 与 Chrome 同内核，装法一样。手机浏览器不支持扩展，目前只做桌面端。</p>
+    </details>
+    <details>
+      <summary>我的文字会被保存吗</summary>
+      <p>不保存正文。只有你主动触发翻译的那段文字会发给所选的翻译接口用于生成译文；服务端只记录「用了多少字符」用于额度核算，不记内容。详见<a href="privacy.html">隐私政策</a>。</p>
+    </details>
+  </div>
+
+  <h2>退款与发票</h2>
+  <ul>
+    <li>付款后 <strong>7 天内</strong>且字符用量低于 1 万，可全额退款；已大量使用按剩余天数折算。</li>
+    <li>单笔满 500 元可开电子普通发票，付款时说明即可。</li>
+    <li>退款走原路（微信转账退回原账户），一般 1–3 个工作日到账。</li>
+  </ul>
+
+  <h2>卸载与数据清除</h2>
+  <ul>
+    <li>卸载扩展：Chrome 地址栏输入 <code>chrome://extensions</code> → 找到「Boss翻译助手」→ 点「移除」。</li>
+    <li>卸载即清除本机保存的设置、API Key、订阅码与翻译缓存，不留残余数据。</li>
+    <li>不想卸载但想清数据：设置页最下方「清除翻译缓存」，或在扩展详情页点「清除数据」。</li>
+  </ul>
+
+  <h2>举报与投诉</h2>
+  <p>如果你认为本扩展存在侵权行为、恶意行为或隐私问题，请发邮件到 <a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>，标题写明「投诉」，我会在 3 个工作日内答复；也可以在 Chrome 应用商店的商品页点「举报」提交给 Google 审核团队。</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Boss翻译助手</span>
+    <a href="./">购买与激活</a>
+    <a href="privacy.html">隐私政策</a>
+    <a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
