@@ -40,6 +40,8 @@
     border-radius:10px;overflow:hidden;font-size:14px;margin:14px 0}
   th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
   th{background:#f1f5f9;font-size:13px;color:var(--ink2);font-weight:650}
+  th:first-child,td:first-child{width:92px;white-space:nowrap}
+  @media (max-width:680px){ th:first-child,td:first-child{width:auto;white-space:normal} }
   tr:last-child td{border-bottom:0}
   code{background:#f1f5f9;border:1px solid var(--line);border-radius:4px;padding:1px 5px;
     font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
