@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boss翻译助手 · 购买与激活</title>
+<meta name="description" content="Boss翻译助手：网页输入框里按一下空格，中 ↔ 英/西/法/阿/葡 双向翻译。订阅与激活说明。">
+<style>
+  :root{
+    --green:#059669; --green-d:#047857; --green-soft:#ecfdf5;
+    --ink:#0f172a; --ink2:#475569; --line:#e5e7eb; --bg:#f7f9fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--green-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(135deg,#10b981,#047857);color:#fff;padding:14px 0}
+  header .wrap{display:flex;align-items:center;gap:12px}
+  .logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:800;font-size:18px}
+  header b{font-size:17px;letter-spacing:.2px}
+  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+  header nav a{color:rgba(255,255,255,.9)}
+  .hero{padding:56px 0 40px}
+  .hero h1{font-size:34px;line-height:1.35;margin:0 0 14px;letter-spacing:-.3px}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p{font-size:17px;color:var(--ink2);margin:0 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent}
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green-d);text-decoration:none}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--green);text-decoration:none}
+  .demo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;color:#334155}
+  .demo .out{color:var(--green-d);font-weight:650}
+  .demo .dim{color:#94a3b8}
+  section{padding:34px 0}
+  h2{font-size:22px;margin:0 0 6px;letter-spacing:-.2px}
+  .sub{color:var(--ink2);font-size:14.5px;margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:15.5px}
+  .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;font-size:14.5px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#f1f5f9;font-size:13px;color:var(--ink2);font-weight:650}
+  tr:last-child td{border-bottom:0}
+  td strong{color:var(--green-d)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px 16px 56px;position:relative;font-size:14.5px}
+  .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:24px;height:24px;
+    border-radius:50%;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;
+    font-weight:700;font-size:13px}
+  .steps b{display:block;margin-bottom:2px}
+  .steps span{color:var(--ink2)}
+  .pay{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .qr{width:220px;height:220px;border:1px dashed #cbd5e1;border-radius:12px;background:#fafafa;
+    display:grid;place-items:center;text-align:center;color:#94a3b8;font-size:13px;line-height:1.6;padding:14px}
+  .pay h3{margin:0 0 8px;font-size:16px}
+  .pay p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+  .pay ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:650;font-size:14.5px}
+  details p{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+  footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;font-size:13px;color:var(--ink2)}
+  footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .note{background:var(--green-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;
+    font-size:13.5px;color:#065f46;margin-top:16px}
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .pay{grid-template-columns:1fr}
+    .hero h1{font-size:26px}
+    header nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">译</div>
+    <b>Boss翻译助手</b>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#pricing">档位</a>
+      <a href="#how">购买</a>
+      <a href="privacy.html">隐私政策</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>在网页输入框里，<br><em>按一下空格</em>就把中文变成客户的语言</h1>
+  <p>中 ↔ 英 / 西 / 法 / 阿 / 葡 双向翻译，译文在上、原文在下；WhatsApp Web、邮箱、CRM 后台都能用。装 Chrome / Edge 扩展即用，不改变你现有的打字习惯。</p>
+  <div class="cta">
+    <a class="btn primary" href="#how">如何购买与激活</a>
+    <a class="btn ghost" href="#pricing">查看档位</a>
+  </div>
+
+  <div class="demo">
+    <div class="dim">你输入：</div>
+    <div>这批货下周能发吗？<span class="out">␣</span></div>
+    <div class="dim" style="margin-top:8px">写回输入框（译文在上、原文在下）：</div>
+    <div class="out">Can this batch be shipped next week?</div>
+    <div style="color:#94a3b8">这批货下周能发吗？</div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>为跨境沟通做的三个细节</h2>
+    <p class="sub">不是把整页网页翻一遍，而是只翻你要发出去的那一段。</p>
+    <div class="grid">
+      <div class="card">
+        <h3>① 空格即翻译，双向</h3>
+        <p>中文按空格翻成目标语言；客户发来的英语、西语、法语、阿语、葡语，粘进来按空格译成中文。语种自动识别，判不准交给模型，不硬猜。</p>
+      </div>
+      <div class="card">
+        <h3>② 译文在上，原文在下</h3>
+        <p>发出去之前能对照检查，确认无误点「只留译文」抹掉原文；5 秒内 Ctrl+Z 或点「还原」都能回到原文。</p>
+      </div>
+      <div class="card">
+        <h3>③ 语气可切，阿语 RTL</h3>
+        <p>商务正式 / 自然日常两种语气切换；阿拉伯语自动设 RTL 方向，混排不乱；葡语按巴西用法，汉语只用简体。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>档位与额度</h2>
+    <p class="sub">额度按「送去翻译的字符数」计算，每月 1 号重置。免费档无需付费、无需注册。</p>
+    <table>
+      <thead>
+        <tr><th>档位</th><th>语言</th><th>每月额度</th><th>可绑设备</th><th>适合</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>免费</strong></td>
+          <td>英语、西班牙语 + 任何外语译成汉语</td>
+          <td>不限次数</td>
+          <td>本机</td>
+          <td>偶尔回几句英文邮件</td>
+        </tr>
+        <tr>
+          <td><strong>基础档</strong></td>
+          <td>英 / 西 / 法 / 阿 / 葡 / 汉（六语）</td>
+          <td>50 万字符 / 月</td>
+          <td>1 台</td>
+          <td>每天几十条消息的日常跟进</td>
+        </tr>
+        <tr>
+          <td><strong>Pro 档</strong></td>
+          <td>英 / 西 / 法 / 阿 / 葡 / 汉（六语）</td>
+          <td>200 万字符 / 月</td>
+          <td>3 台</td>
+          <td>多语种市场、多人共用一台电脑</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      价格按档位与时长（月付 / 年付）单独报价。加微信或发邮件告诉我你要的档位，我回具体价格与付款方式，付款后人工发码。
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>购买与激活：四步</h2>
+    <p class="sub">不注册账号、不绑定手机号，一枚码就是一份授权。</p>
+    <ol class="steps">
+      <li><b>联系我，选档位</b><span>微信或邮件说明用途（几台电脑、主要译哪些语种），我给出档位与价格。</span></li>
+      <li><b>付款，收订阅码</b><span>微信转账后，24 小时内发你一串 <code>BTK.</code> 开头的订阅码，一客一码。</span></li>
+      <li><b>粘进扩展激活</b><span>点浏览器工具栏的「译」图标 → 上方状态条点「免费版」进「授权」页 → 把码粘进「激活码」→ 点「激活」，看到「Pro · 剩 N 天」即成功。</span></li>
+      <li><b>接口选「订阅服务」</b><span>切到「接口」页 → 服务商选「订阅服务」→ 点「测试连接」，显示译文就说明通了，之后正常打字按空格即可。</span></li>
+    </ol>
+    <div class="note">
+      换电脑怎么办：把订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件，我帮你清空旧的设备绑定，码不变。
+    </div>
+  </div>
+</section>
+
+<section id="pay">
+  <div class="wrap">
+    <h2>付款方式</h2>
+    <p class="sub">目前只做人工收款与人工发码，没有自动续费，也不会自动扣款。</p>
+    <div class="pay">
+      <div class="qr">
+        微信二维码<br>（把收款码图片命名为 <code>qr-wechat.png</code> 放进 <code>images/</code> 目录，我把这块换成图片）
+      </div>
+      <div>
+        <h3>对公 / 对私都可以</h3>
+        <p>付款前先确认档位与价格，转账备注写上你的<b>微信号或邮箱</b>，方便我对上账。</p>
+        <ul>
+          <li>支持：微信转账</li>
+          <li>发票：单笔满 500 元可开电子普票，提前说明</li>
+          <li>退款：付款后 7 天内且字符用量低于 1 万，可全额退；已大量使用按剩余天数折算</li>
+          <li>到期不续费：自动回到免费档，不扣款、不影响已翻译的内容</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <div style="margin-top:16px">
+      <details>
+        <summary>订阅码会不会被别人看到？</summary>
+        <p>订阅码只在你本机与我的数据库里，扩展不会把它显示在页面上；它只能激活有限台数，泄露了发邮件给我，我可以吊销重发。</p>
+      </details>
+      <details>
+        <summary>翻译的文字会被你们保存吗？</summary>
+        <p>不保存正文。只有「字符数」被计数用于额度核算，账号维度只有一个订阅码，不含你的身份信息。详见 <a href="privacy.html">隐私政策</a>。</p>
+      </details>
+      <details>
+        <summary>能不能用我自己的 API Key？</summary>
+        <p>可以，而且不花这份钱：设置页「接口」里选 DeepSeek / DeepL / 百度千帆 / OpenAI / 自定义网关，填自己的 Key 即可，订阅只解决「不想自己申请 Key」的情况。</p>
+      </details>
+      <details>
+        <summary>支持 Edge 吗？手机上能用吗？</summary>
+        <p>Edge 与 Chrome 同内核，装法一样。手机浏览器不支持扩展，所以目前只做桌面端。</p>
+      </details>
+      <details>
+        <summary>额度用完了会怎样？</summary>
+        <p>当月停止翻译并提示额度不足，下月 1 号自动恢复；也可以随时续费，额度立即叠加、码不变。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Boss翻译助手</span>
+    <a href="privacy.html">隐私政策</a>
+    <span>联系：<a href="mailto:support@example.com">support@example.com</a></span>
+    <span style="margin-left:auto;color:#94a3b8">本站为产品说明页，不含在线支付；付款与发码通过微信人工完成。</span>
+  </div>
+</footer>
+
+</body>
+</html>
