@@ -74,7 +74,23 @@
   footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
   .note{background:var(--green-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;
     font-size:13.5px;color:#065f46;margin-top:16px}
+  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;
+    display:flex;flex-direction:column}
+  .plan.hot{border-color:var(--green);box-shadow:0 8px 26px rgba(5,150,105,.12);position:relative}
+  .plan.hot::after{content:"最受欢迎";position:absolute;top:-11px;right:18px;background:var(--green);
+    color:#fff;font-size:12px;font-weight:650;padding:3px 12px;border-radius:999px}
+  .plan h3{margin:0 0 4px;font-size:18px;letter-spacing:-.2px}
+  .plan .tag{margin:0 0 16px;font-size:13.5px;color:var(--ink2)}
+  .price{font-size:36px;font-weight:800;line-height:1;letter-spacing:-1.2px}
+  .price small{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:0;margin-left:4px}
+  .price-year{margin:9px 0 18px;font-size:13.5px;font-weight:650;color:var(--green-d)}
+  .plan ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:9px;font-size:14px;color:var(--ink2)}
+  .plan li{display:flex;gap:8px;line-height:1.55}
+  .plan li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
+  .plan .btn{margin-top:auto;text-align:center}
   @media (max-width:720px){
+    .plans{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
     .pay{grid-template-columns:1fr}
     .hero h1{font-size:26px}
@@ -138,38 +154,40 @@
 
 <section id="pricing">
   <div class="wrap">
-    <h2>档位与额度</h2>
-    <p class="sub">额度按「送去翻译的字符数」计算，每月 1 号重置。免费档无需付费、无需注册。</p>
-    <table>
-      <thead>
-        <tr><th>档位</th><th>语言</th><th>每月额度</th><th>可绑设备</th><th>适合</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>免费</strong></td>
-          <td>英语、西班牙语 + 任何外语译成汉语</td>
-          <td>不限次数</td>
-          <td>本机</td>
-          <td>偶尔回几句英文邮件</td>
-        </tr>
-        <tr>
-          <td><strong>基础档</strong></td>
-          <td>英 / 西 / 法 / 阿 / 葡 / 汉（六语）</td>
-          <td>50 万字符 / 月</td>
-          <td>1 台</td>
-          <td>每天几十条消息的日常跟进</td>
-        </tr>
-        <tr>
-          <td><strong>Pro 档</strong></td>
-          <td>英 / 西 / 法 / 阿 / 葡 / 汉（六语）</td>
-          <td>200 万字符 / 月</td>
-          <td>3 台</td>
-          <td>多语种市场、多人共用一台电脑</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>档位与价格</h2>
+    <p class="sub">两个档位，明码标价。额度按「送去翻译的字符数」计量，每月 1 号重置；年付按 10 个月计。</p>
+    <div class="plans">
+      <div class="plan hot">
+        <h3>标准版</h3>
+        <p class="tag">每天几十条消息的日常跟进</p>
+        <div class="price">¥29<small>/ 月</small></div>
+        <div class="price-year">年付 ¥288 · 相当于 ¥24 / 月</div>
+        <ul>
+          <li>英语 / 西语 / 法语 / 阿语 / 葡语 ↔ 汉语，六语双向</li>
+          <li>200 万字符 / 月</li>
+          <li>可绑 3 台设备</li>
+          <li>译文在上原文在下、语气切换、术语表</li>
+          <li>微信人工发码，一客一码，无自动续费</li>
+        </ul>
+        <a class="btn primary" href="#pay">选标准版，去付款</a>
+      </div>
+      <div class="plan">
+        <h3>专业版</h3>
+        <p class="tag">多平台并用、每天上百条</p>
+        <div class="price">¥69<small>/ 月</small></div>
+        <div class="price-year">年付 ¥688 · 相当于 ¥57 / 月</div>
+        <ul>
+          <li>六语双向，含标准版全部功能</li>
+          <li>600 万字符 / 月</li>
+          <li>可绑 5 台设备</li>
+          <li>自定义提示词、长段落批量翻译</li>
+          <li>优先技术支持</li>
+        </ul>
+        <a class="btn ghost" href="#pay">选专业版，去付款</a>
+      </div>
+    </div>
     <div class="note">
-      价格按档位与时长（月付 / 年付）单独报价。加微信或发邮件告诉我你要的档位，我回具体价格与付款方式，付款后人工发码。
+      未激活也能用：英语 / 西班牙语互译、以及任何外语译成汉语都不收费；法语、阿拉伯语、葡萄牙语和更高额度需要订阅。额度用尽即暂停翻译，可加购 100 万字符 ¥9.9，付款后立即叠加、码不变。付款 7 天内且用量不足 20% 可全额退款。自带 API Key 的用户也可直接在「接口」页填自己的 Key。
     </div>
   </div>
 </section>
@@ -179,9 +197,9 @@
     <h2>购买与激活：四步</h2>
     <p class="sub">不注册账号、不绑定手机号，一枚码就是一份授权。</p>
     <ol class="steps">
-      <li><b>联系我，选档位</b><span>微信或邮件说明用途（几台电脑、主要译哪些语种），我给出档位与价格。</span></li>
-      <li><b>付款，收订阅码</b><span>微信转账后，24 小时内发你一串 <code>BTK.</code> 开头的订阅码，一客一码。</span></li>
-      <li><b>粘进扩展激活</b><span>点浏览器工具栏的「译」图标 → 上方状态条点「免费版」进「授权」页 → 把码粘进「激活码」→ 点「激活」，看到「Pro · 剩 N 天」即成功。</span></li>
+      <li><b>选档位，直接付款</b><span>标准版 ¥29 / 月、专业版 ¥69 / 月；年付 ¥288 / ¥688。金额按上方价目表，不用先问价。</span></li>
+      <li><b>转账后发码</b><span>备注写清「标准版年付」这样的档位，我核对到账后 24 小时内发你一串 <code>BTK.</code> 开头的订阅码，一客一码。</span></li>
+      <li><b>粘进扩展激活</b><span>点浏览器工具栏的「译」图标 → 点上方状态条进「授权」页 → 把码粘进「激活码」→ 点「激活」，看到「Pro · 剩 N 天」即成功。</span></li>
       <li><b>接口选「订阅服务」</b><span>切到「接口」页 → 服务商选「订阅服务」→ 点「测试连接」，显示译文就说明通了，之后正常打字按空格即可。</span></li>
     </ol>
     <div class="note">
@@ -201,12 +219,13 @@
       </div>
       <div>
         <h3>对公 / 对私都可以</h3>
-        <p>付款前先确认档位与价格，转账备注写上你的<b>微信号或邮箱</b>，方便我对上账。</p>
+        <p>金额按上方价目表，转账备注写清<b>档位 + 你的微信号或邮箱</b>，方便我对账发码。</p>
         <ul>
           <li>支持：微信转账</li>
+          <li>价格：标准版 ¥29 / 月、¥288 / 年；专业版 ¥69 / 月、¥688 / 年；加购 100 万字符 ¥9.9</li>
           <li>发票：单笔满 500 元可开电子普票，提前说明</li>
-          <li>退款：付款后 7 天内且字符用量低于 1 万，可全额退；已大量使用按剩余天数折算</li>
-          <li>到期不续费：自动回到免费档，不扣款、不影响已翻译的内容</li>
+          <li>退款：付款后 7 天内且字符用量不足 20%，全额退；超出按剩余天数折算</li>
+          <li>到期不续费：翻译暂停，订阅码与设置全部保留，续费后立即恢复，不扣款、不自动续费</li>
         </ul>
       </div>
     </div>
