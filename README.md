@@ -1,0 +1,35 @@
+# Boss-translate-Page
+
+「Boss翻译助手」浏览器扩展的产品说明页与隐私政策页，纯静态、无依赖、无外链资源，可直接用 GitHub Pages 托管。
+
+## 页面
+
+| 文件 | 用途 | 上线后地址 |
+| --- | --- | --- |
+| `index.html` | 购买与激活说明（档位、流程、付款、常见问题） | `https://<用户名>.github.io/Boss-translate-Page/` |
+| `privacy.html` | 隐私政策（Chrome 应用商店「隐私政策」字段要求） | `https://<用户名>.github.io/Boss-translate-Page/privacy.html` |
+
+## 需要你替换的三处占位
+
+1. **微信二维码**：把收款码图片命名为 `qr-wechat.png` 放进 `images/` 目录，再把 `index.html` 里
+   `<div class="qr">…</div>` 整块换成 `<img src="images/qr-wechat.png" alt="微信二维码" style="width:220px;height:220px;border-radius:12px">`。
+2. **联系邮箱**：两页里的 `support@example.com` 全部换成你的真实邮箱。
+3. **价格**：`index.html` 的「档位与额度」表下方有一句「价格按档位与时长单独报价」，如果要公开明码标价，直接在那张表里加一列「价格」填数字。
+
+## 本地预览
+
+双击 `index.html` 即可，或在该目录执行：
+
+```powershell
+python -m http.server 8080      # 然后浏览器打开 http://localhost:8080
+```
+
+## 部署
+
+仓库 Settings → Pages → Source 选 `Deploy from a branch` → 分支 `main`、目录 `/ (root)` → Save。1–2 分钟后生效。
+
+## 注意
+
+- 本仓库必须**公开**（私有仓库开 Pages 需付费）。
+- 页面内不要放 API Key、私钥、签发台账等任何机密。
+- 本站不含在线支付，付款与发码均为人工完成，符合 Chrome 应用商店对站外付费的披露要求。
