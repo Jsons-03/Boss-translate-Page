@@ -61,8 +61,9 @@
   .steps span{color:var(--ink2)}
   .pay{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;
     background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-  .qr{width:220px;height:220px;border:1px dashed #cbd5e1;border-radius:12px;background:#fafafa;
-    display:grid;place-items:center;text-align:center;color:#94a3b8;font-size:13px;line-height:1.6;padding:14px}
+  .qr{width:220px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .qr img{width:100%;height:auto;display:block}
+  .qr-cap{font-size:12.5px;color:var(--ink2);margin-top:8px;text-align:center;line-height:1.5}
   .pay h3{margin:0 0 8px;font-size:16px}
   .pay p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
   .pay ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
@@ -193,8 +194,9 @@
     <h2>付款方式</h2>
     <p class="sub">目前只做人工收款与人工发码，没有自动续费，也不会自动扣款。</p>
     <div class="pay">
-      <div class="qr">
-        微信二维码<br>（把收款码图片命名为 <code>qr-wechat.png</code> 放进 <code>images/</code> 目录，我把这块换成图片）
+      <div>
+        <div class="qr"><img src="images/qr-wechat.png" alt="微信收款码 Jason"></div>
+        <div class="qr-cap">微信扫码付款<br>备注写你的微信号或邮箱</div>
       </div>
       <div>
         <h3>对公 / 对私都可以</h3>
