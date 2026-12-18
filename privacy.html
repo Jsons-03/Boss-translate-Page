@@ -64,7 +64,7 @@
 
 <main class="wrap">
   <h1>隐私政策</h1>
-  <p class="meta">最后更新：2026 年 12 月 15 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.14.0 及以后</p>
+  <p class="meta">最后更新：2026 年 12 月 18 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.17.0 及以后</p>
 
   <div class="lead">
     本扩展<strong>没有账号体系，不收集浏览历史，不投放广告，不出售任何数据</strong>。它只做一件事：把你<strong>主动在输入框里触发翻译的那段文字</strong>，发给你自己选定（或订阅）的翻译接口，再把译文写回输入框。API Key、授权码、偏好设置只存在你本机的浏览器存储里。
@@ -123,6 +123,13 @@
         <td>计量额度、设备数限制、续费提醒</td>
       </tr>
       <tr>
+        <td>售后联系信息<br><span style="color:#64748b">（可选）</span></td>
+        <td>你购买时提供的姓名 / 公司、邮箱或微信号、订单号</td>
+        <td>你付款后为核对发码、开发票或售后主动提供时；不填也能正常使用</td>
+        <td>授权台账：订阅码记录存于订阅中转服务（Cloudflare D1），离线码记录存于发码方本机台账</td>
+        <td>客户报码或报微信时能对应到人、续费提醒、退款与发票核对；不用于营销推送</td>
+      </tr>
+      <tr>
         <td>诊断结果</td>
         <td>当前页面输入框的标签名、是否 contenteditable、框架类型等结构信息</td>
         <td>你<strong>手动点击</strong>「诊断当前输入框」时</td>
@@ -140,7 +147,7 @@
   </table>
 
   <div class="strong">
-    我们<strong>不会</strong>处理：姓名、手机号、身份证件、精确地理位置、通讯录、浏览历史、剪贴板内容（除非你点「粘贴」读取激活码）、键盘记录、页面截图。
+    扩展本身<strong>不会</strong>处理：姓名、手机号、身份证件、精确地理位置、通讯录、浏览历史、剪贴板内容（除非你点「粘贴」读取激活码）、键盘记录、页面截图。仅当你为了售后<strong>主动</strong>把姓名 / 邮箱 / 微信告诉发码方时，才会在授权台账里记录，且可随时要求删除。
   </div>
 
   <h2 id="who">二、数据交给谁</h2>
@@ -163,7 +170,8 @@
   <ul>
     <li><strong>待翻译文本</strong>：默认不保存。开启「翻译缓存」时，原文与译文以哈希键存在本机 <code>chrome.storage.local</code>，可点「清空」随时删除，卸载扩展也会一并删除。</li>
     <li><strong>API Key / 偏好 / 授权信息</strong>：存于浏览器本地，直到你手动清除或卸载扩展。</li>
-    <li><strong>订阅用量</strong>：订阅有效期内保存月度字符计数；到期后最长保留 12 个月用于对账与续费，之后删除或匿名化。</li>
+    <li><strong>订阅用量</strong>：订阅有效期内保存月度字符计数；到期后最长保留 12 个月用于对账与续费，之后删除或匠名化。</li>
+    <li><strong>售后联系信息</strong>：只保存到你不再需要售后为止；你可以随时发邮件要求删除，删除后不影响已激活的码继续使用。</li>
   </ul>
 
   <h2 id="control">四、你的控制权</h2>
@@ -172,6 +180,7 @@
     <li><strong>随时删除</strong>：「清空缓存」删除翻译记录；「解除本机」解绑激活码；浏览器扩展管理页「移除」清空全部本地数据。</li>
     <li><strong>不授权也能用</strong>：除 <code>raw.githubusercontent.com</code>（仅查版本号）外，所有翻译接口域名都是运行时按需申请的可选权限。</li>
     <li><strong>不想联网就不联网</strong>：不触发翻译时，扩展不发起任何翻译请求。</li>
+    <li><strong>不想留联系方式就不留</strong>：买码时只给码也能用；只留一个邮箱或微信是为了以后你自己忘了码时能查回来。</li>
   </ol>
 
   <h2 id="perm">五、权限与用途对照</h2>
@@ -194,6 +203,7 @@
     <li>内容安全策略：<code>script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'</code>。</li>
     <li>API Key 仅存本机，弹窗内默认掩码显示；订阅中转服务只校验签名与额度，不记录你的 Key。</li>
     <li>离线激活码使用 Ed25519 签名；设备码为本机随机 ID 的哈希，不含硬件序列号。</li>
+    <li>售后联系信息只存在带管理密钥才能访问的台账里，不开公开接口、不对外提供查询页。</li>
   </ul>
 
   <h2 id="child">七、儿童</h2>
@@ -206,7 +216,7 @@
   <p>与数据相关的请求（查询、删除、投诉）请发送至 <a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>，我们会在 7 个工作日内回复。</p>
 
   <h2 id="en">English Summary</h2>
-  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; the only automatic network call is a version check to <code>raw.githubusercontent.com</code> (no user content). Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
+  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; the only automatic network call is a version check to <code>raw.githubusercontent.com</code> (no user content). Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept only in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
 </main>
 
 <footer>
