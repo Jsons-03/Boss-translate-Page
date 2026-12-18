@@ -29,7 +29,7 @@
   .hero h1 em{font-style:normal;color:var(--green)}
   .hero p{font-size:17px;color:var(--ink2);margin:0 0 26px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer}
   .btn.primary{background:var(--green);color:#fff}
   .btn.primary:hover{background:var(--green-d);text-decoration:none}
   .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -100,6 +100,7 @@
     header nav{display:none}
   }
 </style>
+<link rel="stylesheet" href="buy.css">
 </head>
 <body>
 
@@ -171,9 +172,9 @@
           <li>30 万字符 / 月</li>
           <li>可绑 1 台设备</li>
           <li>单次可译 5000 字符</li>
-          <li>微信人工发码，一客一码，无自动续费</li>
+          <li>自助下单 · 付款后自动出码，一客一码，无自动续费</li>
         </ul>
-        <a class="btn ghost" href="#pay">选轻量版，去付款</a>
+        <a class="btn ghost" href="#pricing" data-buy="lite">立即购买 · ¥9.9/月</a>
       </div>
       <div class="plan hot">
         <h3>标准版</h3>
@@ -185,9 +186,9 @@
           <li>200 万字符 / 月</li>
           <li>可绑 3 台设备</li>
           <li>单次可译 20000 字符长段落</li>
-          <li>微信人工发码，一客一码，无自动续费</li>
+          <li>自助下单 · 付款后自动出码，一客一码，无自动续费</li>
         </ul>
-        <a class="btn primary" href="#pay">选标准版，去付款</a>
+        <a class="btn primary" href="#pricing" data-buy="basic">立即购买 · ¥29/月</a>
       </div>
       <div class="plan">
         <h3>专业版</h3>
@@ -201,7 +202,7 @@
           <li>单次可译 20000 字符长段落，型号 / 代码 / 链接原样保留</li>
           <li>优先技术支持</li>
         </ul>
-        <a class="btn ghost" href="#pay">选专业版，去付款</a>
+        <a class="btn ghost" href="#pricing" data-buy="pro">立即购买 · ¥69/月</a>
       </div>
       <div class="plan buy">
         <h3>买断版</h3>
@@ -215,7 +216,7 @@
           <li><b>不含云端额度</b>：翻译费用由你的 Key 承担</li>
           <li>本地离线码，激活后无需联网验权</li>
         </ul>
-        <a class="btn ghost" href="#pay">选买断版，去付款</a>
+        <a class="btn ghost" href="#pay">选买断版，看怎么付款</a>
       </div>
     </div>
     <div class="note">
@@ -227,10 +228,10 @@
 <section id="how">
   <div class="wrap">
     <h2>购买与激活：四步</h2>
-    <p class="sub">不注册账号、不绑定手机号，一枚码就是一份授权。</p>
+    <p class="sub">不注册账号、不绑定手机号，一枚码就是一份授权。订阅三档支持在线自助下单，付款完自动出码。</p>
     <ol class="steps">
-      <li><b>选档位，直接付款</b><span>轻量版 ¥9.9 / 月、标准版 ¥29 / 月、专业版 ¥69 / 月；年付 ¥88 / ¥288 / ¥688。买断版 ¥299（1 台）或 ¥499（3 台），一次付清。金额按上方价目表，不用先问价。</span></li>
-      <li><b>转账后发码</b><span>备注写清「标准版年付」这样的档位 + 你的微信号，我核对到账后 24 小时内发码。订阅是 <code>BTK.</code> 开头的订阅码，买断是 <code>BT1.</code> 开头的买断码，一客一码。</span></li>
+      <li><b>选档位，点「立即购买」</b><span>轻量版 ¥9.9 / 月、标准版 ¥29 / 月、专业版 ¥69 / 月；年付 ¥88 / ¥288 / ¥688。点档位卡上的按钮会立刻生成一张<b>带订单号的付款二维码</b>，金额已经算好，直接扫就行。买断版 ¥299（1 台）或 ¥499（3 台）走人工，见下方「付款方式」。</span></li>
+      <li><b>扫码付款，点「我已完成付款」</b><span>扫码后是付款页：金额、档位、订单号一目了然，微信付款。付完填一下你的微信昵称提交，我核对到账后<b>页面自动变出订阅码</b>，不用等邮件、不用加微信。</span></li>
       <li><b>粘进扩展激活</b><span>点浏览器工具栏的「译」图标 → 点上方状态条进「授权」页 → 把码粘进「激活码」→ 点「激活」。订阅码显示「标准版 · 剩 N 天」，买断码显示「买断版 · 永久」即成功。</span></li>
       <li><b>接口按类型设置</b><span>订阅：切到「接口」页 → 服务商选「订阅服务」→ 点「测试连接」，显示译文就通了。买断：服务商选 DeepSeek / OpenAI / DeepL 等，填入你自己的 API Key，点「测试连接」。</span></li>
     </ol>
@@ -243,7 +244,7 @@
 <section id="pay">
   <div class="wrap">
     <h2>付款方式</h2>
-    <p class="sub">人工收款、人工发码，24 小时内到码，没有自动续费，也不会自动扣款。</p>
+    <p class="sub">订阅三档走自助下单（二维码带订单号，自动出码）；买断版与加购走人工收款。</p>
     <div class="pay">
       <div>
         <div class="qr"><img src="images/qr-wechat.png" alt="微信收款码 Jason"></div>
@@ -251,7 +252,8 @@
       </div>
       <div>
         <h3>微信转账</h3>
-        <p>金额按上方价目表，转账备注写清<b>档位 + 你的微信号或邮箱</b>，方便我对账发码。</p>
+        <p><b>订阅三档：</b>点上方档位卡的「立即购买」，系统会给你一张专属付款码，付款后填昵称提交，核对到账即自动出码，通常在 5 分钟内。</p>
+        <p><b>买断版 / 加购额度：</b>扫左边的码，备注写清<b>「买断 1 台」或「加购 100 万」+ 你的微信号或邮箱</b>，我核对后人工发码，24 小时内到。</p>
         <ul>
           <li>价格：轻量版 ¥9.9 / 月、¥88 / 年；标准版 ¥29 / 月、¥288 / 年；专业版 ¥69 / 月、¥688 / 年</li>
           <li>买断：¥299（1 台）/ ¥499（3 台），一次付清、永久有效</li>
@@ -269,6 +271,10 @@
   <div class="wrap">
     <h2>常见问题</h2>
     <div style="margin-top:16px">
+      <details>
+        <summary>点「立即购买」之后会发生什么？</summary>
+        <p>系统当场生成一个订单号（形如 B2612187A3C91）和一张二维码，二维码里的链接就是这张单的付款页，所以金额和订单号都是绑定的。你用微信扫开、付款，付完在页面上填一下付款昵称点提交，我这边核对到账后<strong>页面自动显示订阅码</strong>，同时这也是一笔可查的流水，不会漏单。</p>
+      </details>
       <details>
         <summary>三档订阅和买断版有什么区别？</summary>
         <p>订阅是「买额度」：按月亮字符数，翻译走我提供的云端服务，不用自己申请 Key，额度每月 1 号重置。买断是「买软件」：一次付清永久有效，六语不限次，但<b>不含云端额度</b>，需要你自己填 API Key，翻译费用由你的 Key 承担。用量少、只想一次付清，选买断；不想折腾 Key、要稳定的月度额度，选订阅。</p>
@@ -303,9 +309,10 @@
     <a href="support.html">技术支持</a>
     <a href="privacy.html">隐私政策</a>
     <span>联系：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></span>
-    <span style="margin-left:auto;color:#94a3b8">本站为产品说明页，不含在线支付；付款与发码通过微信人工完成。</span>
+    <span style="margin-left:auto;color:#94a3b8">订阅三档支持自助下单、付款后自动出码；买断与加购为微信人工收款。</span>
   </div>
 </footer>
 
+<script src="buy.js" defer></script>
 </body>
 </html>
