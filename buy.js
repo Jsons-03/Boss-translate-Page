@@ -6,7 +6,9 @@
 (function () {
   var API = 'https://boss-relay.minyong-business.workers.dev';
   var WX_QR = 'images/qr-wechat.png';
+  var ALI_QR = 'images/qr-alipay.png';
   var QQ = '2845816133';
+  var BUYOUT_PRICE = { 1: 299, 3: 499 };
   var PLANS = {
     lite: { name: '轻量版', m: 9.9, y: 88 },
     basic: { name: '标准版', m: 29, y: 288 },
@@ -18,7 +20,8 @@
     mode: 'new', plan: 'basic', months: 1,
     target: '', no: '', secret: '', claimed: false,
     licCode: '', err: '', busy: false, timer: 0,
-    amount: 0, planName: '', monthsText: '', expectedExp: '', curExp: '', done: ''
+    amount: 0, planName: '', monthsText: '', expectedExp: '', curExp: '', done: '',
+    seats: 1, pay: 'wx', contact: ''
   };
   var mask = null, body = null;
 
@@ -74,7 +77,36 @@
       '（好友验证填「Boss翻译」）' + (st.no ? '，带上订单号 <b>' + esc(st.no) + '</b>' : '') + '。</div>';
   }
 
+  /* ---------- 买断版 · 人工下单向导 ---------- */
+  function renderBuyout() {
+    var seats = st.seats === 3 ? 3 : 1;
+    var amt = BUYOUT_PRICE[seats];
+    var pay = st.pay === 'ali' ? 'ali' : 'wx';
+    mask.querySelector('#bb-title').textContent = '买断版 · 人工下单';
+    body.innerHTML =
+      '<div class="bb-seg" style="margin-bottom:12px">' +
+        '<button type="button" data-seats="1" class="' + (seats === 1 ? 'on' : '') + '">1 台 · ¥299</button>' +
+        '<button type="button" data-seats="3" class="' + (seats === 3 ? 'on' : '') + '">3 台 · ¥499</button>' +
+      '</div>' +
+      '<div class="bb-money">¥' + amt + '<small>永久有效 · 本地离线码</small></div>' +
+      '<div class="bb-seg" style="margin:10px 0 0">' +
+        '<button type="button" data-pay="wx" class="' + (pay === 'wx' ? 'on' : '') + '">微信收款码</button>' +
+        '<button type="button" data-pay="ali" class="' + (pay === 'ali' ? 'on' : '') + '">支付宝收款码</button>' +
+      '</div>' +
+      '<img class="bb-qr" id="bo-qr" alt="' + (pay === 'ali' ? '支付宝收款码' : '微信收款码') + '" src="' + (pay === 'ali' ? ALI_QR : WX_QR) + '">' +
+      '<div class="bb-hint">扫码付款 <b>¥' + amt + '</b>；付款备注写清 <b>「买断' + seats + '台」+ 你的微信号或邮箱</b>' +
+        (pay === 'ali' ? '（支付宝收款人：杰森小书屋）' : '（微信收款人：Jason）') + '。</div>' +
+      '<input class="bb-in" id="bo-contact" maxlength="60" placeholder="你的微信号或邮箱（用于生成付款备注，选填）" value="' + esc(st.contact) + '" autocomplete="off">' +
+      '<button class="bb-btn" type="button" data-act="buyo-copy">复制付款备注</button>' +
+      '<div class="bb-state" id="bb-state"></div>' +
+      '<div class="bb-tip" style="text-align:center">付完后加客服 QQ：' +
+        '<a href="https://wpa.qq.com/msgrd?v=3&uin=' + QQ + '&site=qq&menu=yes" target="_blank" rel="noopener"><b>' + QQ + '</b></a>' +
+        ' 发付款截图，核对后 <b>24 小时内人工发离线码</b>。<br>' +
+        '买断版不含云端额度，激活后需在扩展「接口」页填入你自己的 API Key。</div>';
+  }
+
   function render() {
+    if (st.mode === 'buyout') { renderBuyout(); return; }
     var p = PLANS[st.plan] || PLANS.basic, months = st.months;
 
     /* ---------- 已完成：新购出码 / 续费成功 ---------- */
@@ -239,33 +271,46 @@
     }).catch(function () { st.busy = false; st.err = '网络没连上，请再点一次'; render(); });
   }
 
+  function handleOrderData(d) {
+    if (!d || !d.ok) return;
+    if (d.status === 'paid') {
+      stopPoll();
+      if (d.kind === 'renew') {
+        st.licCode = d.code || st.target; st.expectedExp = d.exp || st.expectedExp; st.done = 'renew';
+      } else {
+        st.licCode = d.code || ''; st.done = 'new';
+        if (d.code) { try { navigator.clipboard && navigator.clipboard.writeText(d.code); } catch (e) { } }
+      }
+      render(); return;
+    }
+    if (d.status === 'claimed') {
+      if (!st.claimed && !st.done) { st.claimed = true; render(); }
+      return;
+    }
+    if (d.status === 'rejected') {
+      stopPoll(); st.err = 'rej'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
+      render(); state('这笔订单未通过核对（没查到对应付款或金额不符）。可重新下单，或加客服 QQ 咨询', true); return;
+    }
+    if (d.status === 'expired') {
+      stopPoll(); st.err = 'exp'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
+      render(); state('订单已过期，请重新下单', true);
+    }
+  }
+
+  function fetchOrderOnce() {
+    if (!st.no) return;
+    fetch(API + '/order?no=' + encodeURIComponent(st.no) + '&s=' + encodeURIComponent(st.secret))
+      .then(function (r) { return r.json(); })
+      .then(handleOrderData).catch(function () { });
+  }
+
   function startPoll() {
     stopPoll();
     st.timer = setInterval(function () {
       if (!st.no) return;
       fetch(API + '/order?no=' + encodeURIComponent(st.no) + '&s=' + encodeURIComponent(st.secret))
         .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d || !d.ok) return;
-          if (d.status === 'paid') {
-            stopPoll();
-            if (d.kind === 'renew') {
-              st.licCode = d.code || st.target; st.expectedExp = d.exp || st.expectedExp; st.done = 'renew';
-            } else {
-              st.licCode = d.code || ''; st.done = 'new';
-              if (d.code) { try { navigator.clipboard && navigator.clipboard.writeText(d.code); } catch (e) { } }
-            }
-            render(); return;
-          }
-          if (d.status === 'rejected') {
-            stopPoll(); st.err = 'rej'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
-            render(); state('这笔订单未通过核对（没查到对应付款或金额不符）。可重新下单，或加客服 QQ 咨询', true); return;
-          }
-          if (d.status === 'expired') {
-            stopPoll(); st.err = 'exp'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
-            render(); state('订单已过期，请重新下单', true);
-          }
-        }).catch(function () { });
+        .then(handleOrderData).catch(function () { });
     }, 3500);
   }
 
@@ -287,7 +332,15 @@
   }
 
   function onClick(e) {
-    var t = e.target;
+    var t = (e.target && e.target.closest) ? (e.target.closest('[data-months],[data-seats],[data-pay],[data-act]') || e.target) : e.target;
+    if (t.dataset && t.dataset.seats && st.mode === 'buyout') {
+      var cEl0 = body.querySelector('#bo-contact'); if (cEl0) st.contact = cEl0.value;
+      st.seats = Number(t.dataset.seats) === 3 ? 3 : 1; render(); return;
+    }
+    if (t.dataset && t.dataset.pay && st.mode === 'buyout') {
+      var cEl1 = body.querySelector('#bo-contact'); if (cEl1) st.contact = cEl1.value;
+      st.pay = t.dataset.pay === 'ali' ? 'ali' : 'wx'; render(); return;
+    }
     if (t.dataset && t.dataset.months) {
       var m = Number(t.dataset.months);
       if (m === st.months || st.busy) return;
@@ -298,6 +351,16 @@
     }
     var act = t.dataset && t.dataset.act;
     if (act === 'copy') { copy(st.licCode, t); return; }
+    if (act === 'buyo-copy') {
+      var cEl = body.querySelector('#bo-contact');
+      var contact = cEl ? cEl.value.replace(/^\s+|\s+$/g, '') : '';
+      st.contact = contact;
+      var seats = st.seats === 3 ? 3 : 1;
+      var remark = '买断' + seats + '台' + (contact ? '，联系方式：' + contact : '');
+      copy(remark, t);
+      state(contact ? '已复制付款备注：' + remark : '已复制「买断' + seats + '台」；建议再填上微信号或邮箱，方便核对后发码', !contact);
+      return;
+    }
     if (act === 'retry') { if (st.mode === 'renew') { st.no = ''; st.err = ''; render(); } else create(); return; }
     if (act === 'quote') { quote(); return; }
     if (act === 'claim') {
@@ -353,10 +416,54 @@
     st.mode = 'new'; st.plan = plan; st.months = 1; st.claimed = false; st.no = ''; st.secret = '';
     st.licCode = ''; st.done = ''; st.err = ''; st.busy = false;
     st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = ''; st.target = '';
+    st.seats = 1; st.pay = 'wx'; st.contact = '';
     body.innerHTML = '';
     mask.classList.add('on');
     render();
     create();
+  }
+
+  /* 买断版人工下单向导 */
+  function openBuyout(seats) {
+    build();
+    stopPoll(); clearOrder();
+    st.mode = 'buyout';
+    st.seats = Number(seats) === 3 ? 3 : 1;
+    st.pay = 'wx'; st.contact = ''; st.err = ''; st.done = ''; st.no = ''; st.secret = '';
+    body.innerHTML = '';
+    mask.classList.add('on');
+    render();
+  }
+
+  /* 继续本标签页里未完成的订单（sessionStorage 里存着订单号 + 订单密钥） */
+  function resume() {
+    build();
+    stopPoll();
+    if (!resumeIfAny()) {
+      if (mask) mask.classList.remove('on');
+      return false;
+    }
+    body.innerHTML = '';
+    mask.classList.add('on');
+    render();
+    fetchOrderOnce();
+    startPoll();
+    return true;
+  }
+
+  /* 按订单号查进度（不带订单密钥，Worker 只回状态不回码） */
+  function queryOrder(no) {
+    no = String(no || '').replace(/\s+/g, '').toUpperCase();
+    if (!/^B[0-9A-F]{10,30}$/.test(no)) {
+      return Promise.resolve({ ok: false, error: '订单号格式不对：应以 B 开头，形如 B261218A1B2C3D4' });
+    }
+    return fetch(API + '/order?no=' + encodeURIComponent(no))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) return { ok: false, error: (d && d.error && d.error.message) || '查询失败，请稍后再试' };
+        return { ok: true, data: d };
+      })
+      .catch(function () { return { ok: false, error: '网络没连上，请稍后再试' }; });
   }
 
   function openRenew(code) {
@@ -389,11 +496,18 @@
         openRenew(this.getAttribute('data-renew') || '');
       });
     }
+    var bo = document.querySelectorAll('[data-buyout]');
+    for (var k = 0; k < bo.length; k++) {
+      bo[k].addEventListener('click', function (e) {
+        e.preventDefault();
+        openBuyout(this.getAttribute('data-buyout'));
+      });
+    }
     /* 从扩展「去续费」跳过来：/#renew 直接打开续费弹层 */
     if (/^#renew/i.test(location.hash || '')) openRenew('');
   }
 
-  window.BossBuy = { open: open, openRenew: openRenew, close: close };
+  window.BossBuy = { open: open, openRenew: openRenew, openBuyout: openBuyout, resume: resume, queryOrder: queryOrder, close: close };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();

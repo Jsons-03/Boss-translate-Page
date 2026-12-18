@@ -8,22 +8,24 @@
 <style>
   :root{--green:#059669; --green-d:#047857; --green-soft:#ecfdf5; --ink:#0f172a; --ink2:#475569; --line:#e5e7eb; --bg:#f7f9fb;}
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--green-d);text-decoration:none}
   a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px}
   .wrap{max-width:920px;margin:0 auto;padding:0 20px}
   header{background:linear-gradient(135deg,#10b981,#047857);color:#fff;padding:14px 0}
   header .wrap{display:flex;align-items:center;gap:12px}
   .logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:800;font-size:18px}
   header b{font-size:17px;letter-spacing:.2px}
-  header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
+  header nav{margin-left:auto;display:flex;gap:16px;font-size:14px;flex-wrap:wrap}
   header nav a{color:rgba(255,255,255,.9)}
   .hero{padding:56px 0 40px}
   .hero h1{font-size:34px;line-height:1.35;margin:0 0 14px;letter-spacing:-.3px}
   .hero h1 em{font-style:normal;color:var(--green)}
   .hero p{font-size:17px;color:var(--ink2);margin:0 0 26px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit}
   .btn.primary{background:var(--green);color:#fff}
   .btn.primary:hover{background:var(--green-d);text-decoration:none}
   .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -31,7 +33,7 @@
   .demo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;color:#334155}
   .demo .out{color:var(--green-d);font-weight:650}
   .demo .dim{color:#94a3b8}
-  section{padding:34px 0}
+  section{padding:34px 0;scroll-margin-top:10px}
   h2{font-size:22px;margin:0 0 6px;letter-spacing:-.2px}
   .sub{color:var(--ink2);font-size:14.5px;margin:0 0 22px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -43,13 +45,6 @@
   .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;font-weight:700;font-size:13px}
   .steps b{display:block;margin-bottom:2px}
   .steps span{color:var(--ink2)}
-  .pay{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-  .qr{width:220px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-  .qr img{width:100%;height:auto;display:block}
-  .qr-cap{font-size:12.5px;color:var(--ink2);margin-top:8px;text-align:center;line-height:1.5}
-  .pay h3{margin:0 0 8px;font-size:16px}
-  .pay p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
-  .pay ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
   details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
   details summary{cursor:pointer;font-weight:650;font-size:14.5px}
   details p{margin:10px 0 0;font-size:14px;color:var(--ink2)}
@@ -73,15 +68,89 @@
   .plan .btn{margin-top:auto;text-align:center}
   .qq-static{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;font-size:14px;line-height:1.8;color:var(--ink2)}
   .qq-static b{color:var(--ink)}
+
+  /* ------- 付款方式（v2） ------- */
+  .pay-top{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .badge{font-size:12.5px;font-weight:650;color:#065f46;background:var(--green-soft);border:1px solid #a7f3d0;border-radius:999px;padding:4px 12px;line-height:1.6}
+  .pay-notice{display:flex;gap:10px;align-items:flex-start;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;font-size:13.5px;color:#78350f;line-height:1.7;margin-bottom:16px}
+  .pay-notice .ico{flex:none;font-size:16px;line-height:1.4}
+  .pay-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .pay-path{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+  .pay-path.hot{border-color:var(--green);box-shadow:0 8px 24px rgba(5,150,105,.10)}
+  .pay-path h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .pay-path .num{width:22px;height:22px;border-radius:50%;background:var(--green-soft);color:var(--green-d);display:inline-grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+  .pay-path p{margin:0 0 12px;font-size:13.5px;color:var(--ink2);line-height:1.65}
+  .pay-path .pp-foot{margin-top:9px;font-size:12px;color:#64748b;line-height:1.55}
+  .pp-plans{display:grid;gap:7px;margin-bottom:4px}
+  .pp-plan{border:1px solid #d7dbe3;background:#fff;border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+  .pp-plan:hover{border-color:var(--green);color:var(--green-d)}
+  .pp-plan small{font-weight:700;font-size:12.5px;flex:none;opacity:.9}
+  .pp-plan.hot{background:var(--green);color:#fff;border-color:var(--green)}
+  .pp-plan.hot:hover{background:var(--green-d);color:#fff}
+  .pp-btn{display:block;width:100%;text-align:center;background:#fff;border:1px solid #d7dbe3;color:var(--ink);border-radius:9px;padding:10px 12px;font:inherit;font-weight:650;font-size:13.5px;cursor:pointer}
+  .pp-btn:hover{border-color:var(--green);color:var(--green-d)}
+  .pay-main{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .qr-tabs{display:flex;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:10px}
+  .qr-tab{flex:1;border:0;background:transparent;border-radius:8px;padding:7px 0;font:inherit;font-size:13px;font-weight:650;color:var(--ink2);cursor:pointer}
+  .qr-tab.on{background:#fff;color:var(--green-d);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+  .qr-tab.ali.on{color:#1677ff}
+  .qr{border:2px solid #d1fae5;border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+  .qr.ali{border-color:#bfdbfe}
+  .qr img{width:100%;height:auto;display:block}
+  .qr[hidden]{display:none}
+  .qr-cap{font-size:12.5px;color:var(--ink2);margin-top:8px;text-align:center;line-height:1.6}
+  .qr-cap b{color:var(--ink)}
+  .pay-main h3{margin:0 0 10px;font-size:16px}
+  .pay-main p{margin:0 0 10px;font-size:14px;color:var(--ink2)}
+  .scene{background:#f8fafc;border:1px solid #eef2f6;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .scene b{color:var(--ink)}
+  .scene .tagx{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--green-soft);color:var(--green-d);margin-right:6px;white-space:nowrap}
+  .scene.manual .tagx{background:#fff7ed;color:#b45309}
+  .pay-order{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .pay-order input{flex:1;min-width:190px;padding:9px 12px;border:1px solid #d7dbe3;border-radius:9px;font:inherit;font-size:14px;outline:none}
+  .pay-order input:focus{border-color:var(--green)}
+  .pay-order button,.pay-copy{border:1px solid #d7dbe3;background:#fff;border-radius:9px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:650;color:var(--ink);cursor:pointer}
+  .pay-order button:hover,.pay-copy:hover{border-color:var(--green);color:var(--green-d)}
+  .pay-result{font-size:13px;margin-top:8px;min-height:18px;color:var(--ink2);line-height:1.65;word-break:break-word}
+  .pay-result.err{color:#b91c1c}
+  .pay-result.ok{color:#047857}
+  .help-card{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px;font-size:13.5px;color:var(--ink2);line-height:1.7}
+  .help-card b{color:var(--ink)}
+  .help-acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .help-acts a,.help-acts button{border:1px solid #d7dbe3;background:#fff;border-radius:9px;padding:7px 12px;font:inherit;font-size:13px;font-weight:650;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  .help-acts a:hover,.help-acts button:hover{border-color:var(--green);color:var(--green-d);text-decoration:none}
+  .help-acts .qqb{background:var(--green);border-color:var(--green);color:#fff}
+  .help-acts .qqb:hover{background:var(--green-d);color:#fff}
+  .help-qr{flex-basis:100%;margin:0;padding:0;border:0;background:transparent}
+  .help-qr summary{font-size:13px;color:var(--green-d);font-weight:650;padding:0}
+  .help-qr img{display:block;width:150px;height:150px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px}
+  .pay-notes{margin:16px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink2);line-height:1.8}
+  .pay-notes li{margin-bottom:3px}
+  /* 收款码放大预览 */
+  .qr-modal{position:fixed;inset:0;background:rgba(15,23,42,.74);display:none;align-items:center;justify-content:center;z-index:120;padding:20px}
+  .qr-modal.on{display:flex}
+  .qr-modal img{max-width:min(86vw,400px);max-height:82vh;border-radius:14px;background:#fff;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .qr-modal .x{position:absolute;top:16px;right:18px;border:0;background:#fff;border-radius:50%;width:36px;height:36px;font-size:20px;line-height:1;cursor:pointer;color:#0f172a}
+  .qr-modal .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:13px;padding:0 20px}
+  /* 手机端底部悬浮购买条 */
+  .m-cta{display:none}
+
   @media (max-width:720px){
     .plans{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
-    .pay{grid-template-columns:1fr}
+    .pay-paths{grid-template-columns:1fr}
+    .pay-main{grid-template-columns:1fr}
     .hero h1{font-size:26px}
     header nav{display:none}
+    .help-acts{margin-left:0;width:100%}
+    body{padding-bottom:72px}
+    .m-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,23,42,.08)}
+    .m-cta .txt{font-size:12px;color:var(--ink2);line-height:1.4}
+    .m-cta .txt b{display:block;font-size:14px;color:var(--ink)}
+    .m-cta button{margin-left:auto;border:0;background:var(--green);color:#fff;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
   }
 </style>
-<link rel="stylesheet" href="buy.css?v=4">
+<link rel="stylesheet" href="buy.css?v=5">
 </head>
 <body>
 
@@ -93,6 +162,7 @@
       <a href="#features">功能</a>
       <a href="#pricing">档位</a>
       <a href="#how">购买</a>
+      <a href="#pay">付款</a>
       <a href="#support">客服 QQ</a>
       <a href="support.html">技术支持</a>
       <a href="privacy.html">隐私政策</a>
@@ -198,7 +268,7 @@
           <li><b>不含云端额度</b>：翻译费用由你的 Key 承担</li>
           <li>本地离线码，激活后无需联网验权</li>
         </ul>
-        <a class="btn ghost" href="#pay">选买断版，看怎么付款</a>
+        <a class="btn ghost" href="#pay" data-buyout="1">买断下单 · 选 1 台 / 3 台</a>
       </div>
     </div>
     <div class="note">
@@ -212,13 +282,13 @@
     <h2>购买与激活：四步</h2>
     <p class="sub">不注册账号、不绑定手机号，一枚码就是一份授权。订阅三档支持在线自助下单，付款完自动出码。</p>
     <ol class="steps">
-      <li><b>选档位，点「立即购买」</b><span>轻量版 ¥9.9 / 月、标准版 ¥29 / 月、专业版 ¥69 / 月；年付 ¥88 / ¥288 / ¥688。点按钮会当场弹出收款码，底下自动生成你这单的<b>订单号</b>，金额已经算好，直接扫就行。买断版 ¥299（1 台）或 ¥499（3 台）走人工，见下方「付款方式」。</span></li>
-      <li><b>扫码付款，点「我已完成付款」</b><span>弹层里就是收款码，微信扫码按框上金额付款，<b>备注写订单号后 4 位</b>。付完在同一个框里填一下付款用的微信昵称，点「我已完成付款」，我核对到账后<b>弹层里自动变出订阅码</b>。扫不了码、付完一直没动静？直接加 QQ <b>2845816133</b>。</span></li>
+      <li><b>选档位，点「立即购买」</b><span>轻量版 ¥9.9 / 月、标准版 ¥29 / 月、专业版 ¥69 / 月；年付 ¥88 / ¥288 / ¥688。点按钮会当场弹出收款码，底下自动生成你这单的<b>订单号</b>，金额已经算好，直接扫就行。买断版 ¥299（1 台）或 ¥499（3 台）走人工，也可以点下方「买断下单」一键复制付款备注。</span></li>
+      <li><b>扫码付款，点「我已完成付款」</b><span>弹层里就是收款码（微信 / 支付宝都可），按框上金额付款，<b>备注写订单号后 4 位</b>。付完在同一个框里填一下付款用的昵称，点「我已完成付款」，我核对到账后<b>弹层里自动变出订阅码</b>。扫不了码、付完一直没动静？直接加 QQ <b>2845816133</b>。</span></li>
       <li><b>粘进扩展激活</b><span>点浏览器工具栏的「译」图标 → 点上方状态条进「授权」页 → 把码粘进「激活码」→ 点「激活」。订阅码显示「标准版 · 剩 N 天」，买断码显示「买断版 · 永久」即成功。</span></li>
       <li><b>接口按类型设置</b><span>订阅：切到「接口」页 → 服务商选「订阅服务」→ 点「测试连接」，显示译文就通了。买断：服务商选 DeepSeek / OpenAI / DeepL 等，填入你自己的 API Key，点「测试连接」。</span></li>
     </ol>
     <div class="note">
-      想续费怎么办：打开任一档位的购买弹层，点底部「续费 · 延长有效期」，填原订阅码后按提示付款即可，到期日自动顺延。换电脑：订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件或加 QQ，我帮你清空旧的设备绑定，码不变。买断码是本地离线码（1 台或 3 台），换机同样联系我人工处理。
+      想续费怎么办：打开任一档位的购买弹层，点底部「续费 · 延长有效期」，或直接到下方「付款方式」点 ② 自助续费，填原订阅码后按提示付款即可，到期日自动顺延。换电脑：订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件或加 QQ，我帮你清空旧的设备绑定，码不变。买断码是本地离线码（1 台或 3 台），换机同样联系我人工处理。
     </div>
   </div>
 </section>
@@ -226,30 +296,96 @@
 <section id="pay">
   <div class="wrap">
     <h2>付款方式</h2>
-    <p class="sub">订阅三档走自助下单（弹固定收款码 + 自动生成订单号，付款后自动出码），到期续费同样在弹层自助完成；买断版走人工收款。</p>
-    <div class="pay">
-      <div>
-        <div class="qr"><img src="images/qr-wechat.png" alt="微信收款码 Jason"></div>
-        <div class="qr-cap">微信扫码付款<br>备注写你的微信号或邮箱</div>
+    <p class="sub">订阅与续费都走自助：点按钮当场弹收款码 + 自动生成订单号，付款后自动出码；买断版走人工发码。</p>
+
+    <div class="pay-top">
+      <span class="badge">✓ 付款后通常 5 分钟内出码</span>
+      <span class="badge">✓ 不自动续费 · 不自动扣款</span>
+      <span class="badge">✓ 一客一码</span>
+      <span class="badge">✓ 7 天内且用量不足 20% 可全额退</span>
+    </div>
+
+    <div class="pay-notice">
+      <span class="ico">💡</span>
+      <div><b>优先点下面三个入口自助下单</b>：系统会自动算好金额并生成<b>订单号</b>，付款时备注<b>订单号后 4 位</b>，不用手动写金额或说明。<b>直接转账 / 买断版</b>才需要手动备注微信号或邮箱（见右侧说明）。</div>
+    </div>
+
+    <div class="pay-paths">
+      <div class="pay-path hot">
+        <h3><span class="num">1</span>订阅三档 · 自助下单</h3>
+        <p>六语双向云端额度，不用自己申请 API Key。点档位当场生成订单号和收款码，付款后自动出码。</p>
+        <div class="pp-plans">
+          <button type="button" class="pp-plan" data-buy="lite"><span>轻量版 · 30 万字符/月</span><small>¥9.9/月</small></button>
+          <button type="button" class="pp-plan hot" data-buy="basic"><span>标准版 · 200 万字符/月</span><small>¥29/月</small></button>
+          <button type="button" class="pp-plan" data-buy="pro"><span>专业版 · 600 万字符/月</span><small>¥69/月</small></button>
+        </div>
+        <div class="pp-foot">年付更省：¥88 / ¥288 / ¥688（按 10 个月计）· 无自动续费</div>
       </div>
-      <div>
-        <h3>微信转账</h3>
-        <p><b>订阅三档：</b>点上方档位卡的「立即购买」，弹层里就是这张收款码，底下有你这单的订单号；付款后备注订单号后 4 位，填昵称提交，核对到账即自动出码，通常 5 分钟内。</p>
-        <p><b>买断版：</b>扫左边的码，备注写清<b>「买断 1 台」或「买断 3 台」+ 你的微信号或邮箱</b>，我核对后人工发码，24 小时内到。</p>
-        <ul>
-          <li>价格：轻量版 ¥9.9 / 月、¥88 / 年；标准版 ¥29 / 月、¥288 / 年；专业版 ¥69 / 月、¥688 / 年</li>
-          <li>买断：¥299（1 台）/ ¥499（3 台），一次付清、永久有效</li>
-          <li>续费：在任意购买弹层底部点「续费 · 延长有效期」，输入原订阅码选月数/年数付款，到期日自动顺延、码和设备绑定不变</li>
-          <li>发票：单笔满 500 元可开电子普票，提前说明</li>
-          <li>退款：付款后 7 天内且字符用量不足 20%，全额退；超出按剩余天数折算</li>
-          <li>到期不续费：翻译降为免费版，订阅码与设置全部保留，续费后立即恢复，不自动扣款</li>
-        </ul>
+
+      <div class="pay-path">
+        <h3><span class="num">2</span>已有订阅码 · 自助续费</h3>
+        <p>把扩展「授权」页里的订阅码（<b>BTK.</b> 开头）粘进来，选月数或年数付款，到期日自动顺延，码与设备绑定不变。</p>
+        <button type="button" class="pp-btn" data-renew="">续费 · 延长有效期 →</button>
+        <div class="pp-foot">按原档位计价，月付 / 年付均可 · 付款后到期日自动更新</div>
+      </div>
+
+      <div class="pay-path">
+        <h3><span class="num">3</span>买断版 · 人工发码</h3>
+        <p>一次付清永久有效，六语不限次；<b>不含云端额度</b>，用你自己的 API Key（DeepSeek / OpenAI / DeepL 等）。</p>
+        <button type="button" class="pp-btn" data-buyout="1">买断下单 · ¥299 起 →</button>
+        <div class="pp-foot">1 台 ¥299 · 3 台 ¥499 · 本地离线码 · 24 小时内人工发码</div>
       </div>
     </div>
-    <div class="qq-static">
-      <b>付款后没收到码？买之前有疑问？</b>加 <b>QQ 2845816133</b>（Jason），备注订单号或你的问题；也可发邮件到 <a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>。<br>
-      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAAAAABfjj4JAAAQoElEQVR42u1d3ZK0Kgw01Lz/K+dcbX17dkS68wOo4WLLciNCGyPpSYLoUW1GawVBAV1AVyugC+i3tw8jLD8HL1+qiAEGURLjf029Q1VcRoIer7efExjA7hCgpf8vdY1XURmJeZEkZNQ2HIZAy6gHdYxYMZkokyURYzbiMABakDGofcyKyIj7DcLvm4bDx939ccjTP44RODR//8dxiDwZZol4Ii0IPHm7Oo9Aa1HIPVSp6WkJB7QFNvgSBT4fv2UQea5p4ovaga4FGoLddVonzUjg5Z1kT8XmsPj1WdL1uTuxM6BlptI85TM4wuEEaBlfLhakEe6ClcnkN2Jx+AZa4GfEIY1wF6xMlJnCcYb1UkdAC4GeSfaCu2BlMvkNhqdDcBC199+RVyt3wcpk8hvihuGP/PgXFlX2+/rM76DaQToBWuge9B2/toxxGDysNsDZspSR5ym0Wh6F4KYD09bHIS1BOHSBFqP7oZxIj7vg+A3WZDlMnBUH6QAt5qEpodI+mz4D3jgcMNOhofP5MWH65/ikF9Vf/+vIsFrm+GY7cJDTdbSM+5fhvx5AekTi8E/iY1muyMm/VaAJTOAo0Gux/lkcev6gKPggh1/ikSLM4ijAawVbMo1XVIpd30Bj862vwhkLIZd+rLz1Wq5/GgfBXfD+aLA7nLxv1B3FjPPVtTIe6PXHjX1WDbmBhGjD/f1FDIdz7Jrr7ZKnrDScKzshNLp/AwmzcHf0vg04KOmwQFjKk5+BRuDwB2iJsAGK/IslaDT51dcw63B5YfPeQDZXxBTGZYCDmkxH0KM2chQmRBB+41xG0vTpE6qw//PDRV06tN5kcCMYRJp/1rzdUTEbGWPIac3/LTTHQwp8Ps/7kLQ5cjZa8nTppHdJvevEGZ6sC9squ3EyS0l+vsn3Eo9GVwu20dUK6AK62u5AI3EdeznsAR21yZTALi13YiduSesu/BLHHBWzEYC06qTn8tlKn/QxOk0DreJ8ZTjOIapGR0gujGjgg2vLNUPO/4qD9xCgn/Pzmqb/bfUb9pvfOOM6JKDvk34k2gPXwZgb77WHPojfnEPvOKpPC0Xhn6f+H2g13sGzXNm+iREH3HRE/FR7zyV4xGTF+jHUlyo0rnDA42mIrD5La8O1/eoHXr3WaGjVo8gNCN4jvkaH8k6SYU7QCNthRlrvoHmxPqgCOMjQ++EisNkA7pEh/Eq099To+H1tr5/r8/Z5dv5P5bAI8r/bW28cByaX57c/78EqAeeoPBSWS3FNpXvxBdD86x8JNFJHlJXpHcch3cehXfRoXxdr2ovskZHOcUDvY31rEbdIqHnnykMZylyzVmaFu3qvG7PSQJ/H3f0YtSmS4OtozXpxH+WLm/Stua3C+NV7grM9hmHwXjd88Yw+iCcQIMpqHJzDcoW0UPquwTONSpRQykkPxwGtewerepQ+s+XpERlwHU3ODpNkKjkqK3RPz5CaoaAwBNcmfRJDHQtDbLXdsTOs+5/PgUE08BbQqDXmvB455yOQxvMMdX+zIcnnj8NciInJBddonNm8lVXn03BoYQ/zmT/U8jDoQQHN3uKxJUrJiXWlP1fXyLu1+WdyEqH/n+vrpHAOgmHa7m/RyzvwvBzceftKb9DPx/k49S7vvWLnL+bpK7gqngdq+IH4Tp5hKAxi/Kn7xbvO2mAQXTfYSfkpGXvXGkatK3XCsQ2NgjwGw0FntvaEF1gwmfC8ld2Bzs5PGctIafRjWwFdQBfQ1W4CtCc/BclzOT+PJFyURpufqHaO3+GwlGdYLa19OK3x7BXLarRHWyfWPkUywI5RXAdKFpCEAhMzZ+ExPLEcVld1NPXrMhK9xA8D7xDBaSD3nFmj4yDyYpppDiy3wHMd7L1SanSYNULKYSnP8J5NCujZTm4BvbHpYBkClkVAuA77vrR5RSRw5VZQo5UkC3QxceMZZhS8Iy6l44KXZzjHM6yWyXXsrMWspiPXOuSRqjZ/ZL73nE3iN2ZyIF5eIgOSBvMb4uM3VnAgVl7CC8mZTON4mSX8BsuBuHkJA/szlC+HpbiOZ/EeBfQk3qOAnmw65vEbPg4khsfQIHkCnWblN1Ihd8CLFB9WnzzCpXzJfJXM1PIMz+XZeqddz7DaCq4DXs4EMGeLWLfstw3iOphlozOo4qzmEZrEGb0CzqqD2uU62OU565Xu6mlInAzEdXA4C51XwnIm8/ailQSZ4jqK6yigqxXQN+Q62C0r1ZFXcriujW+JdVCbdQ4b5eGEwatxMkOuozzDMBkprmNTriNKWz2akq3FCYwgzXV4kkOCYjmy+Y2MWBGa62BzWG7IbyBTZ/uhuQ42h4XlKGT5U4lixKS4jt0+hvu+3rEex5oh7qvRpn2hZLIB0ttrtNgv3NMzGO0LriRfwXIUHRnJfkbj/JcAfuOa60CCFcBx6EyrYXxKzpwXOPYD4Drme4ZuQ6vw88jzDG/AdQR80Pab1cSsLLTPkIWDxmg0Kb9FvY5f569jOeYAHZXPgnIjtnodhnwWmWg4gF6i8llgbsRWr6PPV3jqbOzLdQRo1Xae4VM3Vn0sqSQF9DtbAb0Q6PNYi7jYDER+XovKZxksLhvcl8alsWzQovJZYG5kO89QQIT8Ox4leIYX/WzHdQiMntyK7iBzWDK0wOpYq3UvBn913l72FV2vI4ggQPJTGI1Wl3Dcvi2W+qhUDgtLECSuD1xWCayz4ZF35bDYWYEQTkPjoPdUlmXlnxHXcZ8QzVaYzmFRygWf9MTbK2e90HSwMRgZ8vMeShQPo/gxlcOyktPQCX2BeTlILIc3hyXfMxQSHKHQjNq3ha+PehuuIwboR3Edu+3qk5FtRlamYbkOtrZGJNdh1eiMMiSWPW1t9Tqi3NOJlkh4ec9xF+jbwqs05AZ5z/HNHJbb553e3wXXAroU+lEa/VKuY0H8hlr4Dfsc2eMjietI2WNGkx/HeK4mfuPcYdnEMxQDStfXJHuG4BzvwXVo/DWruQ4iWEGA+bDyyWsOz5DZCrvsPiwe7iKK69Cgt4Dd5yUqxqPLdYjT3XS7v98dSEDf1EgDYzy6XEcGvGm5KmLJ/p6098rv43s4LA9IbGl3wVlMdmUfDbi7C75Y15+45+zNzUeDOYrlcR3iRT9mzMZYhQbzI2rPq9E/x6u13MDrsHuvoHEdPr+e40ZQ7JRDmorr8HA1FdexK9eR4fDP0HQjv+GhbQz9iBIcBRvLYeFAwhYXes1vRG2ZS8d1pLqh65Zsw5GKbx8WOq5jFbzr91iJUo6HxHUU1/HudmOuQzfr531cxwNNh2ePld1yWzLGzHEdVxo9a6ffUw5Ec97ppC1zLXEdGf6+xTOMLjCYvWfuTeM6jhfWJg0eLv6WhFbbjQpFcXIjQ64jXE0R/kSiceZ5GGuuSo8badkvscnl1Xicj7i4DhM30hbD2+E6NAjncEbG3M+umylo5s9UK9q++7Co4dXaOANj5w1vjidtAVhcxyRtGXEdGZzDKq7Dw8NwMR6oRmvijPWYEO/Rua+V0wBjPHocCMp1zPcM59zXM06eG6k9Z+evOpDAhWxSQAzi3H4oZg4E5DS6YqN6HZ66HBl5LmycCdOPmnEeX4vX6wgoGzmJKTE72OIYj4BAr4LXXr80e69YjwqUw1KeYQFdrYC+JdCe/WQ9PEaG/JrYEgU12lN/QwFOg+VAPPIMf+KstwqHo5B7zmZzAvn7odjvi3EaANDVJnEdrDM/MUiC5SKSam6Yp45odDSf4OVDKCeNzMGx1OhAOZBGakmsm5uTTmFODZGAvWV7Mm0xvAi/Yc9zydhXxYhCOSzlGRbQ1QroDZtiQGfwCfH5I/x9o+Rh5qPho6Y4lEtewsNvHI77evkbDwaAC57BJ0Tlj3juGyV/NQYtrmMTriOjHuklceDf6ySDeom67xFUryOCZ0D5kAjuJXKPFTquI5yjiOM3wgMLAvdYoeM6VsHbi+uQGfyD+5i4bzks5RkW0NUK6PWcBgN0RpxGVHzITO6Fu69Fo1mff8QzXPEVLB8y4j2c+SlpvEdQvY5sniE7liP7vsV1rOY6MpqDLNghbyWjXkcezEdofEhGPyxPgsivWd5twHUcjsAFSYrryIb3fnkrRvanHJbyDAvoagX0vhxIm3u7IyvfJDtvxc75zNZoT75JVN6KtXYHwpOM5Ce64Nn5Jtl5K9PqdYQVpntlw4AW0BC5OZCEeh1RcRrO+h5oSBhs9D0cSAbvERWnwXId9MdwsCujyN7b30XFabBcBws0AqPEVLkQOp+lJ8/FhERVKvEAjUL4gC1h09snBD6pVYhdozk1ldJqG9A8cIW0BWgLaiaks+t1RMWHuOt7tEDtNJmP7HodbHwIEzfCfJhEQ62AuURfYr2OqDgNX30P0VhrW6sPHGhoKwnDnrpIDouDc4jaQzZKfgi0wPgJgzQbjzGrJqpSONuRbgh6qqfdq+mmvmVgeKlO1vmVIKCFwlNhC8/GdQhxZVzWTaKitFEvA7VVDVbZ97ngqEkqpA1Ai2W1prWkY4E24Xz0f42oBpoOWFUZA6Nh51fVAHEDLXYvT8drF5JbyOAxGE4j2vVtOd50F2kNPY/8vZ4e/tKqD5S/RWAvcRbkf8V5nLYPrM9/HIGvV1p4jXd4lnl7yHr4E0ijxWp1z0WQ/A7LsDPqh0TxJxYbPcbZvogTRxfZG5qmVVFtZpy/flHRuWvpm0HegOv7P1GVZ+LUaLWoVa00zJ6hS21L20+BFiNgpdIejdZcxfXwBhn1Q6L4E5/pyLAAnn1mo+JAevksozyXBK4j0RZ7eAMPp9H5q8D5KK6jZ2uFeZtHJruXXvD7fO/YQeLszXWkOBjS4VB+zveOT94gRe8l5CufsW/LP9PhWTwIJSUX53vHSD9In8Q4Rf4cn8lcHZM2WnI0+/z8XYpEsHkxQR9DL7zu6e4A+Vi+ku73ccGrFdAF9MNawFafO9Xr2LcuByajDo3WoMfti9NgeRKWD2GvtcSTTHTBV+2BIgfPR46u7cn075UI9Byy4S7FVUdcxzhcQ0GnoMc5sOdR/uQ44To8vAcr8+f8tFUHy12wnIaHP0F4j5HM6HwbeZZKKLTBGY+K8TA6xm6iB6770SINqvgGbX8AW0F+fn5sOtT43/qlFlhHw/R0oRnpgqNaW5EcCNBXmFl2anidrg9Aao5OoEhIguvwcBoe/oTt36SDDTMDJyluyuAcl8OSwZ+w/VvGT6RWDL6QQ2sjQed7nIOPi+D6Z8dA5rBcTZ7NYUFiPJ7URO1YcTgj/IMY7hznaZn3k0X6bDHOnMASEshFBPMw3fgNRymvU67DnmnMpIIKXSZzEs5u2gDiOlxIS4jIBqAnQt7c8Nhz9V/sgn8v6aRwTuE6+ConVZQUax9AYZXQ5mcqtPqvbUCXXaUVHOcpeSJuGDUa3itHDN44QbiHv7/DYvuBGOxTKKusQ5FRrr2xXugMpJU4z/cZXJu0FhwI1+FHWgNfW4/MzLqm4LWCUHETcIZrbiAys+qaXu3zMlhH/0jqdJwDZWYW2XTnsBiSh532+TGQH1wOy6wyZeUZKmOpC2aS6zAag8LZyXVgWv1emIkSCMOyxkMUfR/BqDqi2fuzGOEdraNpnzyBZ/A7LLYAdc+9Lq5Ff92XRIsBBk/ogct44j3YWA4uh4WDuz5+MVxHtbnLu2oFdAFdrYBe2/4DaY5pX2EvymkAAAAASUVORK5CYII=" alt="QQ 2845816133" style="width:150px;height:150px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px;margin-top:10px">
+
+    <div class="pay-main">
+      <div class="qr-card">
+        <div class="qr-tabs" role="tablist" aria-label="选择收款方式">
+          <button type="button" class="qr-tab on" data-qr="wx" role="tab" aria-selected="true">微信收款码</button>
+          <button type="button" class="qr-tab ali" data-qr="ali" role="tab" aria-selected="false">支付宝收款码</button>
+        </div>
+        <div class="qr" id="qr-wx"><img src="images/qr-wechat.png" alt="微信收款码 · 收款人 Jason" loading="lazy" data-zoom="images/qr-wechat.png" data-zoom-cap="微信扫码付款 · 收款人：Jason" role="button" tabindex="0" title="点击放大"></div>
+        <div class="qr ali" id="qr-ali" hidden><img src="images/qr-alipay.png" alt="支付宝收款码 · 杰森小书屋" loading="lazy" data-zoom="images/qr-alipay.png" data-zoom-cap="支付宝扫码付款 · 收款人：杰森小书屋（**永）" role="button" tabindex="0" title="点击放大"></div>
+        <div class="qr-cap" id="qr-cap">微信扫码付款 · 收款人：<b>Jason</b><br>手机用户请长按图片识别，或点图片放大</div>
+      </div>
+      <div>
+        <h3>怎么付、付完做什么</h3>
+        <div class="scene">
+          <div><span class="tagx">推荐 · 自助</span><b>订阅三档 / 续费</b></div>
+          <p style="margin:6px 0 0">点上方 ① 或 ② 的按钮 → 弹层里会显示金额和<b>订单号</b>，扫这张码付款，<b>备注写订单号后 4 位</b> → 回到弹层填付款用的微信昵称，点「我已完成付款」→ 核对到账后<b>弹层自动出码</b>（通常 5 分钟内）。</p>
+        </div>
+        <div class="scene manual">
+          <div><span class="tagx">人工</span><b>直接转账 / 买断版</b></div>
+          <p style="margin:6px 0 0">扫左边的码，付款备注写清<b>「买断 1 台」或「买断 3 台」+ 你的微信号或邮箱</b>（也可以点上方 ③「买断下单」一键复制备注，微信 / 支付宝都能付），付款后加 QQ 发截图，核对后 24 小时内人工发码。</p>
+        </div>
+        <div class="pay-order">
+          <input id="pay-no" maxlength="32" placeholder="已有订单号？粘贴查询进度（形如 B261218A1B2C3D4）" autocomplete="off" spellcheck="false" aria-label="订单号">
+          <button type="button" id="pay-query">查订单状态</button>
+          <button type="button" id="pay-resume">继续未完成的订单</button>
+        </div>
+        <div class="pay-result" id="pay-result" aria-live="polite"></div>
+        <div class="pay-notice" style="margin:12px 0 0;background:#f0fdf4;border-color:#bbf7d0;color:#166534">
+          <div><b>防骗提醒：</b>只认准本页两张收款码（微信 <b>Jason</b> / 支付宝 <b>杰森小书屋（**永）</b>）。客服不会发其他链接让你付款，也不会索要你的订阅码或密码。</div>
+        </div>
+      </div>
     </div>
+
+    <div class="help-card">
+      <div><b>付款后没收到码？买之前有疑问？</b><br>加客服 QQ <b>2845816133</b>（Jason），备注订单号或你的问题；也可以发邮件到 <a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>。</div>
+      <div class="help-acts">
+        <button type="button" class="qqb" data-copy="2845816133">复制 QQ 号</button>
+        <a href="https://wpa.qq.com/msgrd?v=3&uin=2845816133&site=qq&menu=yes" target="_blank" rel="noopener">发起 QQ 会话</a>
+        <button type="button" data-copy="minyong.business@gmail.com">复制邮箱</button>
+      </div>
+      <details class="help-qr"><summary>展开 QQ 二维码</summary><img src="images/qq-qr.png" alt="QQ 2845816133" loading="lazy"></details>
+    </div>
+
+    <ul class="pay-notes">
+      <li>价格：以上方「档位与价格」为准（<a href="#pricing">点击查看档位</a>）；买断 1 台 ¥299 / 3 台 ¥499。</li>
+      <li>发票：单笔满 500 元可开电子普票，提前说明。</li>
+      <li>退款：付款后 7 天内且字符用量不足 20%，全额退；超出按剩余天数折算。</li>
+      <li>到期不续费：翻译降为免费版，订阅码与设置全部保留，续费后立即恢复，不自动扣款。</li>
+      <li>续费：在任意购买弹层底部点「续费 · 延长有效期」，或直接点上方 ② 自助续费，输入原订阅码选月数/年数付款，到期日自动顺延、码和设备绑定不变。</li>
+    </ul>
   </div>
 </section>
 
@@ -257,9 +393,14 @@
   <div class="wrap">
     <h2>售后与客服</h2>
     <p class="sub">付款后没收到码、激活不会、额度对不上，随时找我：QQ 最快，邮箱也行。</p>
-    <div class="qq-static">
-      <b>客服 QQ：2845816133</b>（Jason）· 邮箱：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a> · 技术支持页：<a href="support.html">support.html</a><br>
-      <b>加好友时请写明</b>：订单号（形如 B261218A1B2C3D4E）或你的问题，我按单核，不漏。
+    <div class="help-card" style="margin-top:0">
+      <div><b>客服 QQ：2845816133</b>（Jason）· 邮箱：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a> · 技术支持页：<a href="support.html">support.html</a><br><b>加好友时请写明</b>：订单号（形如 B261218A1B2C3D4）或你的问题，我按单核，不漏。</div>
+      <div class="help-acts">
+        <button type="button" class="qqb" data-copy="2845816133">复制 QQ 号</button>
+        <a href="https://wpa.qq.com/msgrd?v=3&uin=2845816133&site=qq&menu=yes" target="_blank" rel="noopener">发起 QQ 会话</a>
+        <button type="button" data-copy="minyong.business@gmail.com">复制邮箱</button>
+      </div>
+      <details class="help-qr"><summary>展开 QQ 二维码</summary><img src="images/qq-qr.png" alt="QQ 2845816133" loading="lazy"></details>
     </div>
   </div>
 </section>
@@ -278,7 +419,7 @@
       </details>
       <details>
         <summary>点「立即购买」之后会发生什么？</summary>
-        <p>当场弹出一张收款码，并在底下生成一个订单号（形如 B2612187A3C91），金额按你选的档位算好，不需要跳转到别的页面。你用微信扫码付款，把<b>订单号后 4 位</b>写进付款备注；付完在框里填一下付款昵称点「我已完成付款」，我核对到账后<strong>弹层里自动显示订阅码</strong>，同时这也是一笔可查的流水，不会漏单。</p>
+        <p>当场弹出一张收款码（微信 / 支付宝可切换），并在底下生成一个订单号（形如 B261218A1B2C3D4），金额按你选的档位算好，不需要跳转到别的页面。你扫码付款，把<b>订单号后 4 位</b>写进付款备注；付完在框里填一下付款昵称点「我已完成付款」，我核对到账后<strong>弹层里自动显示订阅码</strong>，同时这也是一笔可查的流水，不会漏单。</p>
       </details>
       <details>
         <summary>三档订阅和买断版有什么区别？</summary>
@@ -315,11 +456,23 @@
     <a href="support.html">技术支持</a>
     <a href="privacy.html">隐私政策</a>
     <span>联系：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></span>
-    <span style="margin-left:auto;color:#94a3b8">订阅三档支持自助下单、自助续费，付款后自动出码；买断版为微信人工收款。</span>
+    <span style="margin-left:auto;color:#94a3b8">订阅三档支持自助下单、自助续费，付款后自动出码；买断版为微信 / 支付宝人工收款。</span>
   </div>
 </footer>
 
-<script src="buy.js?v=4" defer></script>
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-label="收款码放大预览">
+  <button type="button" class="x" id="qr-close" aria-label="关闭">×</button>
+  <img id="qr-big" alt="收款码放大图">
+  <div class="cap" id="qr-big-cap"></div>
+</div>
+
+<div class="m-cta">
+  <div class="txt"><b>¥9.9/月起 · 7 天全功能试用</b>付款后自动出码</div>
+  <button type="button" data-buy="basic">立即购买</button>
+</div>
+
+<script src="buy.js?v=5" defer></script>
 <script src="qq.js?v=1" defer></script>
+<script src="pay.js?v=1" defer></script>
 </body>
 </html>

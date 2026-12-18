@@ -36,3 +36,7 @@
 .bb-state.err{color:#b91c1c}
 .bb-tip{font-size:12px;color:#94a3b8;margin-top:12px;line-height:1.65}
 .bb-tip a{color:#047857}
+/* 买断向导：支付宝海报为竖图，保持原始比例不拉伸 */
+#bo-qr{width:auto;height:210px;max-width:100%;object-fit:contain;padding:4px}
+#bo-contact{margin-bottom:9px}
+#bo-qr + .bb-hint{margin-top:4px}
