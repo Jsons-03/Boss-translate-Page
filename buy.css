@@ -1,4 +1,4 @@
-# 自助购买弹层（配合 buy.js）
+/* 自助购买弹层（配合 buy.js） */
 .bb-mask{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;z-index:99;
   align-items:center;justify-content:center;padding:18px;overflow:auto}
 .bb-mask.on{display:flex}
