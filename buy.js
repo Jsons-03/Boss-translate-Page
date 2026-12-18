@@ -1,23 +1,47 @@
-/* 自助购买弹层 v2：点「立即购买」→ 直接弹固定收款码 + 自动生成订单号 → 我已完成付款 → 轮询出码
-   不再跳付款页（付款页在 worker 域名上，国内手机打不开；固定收款码走本站图片，稳） */
+/* 自助购买 / 自助续费 弹层 v3
+   - 购买：点「立即购买」→ 弹固定收款码 + 自动生成订单号（64 位随机）→ 我已完成付款 → 轮询出码
+   - 续费：点「续费 / 我要续费」→ 填订阅码（BTK.…）→ 选月付/年付 → 按原档位报价 → 扫码付款 → 到期日自动延长
+   - 订单密钥 secret 只存在本页 sessionStorage（防别人拿订单号冒领订阅码）
+   - 金额一律以 Worker 返回为准；付款页（/pay）不再吐出订阅码 */
 (function () {
   var API = 'https://boss-relay.minyong-business.workers.dev';
   var WX_QR = 'images/qr-wechat.png';
+  var QQ = '2845816133';
   var PLANS = {
     lite: { name: '轻量版', m: 9.9, y: 88 },
     basic: { name: '标准版', m: 29, y: 288 },
     pro: { name: '专业版', m: 69, y: 688 }
   };
+  var SS_KEY = 'bossBuyOrderV3';
 
-  var st = { plan: 'basic', months: 1, no: '', claimed: false, code: '', err: '', busy: false, timer: 0 };
+  var st = {
+    mode: 'new', plan: 'basic', months: 1,
+    target: '', no: '', secret: '', claimed: false,
+    licCode: '', err: '', busy: false, timer: 0,
+    amount: 0, planName: '', monthsText: '', expectedExp: '', curExp: '', done: ''
+  };
   var mask = null, body = null;
 
-  function money(n) { return (Math.round(n * 100) / 100).toFixed(n % 1 === 0 ? 0 : 2); }
+  function money(n) { return (Math.round(Number(n) * 100) / 100).toFixed(Number(n) % 1 === 0 ? 0 : 2); }
   function price(plan, months) {
     var p = PLANS[plan];
     return months % 12 === 0 ? p.y * (months / 12) : p.m * months;
   }
   function tail(no) { return no ? no.slice(-4) : ''; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function saveOrder() {
+    try {
+      sessionStorage.setItem(SS_KEY, JSON.stringify({
+        mode: st.mode, plan: st.plan, months: st.months, no: st.no, secret: st.secret,
+        target: st.target, amount: st.amount, planName: st.planName, expectedExp: st.expectedExp
+      }));
+    } catch (e) { /* 隐私模式忽略 */ }
+  }
+  function clearOrder() { try { sessionStorage.removeItem(SS_KEY); } catch (e) { } }
 
   function build() {
     if (mask) return;
@@ -42,46 +66,101 @@
     if (mask) mask.classList.remove('on');
     stopPoll();
   }
-
   function stopPoll() { if (st.timer) { clearInterval(st.timer); st.timer = 0; } }
 
-  function render() {
-    var p = PLANS[st.plan], months = st.months;
-    var tot = price(st.plan, months);
-    var per = months % 12 === 0 ? '年付 · 相当于 ¥' + money(tot / (months / 12) / 12) + ' / 月' : '按月付';
-    mask.querySelector('#bb-title').textContent = p.name + ' · 立即购买';
+  function qqLine(extra) {
+    return '<div class="bb-tip">' + extra + ' 加客服 QQ：' +
+      '<a href="https://wpa.qq.com/msgrd?v=3&uin=' + QQ + '&site=qq&menu=yes" target="_blank" rel="noopener"><b>' + QQ + '</b></a>' +
+      '（好友验证填「Boss翻译」）' + (st.no ? '，带上订单号 <b>' + esc(st.no) + '</b>' : '') + '。</div>';
+  }
 
-    /* 已出码：只显示码 + 复制 */
-    if (st.code) {
+  function render() {
+    var p = PLANS[st.plan] || PLANS.basic, months = st.months;
+
+    /* ---------- 已完成：新购出码 / 续费成功 ---------- */
+    if (st.done === 'new' && st.licCode) {
+      mask.querySelector('#bb-title').textContent = (st.planName || p.name) + ' · 订阅码';
       body.innerHTML =
-        '<div class="bb-state">付款已核对，订阅码如下</div>' +
-        '<div class="bb-code" id="bb-code">' + st.code + '</div>' +
+        '<div class="bb-state">付款已核对，订阅码如下（已尝试复制到剪贴板）</div>' +
+        '<div class="bb-code" id="bb-code">' + esc(st.licCode) + '</div>' +
         '<button class="bb-btn" type="button" data-act="copy">复制订阅码</button>' +
         '<div class="bb-tip">点浏览器工具栏的「译」图标 → 上方状态条进「授权」页 → 粘进「激活码」→ 点「激活」；' +
         '再去「接口」页把服务商选成「订阅服务」，点「测试连接」显示译文就通了。<br>' +
-        '这台电脑没装扩展？把这枚码存到手机/网盘，换机器再粘。</div>';
+        '这枚码只在这里显示一次，请顺手存到手机/网盘，换电脑再粘。</div>' +
+        qqLine('没收到码或码不对？');
+      return;
+    }
+    if (st.done === 'renew') {
+      mask.querySelector('#bb-title').textContent = '续费成功';
+      body.innerHTML =
+        '<div class="bb-state">已核对到账，有效期已延长</div>' +
+        '<div class="bb-code" id="bb-code">' + esc(st.licCode) + '</div>' +
+        '<button class="bb-btn" type="button" data-act="copy">复制订阅码</button>' +
+        '<div class="bb-tip">订阅码不变，到期日已延长至 <b>' + esc(st.expectedExp || '—') + '</b>' +
+        (st.curExp ? '（原到期日 ' + esc(st.curExp) + '）' : '') + '。<br>' +
+        '回到扩展点「刷新」即可看到新的到期日，无需重新激活。</div>' +
+        qqLine('到期日没变？');
       return;
     }
 
-    var html =
-      '<div class="bb-seg">' +
-        '<button type="button" data-months="1" class="' + (months === 1 ? 'on' : '') + '">月付 ¥' + money(p.m) + '</button>' +
-        '<button type="button" data-months="12" class="' + (months === 12 ? 'on' : '') + '">年付 ¥' + money(p.y) + '</button>' +
-      '</div>' +
-      '<div class="bb-money">¥' + money(tot) + '<small>' + per + '</small></div>' +
+    var html = '';
+
+    /* ---------- 续费第 1 步：填码 + 选时长 ---------- */
+    if (st.mode === 'renew' && !st.no) {
+      mask.querySelector('#bb-title').textContent = '订阅续费';
+      html =
+        '<div class="bb-hint">把扩展「授权」页里的订阅码（<b>BTK.</b> 开头那串）粘进来，按原档位续费，码不变、到期日自动延长。</div>' +
+        '<input class="bb-in" id="bb-target" maxlength="64" placeholder="BTK.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" ' +
+          'value="' + esc(st.target) + '" autocomplete="off" spellcheck="false">' +
+        '<div class="bb-seg">' +
+          '<button type="button" data-months="1" class="' + (months === 1 ? 'on' : '') + '">续 1 个月</button>' +
+          '<button type="button" data-months="12" class="' + (months === 12 ? 'on' : '') + '">续 1 年（更省）</button>' +
+        '</div>' +
+        '<div class="bb-tip">月付价：轻量版 ¥9.9 / 标准版 ¥29 / 专业版 ¥69；年付：¥88 / ¥288 / ¥688。<br>' +
+        '还没买过？关掉本窗口，点页面上的档位卡片「立即购买」。</div>' +
+        '<button class="bb-btn" type="button" data-act="quote"' + (st.busy ? ' disabled' : '') + '>下一步：生成续费订单</button>' +
+        '<div class="bb-state' + (st.err ? ' err' : '') + '" id="bb-state">' + esc(st.err || '') + '</div>';
+      body.innerHTML = html;
+      return;
+    }
+
+    /* ---------- 购买 / 续费第 2 步：金额 + 收款码 + 订单号 ---------- */
+    var title = st.mode === 'renew' ? '订阅续费 · 扫码付款' : (p.name + ' · 立即购买');
+    mask.querySelector('#bb-title').textContent = title;
+
+    var tot = st.no && st.amount ? Number(st.amount) : (st.mode === 'renew' ? 0 : price(st.plan, months));
+    var per = st.mode === 'renew'
+      ? (st.planName ? st.planName + (st.monthsText ? ' · ' + st.monthsText : '') : '按原档位续费')
+      : (months % 12 === 0 ? '年付 · 相当于 ¥' + money(tot / (months / 12) / 12) + ' / 月' : '按月付');
+
+    if (st.mode === 'new' && !st.no) {
+      html +=
+        '<div class="bb-seg">' +
+          '<button type="button" data-months="1" class="' + (months === 1 ? 'on' : '') + '">月付 ¥' + money(p.m) + '</button>' +
+          '<button type="button" data-months="12" class="' + (months === 12 ? 'on' : '') + '">年付 ¥' + money(p.y) + '</button>' +
+        '</div>';
+    }
+    if (tot > 0) {
+      html += '<div class="bb-money">¥' + money(tot) + '<small>' + esc(per) + '</small></div>';
+      if (st.mode === 'renew' && st.expectedExp) {
+        html += '<div class="bb-hint">续费后到期日预计为 <b>' + esc(st.expectedExp) + '</b>，订阅码不变。</div>';
+      }
+    }
+    html +=
       '<img class="bb-qr" id="bb-qr" alt="微信收款码" src="' + WX_QR + '" ' +
         'style="object-fit:contain;background:#fff;padding:6px;box-sizing:border-box">';
 
     if (st.no) {
       html +=
-        '<div class="bb-no">订单号 <code id="bb-no">' + st.no + '</code></div>' +
+        '<div class="bb-no">订单号 <code id="bb-no">' + esc(st.no) + '</code>' +
+          (st.mode === 'renew' ? '<small> · 续费 <code>' + esc(st.target.slice(-8)) + '…</code></small>' : '') + '</div>' +
         '<div class="bb-hint">微信扫码付款，<b>金额按 ¥' + money(tot) + ' 付</b>；' +
         '付款备注请写 <b>' + tail(st.no) + '</b>（订单号后 4 位，方便对账）</div>';
     } else if (st.err) {
       html +=
         '<div class="bb-no">订单号 <code>生成失败</code></div>' +
         '<div class="bb-hint">网络没连上，订单号没生成。可以先点下面的按钮重试；' +
-        '急着付款就扫码付款后备注你的微信号，再发邮件到 ' +
+        '急着付款就扫码付款后备注你的微信号，再加客服 QQ 或发邮件到 ' +
         '<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>。</div>' +
         '<button class="bb-btn ghost" type="button" data-act="retry">重新生成订单号</button>';
     } else {
@@ -93,7 +172,8 @@
     if (st.claimed) {
       html +=
         '<button class="bb-btn" type="button" disabled>已提交，等待发码…</button>' +
-        '<div class="bb-state">已收到你的付款申报。核对到账后这里会自动变出订阅码（通常 5 分钟内，别关页面）</div>';
+        '<div class="bb-state">已收到你的付款申报。核对到账后这里会自动变出' +
+        (st.mode === 'renew' ? '续费结果' : '订阅码') + '（通常 5 分钟内，别关页面）</div>';
     } else {
       html +=
         '<input class="bb-in" id="bb-payer" maxlength="40" placeholder="付款用的微信昵称（对账用，必填）">' +
@@ -101,12 +181,8 @@
         '<button class="bb-btn" type="button" data-act="claim"' + (st.no ? '' : ' disabled') + '>我已完成付款</button>' +
         '<div class="bb-state" id="bb-state"></div>';
     }
-
-    html +=
-      '<div class="bb-tip">付完记得点「我已完成付款」并填微信昵称——我核对到微信账单后发码。' +
-      '钱付了但 10 分钟没出码？带订单号 <b>' + (st.no || '（见上方）') + '</b> 发邮件到 ' +
-      '<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>，我人工补发。</div>';
-
+    html += qqLine('付完记得点「我已完成付款」并填微信昵称——核对微信账单后自动发码；' +
+      (st.mode === 'renew' ? '10 分钟没到账？' : '钱付了但 10 分钟没出码？'));
     body.innerHTML = html;
   }
 
@@ -117,32 +193,78 @@
     el.className = 'bb-state' + (isErr ? ' err' : '');
   }
 
+  /* 新购下单 */
   function create() {
-    st.no = ''; st.claimed = false; st.code = ''; st.err = ''; st.busy = false;
-    stopPoll();
+    st.no = ''; st.secret = ''; st.claimed = false; st.done = ''; st.err = ''; st.busy = false;
+    st.licCode = ''; st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = '';
+    stopPoll(); clearOrder();
     render();
     fetch(API + '/buy', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ plan: st.plan, months: st.months })
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.ok) throw new Error('down');
-      st.no = d.no;
-      render();
-      startPoll();
+      if (!d || !d.ok) throw new Error((d && d.error && d.error.message) || '下单失败');
+      st.no = d.no; st.secret = d.secret || ''; st.amount = Number(d.amount) || 0;
+      st.planName = d.planName || ''; st.monthsText = monthsLabel(d.months);
+      saveOrder(); render(); startPoll();
     }).catch(function () {
-      st.err = 'down';
-      render();
+      st.err = 'down'; render();
     });
+  }
+
+  function monthsLabel(m) {
+    m = Number(m) || 1;
+    return m % 12 === 0 ? (m / 12) + ' 年' : m + ' 个月';
+  }
+
+  /* 续费：先报价建单 */
+  function quote() {
+    var elIn = body.querySelector('#bb-target');
+    var code = (elIn ? elIn.value : st.target || '').trim().replace(/\s+/g, '');
+    if (!code) { state('请先粘贴订阅码（BTK. 开头）', true); return; }
+    if (!/^BTK\./i.test(code)) { state('订阅码应以 BTK. 开头，可在扩展「授权」页复制', true); return; }
+    st.target = code; st.busy = true; st.err = ''; render();
+    fetch(API + '/renew/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: code, months: st.months })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      st.busy = false;
+      if (!d || !d.ok) { st.err = (d && d.error && d.error.message) || '续费下单失败，请核对订阅码'; render(); return; }
+      st.no = d.no; st.secret = d.secret || ''; st.amount = Number(d.amount) || 0;
+      st.planName = d.planName || ''; st.monthsText = monthsLabel(d.months);
+      st.expectedExp = d.expectedExp || ''; st.curExp = d.currentExp || '';
+      saveOrder(); render(); startPoll();
+    }).catch(function () { st.busy = false; st.err = '网络没连上，请再点一次'; render(); });
   }
 
   function startPoll() {
     stopPoll();
     st.timer = setInterval(function () {
       if (!st.no) return;
-      fetch(API + '/order?no=' + encodeURIComponent(st.no)).then(function (r) { return r.json(); })
+      fetch(API + '/order?no=' + encodeURIComponent(st.no) + '&s=' + encodeURIComponent(st.secret))
+        .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (d && d.status === 'paid' && d.code) { st.code = d.code; stopPoll(); render(); }
+          if (!d || !d.ok) return;
+          if (d.status === 'paid') {
+            stopPoll();
+            if (d.kind === 'renew') {
+              st.licCode = d.code || st.target; st.expectedExp = d.exp || st.expectedExp; st.done = 'renew';
+            } else {
+              st.licCode = d.code || ''; st.done = 'new';
+              if (d.code) { try { navigator.clipboard && navigator.clipboard.writeText(d.code); } catch (e) { } }
+            }
+            render(); return;
+          }
+          if (d.status === 'rejected') {
+            stopPoll(); st.err = 'rej'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
+            render(); state('这笔订单未通过核对（没查到对应付款或金额不符）。可重新下单，或加客服 QQ 咨询', true); return;
+          }
+          if (d.status === 'expired') {
+            stopPoll(); st.err = 'exp'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
+            render(); state('订单已过期，请重新下单', true);
+          }
         }).catch(function () { });
     }, 3500);
   }
@@ -169,13 +291,17 @@
     if (t.dataset && t.dataset.months) {
       var m = Number(t.dataset.months);
       if (m === st.months || st.busy) return;
-      st.months = m; create(); return;
+      st.months = m;
+      if (st.mode === 'renew') { var elIn = body.querySelector('#bb-target'); if (elIn) st.target = elIn.value; st.err = ''; st.no = ''; st.busy = false; render(); }
+      else create();
+      return;
     }
     var act = t.dataset && t.dataset.act;
-    if (act === 'copy') { copy(st.code, t); return; }
-    if (act === 'retry') { create(); return; }
+    if (act === 'copy') { copy(st.licCode, t); return; }
+    if (act === 'retry') { if (st.mode === 'renew') { st.no = ''; st.err = ''; render(); } else create(); return; }
+    if (act === 'quote') { quote(); return; }
     if (act === 'claim') {
-      if (!st.no) { return; }
+      if (!st.no) return;
       var payer = (body.querySelector('#bb-payer') || {}).value || '';
       var note = (body.querySelector('#bb-note') || {}).value || '';
       payer = payer.replace(/^\s+|\s+$/g, '');
@@ -184,10 +310,15 @@
       fetch(API + '/buy/claim', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ no: st.no, payer: payer, note: note.replace(/^\s+|\s+$/g, '') })
+        body: JSON.stringify({ no: st.no, s: st.secret, payer: payer, note: note.replace(/^\s+|\s+$/g, '') })
       }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d && d.ok) { st.claimed = true; render(); return; }
-        if (d && d.status === 'paid') { st.code = d.code; render(); return; }
+        if (d && d.ok && d.status === 'claimed') { st.claimed = true; render(); return; }
+        if (d && d.ok && d.status === 'paid') {
+          stopPoll();
+          if (d.kind === 'renew') { st.licCode = d.code || st.target; st.expectedExp = d.exp || st.expectedExp; st.done = 'renew'; }
+          else { st.licCode = d.code || ''; st.done = 'new'; }
+          render(); return;
+        }
         t.disabled = false; t.textContent = '我已完成付款';
         state((d && d.error && d.error.message) || '提交失败，请重试', true);
       }).catch(function () {
@@ -197,14 +328,50 @@
     }
   }
 
+  /* 恢复刷新前没走完的订单（同一个标签页内） */
+  function resumeIfAny() {
+    try {
+      var raw = sessionStorage.getItem(SS_KEY);
+      if (!raw) return false;
+      var s = JSON.parse(raw);
+      if (!s || !s.no || !s.secret) return false;
+      st.mode = s.mode === 'renew' ? 'renew' : 'new';
+      st.plan = PLANS[s.plan] ? s.plan : 'basic';
+      st.months = Number(s.months) || 1;
+      st.no = s.no; st.secret = s.secret; st.target = s.target || '';
+      st.amount = Number(s.amount) || 0; st.planName = s.planName || '';
+      st.expectedExp = s.expectedExp || ''; st.monthsText = monthsLabel(st.months);
+      st.claimed = false; st.done = ''; st.err = '';
+      return true;
+    } catch (e) { return false; }
+  }
+
   function open(plan) {
     if (!PLANS[plan]) return;
     build();
-    st.plan = plan; st.months = 1; st.code = ''; st.claimed = false; st.no = '';
-    st.err = ''; st.busy = false;
+    stopPoll(); clearOrder();
+    st.mode = 'new'; st.plan = plan; st.months = 1; st.claimed = false; st.no = ''; st.secret = '';
+    st.licCode = ''; st.done = ''; st.err = ''; st.busy = false;
+    st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = ''; st.target = '';
     body.innerHTML = '';
     mask.classList.add('on');
+    render();
     create();
+  }
+
+  function openRenew(code) {
+    build();
+    stopPoll(); clearOrder();
+    if (!resumeIfAny()) {
+      st.mode = 'renew'; st.months = 1; st.no = ''; st.secret = ''; st.claimed = false;
+      st.licCode = ''; st.done = ''; st.err = ''; st.busy = false;
+      st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = '';
+      st.target = String(code || '').trim();
+    }
+    body.innerHTML = '';
+    mask.classList.add('on');
+    render();
+    if (st.no) startPoll();
   }
 
   function bind() {
@@ -215,9 +382,18 @@
         open(this.getAttribute('data-buy'));
       });
     }
+    var ren = document.querySelectorAll('[data-renew]');
+    for (var j = 0; j < ren.length; j++) {
+      ren[j].addEventListener('click', function (e) {
+        e.preventDefault();
+        openRenew(this.getAttribute('data-renew') || '');
+      });
+    }
+    /* 从扩展「去续费」跳过来：/#renew 直接打开续费弹层 */
+    if (/^#renew/i.test(location.hash || '')) openRenew('');
   }
 
-  window.BossBuy = { open: open, close: close };
+  window.BossBuy = { open: open, openRenew: openRenew, close: close };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
