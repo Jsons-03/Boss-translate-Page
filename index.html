@@ -6,21 +6,15 @@
 <title>Boss翻译助手 · 购买与激活</title>
 <meta name="description" content="Boss翻译助手：网页输入框里按一下空格，中 ↔ 英/西/法/阿/葡 双向翻译。三档订阅与买断版价格、付款与激活说明。">
 <style>
-  :root{
-    --green:#059669; --green-d:#047857; --green-soft:#ecfdf5;
-    --ink:#0f172a; --ink2:#475569; --line:#e5e7eb; --bg:#f7f9fb;
-  }
+  :root{--green:#059669; --green-d:#047857; --green-soft:#ecfdf5; --ink:#0f172a; --ink2:#475569; --line:#e5e7eb; --bg:#f7f9fb;}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
-    -webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
   a{color:var(--green-d);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:920px;margin:0 auto;padding:0 20px}
   header{background:linear-gradient(135deg,#10b981,#047857);color:#fff;padding:14px 0}
   header .wrap{display:flex;align-items:center;gap:12px}
-  .logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);
-    border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:800;font-size:18px}
+  .logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-weight:800;font-size:18px}
   header b{font-size:17px;letter-spacing:.2px}
   header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}
   header nav a{color:rgba(255,255,255,.9)}
@@ -34,8 +28,7 @@
   .btn.primary:hover{background:var(--green-d);text-decoration:none}
   .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
   .btn.ghost:hover{border-color:var(--green);text-decoration:none}
-  .demo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0 0;
-    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;color:#334155}
+  .demo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.9;color:#334155}
   .demo .out{color:var(--green-d);font-weight:650}
   .demo .dim{color:#94a3b8}
   section{padding:34px 0}
@@ -46,15 +39,11 @@
   .card h3{margin:0 0 8px;font-size:15.5px}
   .card p{margin:0;font-size:14px;color:var(--ink2);line-height:1.7}
   .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;
-    padding:16px 18px 16px 56px;position:relative;font-size:14.5px}
-  .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:24px;height:24px;
-    border-radius:50%;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;
-    font-weight:700;font-size:13px}
+  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 56px;position:relative;font-size:14.5px}
+  .steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:24px;height:24px;border-radius:50%;background:var(--green-soft);color:var(--green-d);display:grid;place-items:center;font-weight:700;font-size:13px}
   .steps b{display:block;margin-bottom:2px}
   .steps span{color:var(--ink2)}
-  .pay{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;
-    background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .pay{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
   .qr{width:220px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
   .qr img{width:100%;height:auto;display:block}
   .qr-cap{font-size:12.5px;color:var(--ink2);margin-top:8px;text-align:center;line-height:1.5}
@@ -66,17 +55,13 @@
   details p{margin:10px 0 0;font-size:14px;color:var(--ink2)}
   footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;font-size:13px;color:var(--ink2)}
   footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-  .note{background:var(--green-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;
-    font-size:13.5px;color:#065f46;margin-top:16px}
+  .note{background:var(--green-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#065f46;margin-top:16px}
   .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;
-    display:flex;flex-direction:column}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
   .plan.hot{border-color:var(--green);box-shadow:0 8px 26px rgba(5,150,105,.12);position:relative}
-  .plan.hot::after{content:"最受欢迎";position:absolute;top:-11px;right:18px;background:var(--green);
-    color:#fff;font-size:12px;font-weight:650;padding:3px 12px;border-radius:999px}
+  .plan.hot::after{content:"最受欢迎";position:absolute;top:-11px;right:18px;background:var(--green);color:#fff;font-size:12px;font-weight:650;padding:3px 12px;border-radius:999px}
   .plan.buy{border-color:#f59e0b;box-shadow:0 8px 26px rgba(245,158,11,.12);position:relative}
-  .plan.buy::after{content:"一次买断";position:absolute;top:-11px;right:18px;background:#f59e0b;
-    color:#fff;font-size:12px;font-weight:650;padding:3px 12px;border-radius:999px}
+  .plan.buy::after{content:"一次买断";position:absolute;top:-11px;right:18px;background:#f59e0b;color:#fff;font-size:12px;font-weight:650;padding:3px 12px;border-radius:999px}
   .plan h3{margin:0 0 4px;font-size:18px;letter-spacing:-.2px}
   .plan .tag{margin:0 0 16px;font-size:13.5px;color:var(--ink2)}
   .price{font-size:36px;font-weight:800;line-height:1;letter-spacing:-1.2px}
@@ -86,6 +71,8 @@
   .plan li{display:flex;gap:8px;line-height:1.55}
   .plan li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
   .plan .btn{margin-top:auto;text-align:center}
+  .qq-static{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;font-size:14px;line-height:1.8;color:var(--ink2)}
+  .qq-static b{color:var(--ink)}
   @media (max-width:720px){
     .plans{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr}
@@ -106,6 +93,7 @@
       <a href="#features">功能</a>
       <a href="#pricing">档位</a>
       <a href="#how">购买</a>
+      <a href="#support">客服 QQ</a>
       <a href="support.html">技术支持</a>
       <a href="privacy.html">隐私政策</a>
     </nav>
@@ -225,12 +213,12 @@
     <p class="sub">不注册账号、不绑定手机号，一枚码就是一份授权。订阅三档支持在线自助下单，付款完自动出码。</p>
     <ol class="steps">
       <li><b>选档位，点「立即购买」</b><span>轻量版 ¥9.9 / 月、标准版 ¥29 / 月、专业版 ¥69 / 月；年付 ¥88 / ¥288 / ¥688。点按钮会当场弹出收款码，底下自动生成你这单的<b>订单号</b>，金额已经算好，直接扫就行。买断版 ¥299（1 台）或 ¥499（3 台）走人工，见下方「付款方式」。</span></li>
-      <li><b>扫码付款，点「我已完成付款」</b><span>弹层里就是收款码，微信扫码按框上金额付款，<b>备注写订单号后 4 位</b>。付完在同一个框里填一下付款用的微信昵称，点「我已完成付款」，我核对到账后<b>弹层里自动变出订阅码</b>，不用等邮件、不用加微信。</span></li>
+      <li><b>扫码付款，点「我已完成付款」</b><span>弹层里就是收款码，微信扫码按框上金额付款，<b>备注写订单号后 4 位</b>。付完在同一个框里填一下付款用的微信昵称，点「我已完成付款」，我核对到账后<b>弹层里自动变出订阅码</b>。扫不了码、付完一直没动静？直接加 QQ <b>2845816133</b>。</span></li>
       <li><b>粘进扩展激活</b><span>点浏览器工具栏的「译」图标 → 点上方状态条进「授权」页 → 把码粘进「激活码」→ 点「激活」。订阅码显示「标准版 · 剩 N 天」，买断码显示「买断版 · 永久」即成功。</span></li>
       <li><b>接口按类型设置</b><span>订阅：切到「接口」页 → 服务商选「订阅服务」→ 点「测试连接」，显示译文就通了。买断：服务商选 DeepSeek / OpenAI / DeepL 等，填入你自己的 API Key，点「测试连接」。</span></li>
     </ol>
     <div class="note">
-      换电脑怎么办：订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件，我帮你清空旧的设备绑定，码不变。买断码是本地离线码（1 台或 3 台），换机同样联系我人工处理。
+      换电脑怎么办：订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件或加 QQ，我帮你清空旧的设备绑定，码不变。买断码是本地离线码（1 台或 3 台），换机同样联系我人工处理。
     </div>
   </div>
 </section>
@@ -258,6 +246,21 @@
         </ul>
       </div>
     </div>
+    <div class="qq-static">
+      <b>付款后没收到码？买之前有疑问？</b>加 <b>QQ 2845816133</b>（Jason），备注订单号或你的问题；也可发邮件到 <a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>。<br>
+      <img src="data:image/png;base64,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" alt="QQ 2845816133" style="width:150px;height:150px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:4px;margin-top:10px">
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>售后与客服</h2>
+    <p class="sub">付款后没收到码、激活不会、额度对不上，随时找我：QQ 最快，邮箱也行。</p>
+    <div class="qq-static">
+      <b>客服 QQ：2845816133</b>（Jason）· 邮箱：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a> · 技术支持页：<a href="support.html">support.html</a><br>
+      <b>加好友时请写明</b>：订单号（形如 B261218694FD4）或你的问题，我按单核，不漏。
+    </div>
   </div>
 </section>
 
@@ -265,6 +268,14 @@
   <div class="wrap">
     <h2>常见问题</h2>
     <div style="margin-top:16px">
+      <details>
+        <summary>付款后一直没收到订阅码怎么办？</summary>
+        <p>先在弹层里点一次「我已完成付款」并填上付款用的微信昵称（没填昵称我对不上账）。超过 10 分钟还没出码，直接加 <b>QQ 2845816133</b> 或发邮件到 minyong.business@gmail.com，把<b>订单号</b>和付款截图发我，我核对到账后人工补发，不会让你白付。</p>
+      </details>
+      <details>
+        <summary>买之前想先问几个问题（能不能翻阿语 / 能用几台电脑 / 怎么开票）？</summary>
+        <p>直接加 <b>QQ 2845816133</b>，备注一句你要问的，我看到就回；打不开 QQ 也可发邮件到 minyong.business@gmail.com。</p>
+      </details>
       <details>
         <summary>点「立即购买」之后会发生什么？</summary>
         <p>当场弹出一张收款码，并在底下生成一个订单号（形如 B2612187A3C91），金额按你选的档位算好，不需要跳转到别的页面。你用微信扫码付款，把<b>订单号后 4 位</b>写进付款备注；付完在框里填一下付款昵称点「我已完成付款」，我核对到账后<strong>弹层里自动显示订阅码</strong>，同时这也是一笔可查的流水，不会漏单。</p>
@@ -275,7 +286,7 @@
       </details>
       <details>
         <summary>激活码会不会被别人看到？</summary>
-        <p>码只在你本机与我的台账里，扩展不会把它显示在页面上；订阅码可绑定有限台数，泄露了发邮件给我，我可以吊销重发。</p>
+        <p>码只在你本机与我的台账里，扩展不会把它显示在页面上；订阅码可绑定有限台数，泄露了发邮件或加 QQ 给我，我可以吊销重发。</p>
       </details>
       <details>
         <summary>翻译的文字会被你们保存吗？</summary>
@@ -300,6 +311,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Boss翻译助手</span>
+    <a href="#support">客服 QQ 2845816133</a>
     <a href="support.html">技术支持</a>
     <a href="privacy.html">隐私政策</a>
     <span>联系：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></span>
@@ -308,5 +320,6 @@
 </footer>
 
 <script src="buy.js?v=3" defer></script>
+<script src="qq.js?v=1" defer></script>
 </body>
 </html>
