@@ -142,7 +142,79 @@
     });
   }
 
-  function init() { bindQrTabs(); bindZoom(); bindCopy(); bindOrderActions(); }
+  var billingMode = 'm';
+
+  function setBilling(mode) {
+    billingMode = mode === 'y' ? 'y' : 'm';
+    var isY = billingMode === 'y';
+    var seg = $('billing-seg');
+    if (seg) {
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-billing]'), function (btn) {
+        var on = (btn.getAttribute('data-billing') === 'y') === isY;
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    var root = $('pricing');
+    if (root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.plan[data-plan]'), function (plan) {
+        var amt = plan.querySelector('.amt');
+        var per = plan.querySelector('.per');
+        var sub = plan.querySelector('.price-sub');
+        if (amt) amt.textContent = amt.getAttribute(isY ? 'data-y' : 'data-m');
+        if (per) per.textContent = per.getAttribute(isY ? 'data-y' : 'data-m');
+        if (sub) sub.textContent = sub.getAttribute(isY ? 'data-y' : 'data-m');
+        var save = plan.querySelector('[data-switch-year]');
+        if (save) {
+          var n = plan.getAttribute('data-save') || '';
+          save.innerHTML = isY
+            ? ('年付已省 ¥' + n + ' · 按 10 个月计')
+            : ('年付立省 ¥' + n + ' <span>→</span>');
+          save.classList.toggle('is-static', isY);
+        }
+        var buy = plan.querySelector('[data-buy]');
+        if (buy) buy.setAttribute('data-months', isY ? '12' : '1');
+      });
+    }
+    var mBtn = document.querySelector('.m-cta [data-buy]');
+    if (mBtn) mBtn.setAttribute('data-months', isY ? '12' : '1');
+    var mTitle = $('m-cta-title');
+    if (mTitle) mTitle.textContent = isY ? '¥88/年起 · 7 天全功能试用' : '¥9.9/月起 · 7 天全功能试用';
+  }
+
+  function bindBilling() {
+    var seg = $('billing-seg');
+    if (seg) {
+      Array.prototype.forEach.call(seg.querySelectorAll('[data-billing]'), function (btn) {
+        btn.addEventListener('click', function () { setBilling(btn.getAttribute('data-billing')); });
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-switch-year]'), function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.classList.contains('is-static')) return;
+        setBilling('y');
+      });
+    });
+  }
+
+  function bindBuyoutSeats() {
+    var seg = $('bo-seg'), total = $('bo-total'), go = $('bo-go');
+    if (!seg || !total || !go) return;
+    Array.prototype.forEach.call(seg.querySelectorAll('[data-bo-seats]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var seats = Number(btn.getAttribute('data-bo-seats')) === 3 ? 3 : 1;
+        Array.prototype.forEach.call(seg.querySelectorAll('[data-bo-seats]'), function (b) {
+          var on = b === btn;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        total.textContent = seats === 3 ? '¥499' : '¥299';
+        go.setAttribute('data-buyout', String(seats));
+      });
+    });
+  }
+
+  function init() { bindQrTabs(); bindZoom(); bindCopy(); bindOrderActions(); bindBilling(); bindBuyoutSeats(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

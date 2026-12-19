@@ -409,11 +409,11 @@
     } catch (e) { return false; }
   }
 
-  function open(plan) {
+  function open(plan, months) {
     if (!PLANS[plan]) return;
     build();
     stopPoll(); clearOrder();
-    st.mode = 'new'; st.plan = plan; st.months = 1; st.claimed = false; st.no = ''; st.secret = '';
+    st.mode = 'new'; st.plan = plan; st.months = Number(months) === 12 ? 12 : 1; st.claimed = false; st.no = ''; st.secret = '';
     st.licCode = ''; st.done = ''; st.err = ''; st.busy = false;
     st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = ''; st.target = '';
     st.seats = 1; st.pay = 'wx'; st.contact = '';
@@ -486,7 +486,7 @@
     for (var i = 0; i < list.length; i++) {
       list[i].addEventListener('click', function (e) {
         e.preventDefault();
-        open(this.getAttribute('data-buy'));
+        open(this.getAttribute('data-buy'), this.getAttribute('data-months'));
       });
     }
     var ren = document.querySelectorAll('[data-renew]');
