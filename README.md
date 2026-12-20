@@ -33,3 +33,4 @@ python -m http.server 8080      # 然后浏览器打开 http://localhost:8080
 - 本仓库必须**公开**（私有仓库开 Pages 需付费）。
 - 页面内不要放 API Key、私钥、签发台账等任何机密。
 - 本站不含在线支付，付款与发码均为人工完成，符合 Chrome 应用商店对站外付费的披露要求。
+- 页面已加 CSP（`<meta http-equiv="Content-Security-Policy">`）与防 iframe 套壳脚本 `frame-guard.js`；新增外部脚本、样式或接口域名时需同步更新 CSP，否则会被浏览器拦截。
