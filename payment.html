@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://boss-relay.minyong-business.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <style>html{display:none!important}html.fg-ok{display:block!important}</style>
+<noscript><style>html{display:block!important}</style></noscript>
 <script src="frame-guard.js?v=1"></script>
 <meta name="theme-color" content="#255A41">
 <title>付款说明 · 微信、支付宝与 Creem | Boss翻译助手</title>
@@ -22,13 +23,21 @@
 <meta property="og:description" content="Boss翻译助手付款说明：人民币支持微信与支付宝扫码，订阅自助出码、买断人工发码；美元通过扩展内 Creem 收银台支付并自动发码。含订单查询与防骗提醒。">
 <meta property="og:url" content="https://boss-translator.online/payment.html">
 <meta property="og:image" content="https://boss-translator.online/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="付款说明 · 微信、支付宝与 Creem | Boss翻译助手">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="付款说明 · 微信、支付宝与 Creem | Boss翻译助手">
+<meta name="twitter:description" content="Boss翻译助手付款说明：人民币支持微信与支付宝扫码，订阅自助出码、买断人工发码；美元通过扩展内 Creem 收银台支付并自动发码。含订单查询与防骗提醒。">
+<meta name="twitter:image" content="https://boss-translator.online/images/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="buy.css?v=6">
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="buy.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://boss-translator.online/"},{"@type":"ListItem","position":2,"name":"付款说明","item":"https://boss-translator.online/payment.html"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><div class="noscript-note">本页需要启用 JavaScript 才能正常显示导航与交互。 / This page needs JavaScript for navigation and interactive features.</div></noscript>
 <header>
   <div class="wrap">
     <div class="logo">译</div>
@@ -45,7 +54,8 @@
     <details class="mnav">
       <summary aria-label="打开导航菜单"><span class="bars"></span></summary>
       <div class="mnav-panel">
-        <a href="product.html">产品介绍</a>
+        
+        <a class="mnav-cta" href="how-to-buy.html#install">安装扩展 · 免费试用 7 天</a><a href="product.html">产品介绍</a>
         <a href="features.html">核心功能</a>
         <a href="pricing.html">价格方案</a>
         <a href="compare.html">方案对比</a>
@@ -62,17 +72,17 @@
         <a href="updates.html">内容更新</a>
       </div>
     </details>
-    <a class="btn btn-primary header-cta" href="pricing.html">免费试用 7 天</a>
+    <a class="btn btn-primary header-cta" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
     <div class="site-lang-toggle" role="group" aria-label="界面语言 / Interface language"><button type="button" data-ui-lang="zh" aria-pressed="true" data-no-i18n>中文</button><button type="button" data-ui-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
-<div class="page-hero">
+<div class="page-hero" id="main">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">付款说明</span></nav>
     <div class="eyebrow">付款说明</div>
     <h1>人民币扫码，美元走 Creem</h1>
     <p class="lead">所有价格以本页和扩展收银台显示为准；订阅均不自动续费，付款后按路径发码。</p>
-    <div class="hero-cta"><a class="btn btn-primary" href="pricing.html">查看价格并购买</a><a class="btn btn-secondary" href="how-to-buy.html">查看购买流程 →</a></div>
+    <div class="hero-cta"><a class="btn btn-primary" href="pricing.html">查看价格并购买</a><a class="btn btn-secondary" href="how-to-buy.html#install">安装扩展 · 先试 7 天 →</a></div>
   </div>
 </div>
 <main class="page-main">
@@ -92,7 +102,7 @@
         <h3>用 Creem 安全收银台付款，自动发码并激活</h3>
         <p>海外用户或持有外币卡的用户，请在扩展内打开购买页，选择美元方案后跳转 Creem 安全收银台。Creem 作为 Merchant of Record 处理付款；Webhook 验签成功后自动发码，扩展自动检测并激活。</p>
         <p>本页不直接收取美元，也不展示美元收银台按钮；请点击浏览器工具栏的「译」图标，在扩展购买页选择「美元支付 · Creem」。</p>
-        <div class="install-acts"><a class="btn btn-primary btn-sm" href="how-to-buy.html">查看美元购买步骤</a><a class="btn btn-secondary btn-sm" href="https://chromewebstore.google.com/search/Boss%E7%BF%BB%E8%AF%91%E5%8A%A9%E6%89%8B" target="_blank" rel="noopener">安装扩展</a></div>
+        <div class="install-acts"><a class="btn btn-primary btn-sm" href="how-to-buy.html#usd">查看美元购买步骤</a><a class="btn btn-secondary btn-sm" href="how-to-buy.html#install">安装扩展</a></div>
       </div>
       <div class="usd-prices">
         <div class="usd-row"><b>轻量版</b><span>$1.99/月 · $14.99/年</span></div>
@@ -191,7 +201,7 @@
       <p>7 天全功能试用，六语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p>
     </div>
     <div class="cta-acts">
-      <a class="btn btn-primary" href="pricing.html">查看价格方案</a>
+      <a class="btn btn-primary" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
       <a class="btn btn-secondary" href="contact.html">联系客服</a>
     </div>
   </div>
@@ -243,10 +253,10 @@
   <div class="txt"><b id="m-cta-title">¥9.9 / $1.99 起 · 7 天全功能试用</b>付款后自动出码</div>
   <button type="button" data-buy="basic" data-months="1">立即购买</button>
 </div>
-<script src="i18n.js?v=4" defer></script>
-<script src="buy.js?v=6" defer></script>
-<script src="qq.js?v=2" defer></script>
-<script src="pay.js?v=3" defer></script>
-<script src="site.js?v=3" defer></script>
+<script src="i18n.js?v=5" defer></script>
+<script src="buy.js?v=7" defer></script>
+<script src="qq.js?v=3" defer></script>
+<script src="pay.js?v=4" defer></script>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>

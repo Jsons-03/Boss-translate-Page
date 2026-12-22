@@ -23,7 +23,32 @@
     amount: 0, planName: '', monthsText: '', expectedExp: '', curExp: '', done: '',
     seats: 1, pay: 'wx', contact: ''
   };
-  var mask = null, body = null;
+  var mask = null, body = null, lastFocus = null;
+
+  function getLang() {
+    var i = window.BossSiteI18n;
+    if (i && i.getLang) return i.getLang();
+    return (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
+  }
+  function tr(zh, en) { return getLang() === 'en' ? en : zh; }
+  function focusables() {
+    if (!mask) return [];
+    return Array.prototype.filter.call(mask.querySelectorAll('a[href],button,input,textarea,select,[tabindex]:not([tabindex="-1"])'), function (el) {
+      return !el.disabled && el.offsetParent !== null;
+    });
+  }
+  function focusBox() {
+    if (!mask) return;
+    var box = mask.querySelector('.bb-box');
+    if (box) { try { box.focus({ preventScroll: true }); } catch (e) { box.focus(); } }
+  }
+  function showMask() {
+    lastFocus = document.activeElement;
+    mask.classList.add('on');
+    document.body.classList.add('modal-open');
+    document.body.style.overflow = 'hidden';
+    focusBox();
+  }
 
   function money(n) { return (Math.round(Number(n) * 100) / 100).toFixed(Number(n) % 1 === 0 ? 0 : 2); }
   function price(plan, months) {
@@ -51,7 +76,7 @@
     mask = document.createElement('div');
     mask.className = 'bb-mask';
     mask.innerHTML =
-      '<div class="bb-box" role="dialog" aria-modal="true">' +
+      '<div class="bb-box" role="dialog" aria-modal="true" aria-labelledby="bb-title" tabindex="-1">' +
         '<div class="bb-head"><b id="bb-title">立即购买</b><button class="bb-x" type="button" aria-label="关闭">×</button></div>' +
         '<div class="bb-body" id="bb-body"></div>' +
       '</div>';
@@ -61,13 +86,28 @@
       if (e.target === mask) close();
       if (e.target.classList && e.target.classList.contains('bb-x')) close();
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!mask || !mask.classList.contains('on')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var f = focusables();
+      if (!f.length) { e.preventDefault(); focusBox(); return; }
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === mask.querySelector('.bb-box'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!mask.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    });
     body.addEventListener('click', onClick);
   }
 
   function close() {
-    if (mask) mask.classList.remove('on');
+    if (!mask) return;
+    var wasOpen = mask.classList.contains('on');
+    mask.classList.remove('on');
+    document.body.classList.remove('modal-open');
+    document.body.style.overflow = '';
     stopPoll();
+    if (wasOpen && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
   function stopPoll() { if (st.timer) { clearInterval(st.timer); st.timer = 0; } }
 
@@ -363,6 +403,7 @@
     }
     if (act === 'retry') { if (st.mode === 'renew') { st.no = ''; st.err = ''; render(); } else create(); return; }
     if (act === 'quote') { quote(); return; }
+    if (act === 'close-guide') { close(); return; }
     if (act === 'claim') {
       if (!st.no) return;
       var payer = (body.querySelector('#bb-payer') || {}).value || '';
@@ -418,7 +459,7 @@
     st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = ''; st.target = '';
     st.seats = 1; st.pay = 'wx'; st.contact = '';
     body.innerHTML = '';
-    mask.classList.add('on');
+    showMask();
     render();
     create();
   }
@@ -431,7 +472,7 @@
     st.seats = Number(seats) === 3 ? 3 : 1;
     st.pay = 'wx'; st.contact = ''; st.err = ''; st.done = ''; st.no = ''; st.secret = '';
     body.innerHTML = '';
-    mask.classList.add('on');
+    showMask();
     render();
   }
 
@@ -444,7 +485,7 @@
       return false;
     }
     body.innerHTML = '';
-    mask.classList.add('on');
+    showMask();
     render();
     fetchOrderOnce();
     startPoll();
@@ -476,9 +517,55 @@
       st.target = String(code || '').trim();
     }
     body.innerHTML = '';
-    mask.classList.add('on');
+    showMask();
     render();
     if (st.no) startPoll();
+  }
+
+  /* 美元付款（Creem）引导弹层：英文站与中文站“改用美元”共用 */
+  function openUsdGuide(plan, monthsOrSeats) {
+    build(); stopPoll();
+    var isEn = getLang() === 'en';
+    var namesZh = { lite: '轻量版', basic: '标准版', pro: '专业版', life: '买断版' };
+    var namesEn = { lite: 'Lite', basic: 'Standard', pro: 'Pro', life: 'Lifetime' };
+    var usd = { lite: { m: '1.99', y: '14.99' }, basic: { m: '4.99', y: '39.99' }, pro: { m: '9.99', y: '69.99' } };
+    var key = PLANS[plan] || plan === 'life' ? plan : 'basic';
+    var priceLine, priceSub;
+    if (key === 'life') {
+      var seats = Number(monthsOrSeats) === 3 ? 3 : 1;
+      priceLine = seats === 3 ? 'US$69.99' : 'US$39.99';
+      priceSub = isEn ? ('Lifetime · ' + seats + ' device' + (seats > 1 ? 's' : '') + ' · one-time payment') : ('买断版 · ' + seats + ' 台设备 · 一次付清，永久有效');
+    } else {
+      var months = Number(monthsOrSeats) === 12 ? 12 : 1;
+      var isY = months === 12;
+      priceLine = 'US$' + (isY ? usd[key].y : usd[key].m);
+      priceSub = (isEn ? namesEn[key] : namesZh[key]) + (isY ? (isEn ? ' · yearly' : ' · 年付') : (isEn ? ' · monthly' : ' · 月付'));
+    }
+    mask.querySelector('#bb-title').textContent = isEn ? 'Pay in USD — Creem checkout in the extension' : '美元付款 · 在扩展内用 Creem 完成';
+    var steps = isEn ? [
+      'Install Boss Translator in Chrome or Edge (skip if it is already installed).',
+      'Click the <b>译</b> icon in the browser toolbar to open the extension’s built-in purchase page.',
+      'Choose <b>USD payment (Creem)</b>, confirm the plan and term, then click <b>Pay with Creem</b>.',
+      'Complete payment on the Creem checkout (cards supported), then return to the purchase page — the extension usually detects and activates your license within seconds.'
+    ] : [
+      '在 Chrome 或 Edge 安装 Boss翻译助手扩展（已安装可跳过）。',
+      '点浏览器工具栏的<b>「译」</b>图标，打开扩展内置的「购买」页。',
+      '在购买页选择<b>「美元支付 · Creem」</b>，确认套餐与时长后点<b>「使用 Creem 支付」</b>。',
+      '在 Creem 收银台用银行卡等完成付款，回到购买页；扩展通常会在几秒内自动检测并激活授权。'
+    ];
+    var note = isEn
+      ? 'Creem is the merchant of record for USD orders and provides the receipt; the final charge follows the Creem checkout. Your 7-day full-feature trial starts at first install and falls back to the free tier automatically — no surprise charge.'
+      : 'Creem 是美元订单的记录商户（Merchant of Record），收据由 Creem 提供；实际扣款金额以 Creem 收银台为准。7 天全功能试用从首次安装起算，到期自动降为免费版，不会自动扣费。';
+    body.innerHTML =
+      '<div class="bb-usd-price"><b>' + priceLine + '</b><small>' + priceSub + '</small></div>' +
+      '<ol class="bb-steps">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      '<div class="bb-tip">' + note + '</div>' +
+      '<div class="bb-guide-acts">' +
+        '<a class="bb-btn" href="how-to-buy.html#install">' + (isEn ? 'Install extension · free 7-day trial' : '去安装扩展 · 7 天免费试用') + '</a>' +
+        '<a class="bb-btn ghost" href="payment.html#usd">' + (isEn ? 'See full USD payment steps' : '查看美元付款完整说明') + '</a>' +
+        '<button class="bb-btn ghost" type="button" data-act="close-guide">' + (isEn ? 'Close' : '关闭') + '</button>' +
+      '</div>';
+    showMask();
   }
 
   function bind() {
@@ -486,7 +573,8 @@
     for (var i = 0; i < list.length; i++) {
       list[i].addEventListener('click', function (e) {
         e.preventDefault();
-        open(this.getAttribute('data-buy'), this.getAttribute('data-months'));
+        if (getLang() === 'en') openUsdGuide(this.getAttribute('data-buy'), this.getAttribute('data-months'));
+        else open(this.getAttribute('data-buy'), this.getAttribute('data-months'));
       });
     }
     var ren = document.querySelectorAll('[data-renew]');
@@ -500,14 +588,15 @@
     for (var k = 0; k < bo.length; k++) {
       bo[k].addEventListener('click', function (e) {
         e.preventDefault();
-        openBuyout(this.getAttribute('data-buyout'));
+        if (getLang() === 'en') openUsdGuide('life', this.getAttribute('data-buyout'));
+        else openBuyout(this.getAttribute('data-buyout'));
       });
     }
     /* 从扩展「去续费」跳过来：/#renew 直接打开续费弹层 */
     if (/^#renew/i.test(location.hash || '')) openRenew('');
   }
 
-  window.BossBuy = { open: open, openRenew: openRenew, openBuyout: openBuyout, resume: resume, queryOrder: queryOrder, close: close };
+  window.BossBuy = { open: open, openRenew: openRenew, openBuyout: openBuyout, openUsdGuide: openUsdGuide, resume: resume, queryOrder: queryOrder, close: close };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();

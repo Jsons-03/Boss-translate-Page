@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://boss-relay.minyong-business.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <style>html{display:none!important}html.fg-ok{display:block!important}</style>
+<noscript><style>html{display:block!important}</style></noscript>
 <script src="frame-guard.js?v=1"></script>
 <meta name="theme-color" content="#255A41">
 <title>使用指南 · 外贸沟通与网页翻译教程 | Boss翻译助手</title>
@@ -22,13 +23,21 @@
 <meta property="og:description" content="Boss翻译助手使用指南：WhatsApp 与外贸邮件回复、六语本地化表达、安装激活、API Key 配置与常见问题教程。">
 <meta property="og:url" content="https://boss-translator.online/guides.html">
 <meta property="og:image" content="https://boss-translator.online/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="使用指南 · 外贸沟通与网页翻译教程 | Boss翻译助手">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用指南 · 外贸沟通与网页翻译教程 | Boss翻译助手">
+<meta name="twitter:description" content="Boss翻译助手使用指南：WhatsApp 与外贸邮件回复、六语本地化表达、安装激活、API Key 配置与常见问题教程。">
+<meta name="twitter:image" content="https://boss-translator.online/images/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="buy.css?v=6">
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="buy.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://boss-translator.online/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://boss-translator.online/guides.html"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><div class="noscript-note">本页需要启用 JavaScript 才能正常显示导航与交互。 / This page needs JavaScript for navigation and interactive features.</div></noscript>
 <header>
   <div class="wrap">
     <div class="logo">译</div>
@@ -45,7 +54,8 @@
     <details class="mnav">
       <summary aria-label="打开导航菜单"><span class="bars"></span></summary>
       <div class="mnav-panel">
-        <a href="product.html">产品介绍</a>
+        
+        <a class="mnav-cta" href="how-to-buy.html#install">安装扩展 · 免费试用 7 天</a><a href="product.html">产品介绍</a>
         <a href="features.html">核心功能</a>
         <a href="pricing.html">价格方案</a>
         <a href="compare.html">方案对比</a>
@@ -62,24 +72,103 @@
         <a href="updates.html">内容更新</a>
       </div>
     </details>
-    <a class="btn btn-primary header-cta" href="pricing.html">免费试用 7 天</a>
+    <a class="btn btn-primary header-cta" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
     <div class="site-lang-toggle" role="group" aria-label="界面语言 / Interface language"><button type="button" data-ui-lang="zh" aria-pressed="true" data-no-i18n>中文</button><button type="button" data-ui-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
-<div class="page-hero">
+<div class="page-hero" id="main">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">使用指南</span></nav>
     <div class="eyebrow">使用指南</div>
     <h1>外贸沟通与网页翻译使用指南</h1>
-    <p class="lead">围绕 WhatsApp 回复、外贸邮件、阿语与巴葡本地化、插件安装激活的实用教程。每篇文章都会链接到对应的产品与购买页面。</p>
+    <p class="lead">4 篇已发布指南：WhatsApp 询盘回复、安装与试用、六语与语气设置、人民币 / 美元付款路径。内容按当前版本 v1.20.0 的实际行为整理。</p>
   </div>
 </div>
 <main class="page-main">
 <section>
   <div class="wrap">
-    <div class="article-list" id="guide-list"><!-- LIST:START -->
-      <div class="empty-state">指南内容正在整理中。已发布的文章会自动出现在这里，并同步更新到 sitemap。重点主题包括：WhatsApp 外贸回复模板、报价与交期邮件表达、阿拉伯语 RTL 排版、巴西葡萄牙语用法、安装与激活教程。</div>
-    <!-- LIST:END --></div>
+    <div class="guide-toc" aria-label="指南目录">
+      <a href="#guide-whatsapp"><span class="article-tag">沟通场景</span><b>WhatsApp Web 收到询盘，怎么用空格直接回？</b><span>从写中文到发出译文：触发条件、对照检查与撤销。</span></a>
+      <a href="#guide-install"><span class="article-tag">安装激活</span><b>安装、7 天试用与激活：从零开始</b><span>Chrome / Edge 安装、固定图标、免费版与订阅码激活。</span></a>
+      <a href="#guide-languages"><span class="article-tag">六语与语气</span><b>六语双向、阿语 RTL 与巴葡：怎么选语气</b><span>语种识别、商务正式与自然日常的适用场景。</span></a>
+      <a href="#guide-payment"><span class="article-tag">购买付款</span><b>人民币扫码与 Creem 美元：两条路径怎么走</b><span>订单号、备注、自动出码、买断发码与续费说明。</span></a>
+    </div>
+
+    <article class="guide-article" id="guide-whatsapp">
+      <div class="article-meta"><span class="article-tag">沟通场景</span><span>适用：WhatsApp Web · 邮箱 · CRM 输入框</span></div>
+      <h2>WhatsApp Web 收到询盘，怎么用空格直接回？</h2>
+      <p>客户在 WhatsApp Web 发来英文询盘时，不用把句子复制到翻译网页：直接在聊天输入框里写中文，按一下空格，译文就会写回同一个输入框，而且译文在上、原文在下。</p>
+      <h3>操作步骤</h3>
+      <ol>
+        <li>安装并登录 Boss翻译助手扩展，打开 web.whatsapp.com 进入与客户的聊天。</li>
+        <li>点一下底部聊天输入框，先用中文把要回复的内容写完，例如「这批货下周三可以发货，提单确认后我把单据发您。」</li>
+        <li>按一下空格键（Space）。扩展会识别目标语言并触发翻译：译文在上、原文在下，仍在同一个输入框里。</li>
+        <li>发出前对照检查型号、数字、交期和语气；需要正式一点或随和一点，可以切换「商务正式 / 自然日常」。</li>
+        <li>确认无误后发出；也可以点「只留译文」隐藏原文，或按 Ctrl+Z / 点「还原」恢复原文（翻译后 5 秒内可撤销）。</li>
+      </ol>
+      <h3>为什么我按空格没反应？</h3>
+      <p>空格翻译只在「网页输入框 / 文本框」且框里已经有文字时触发；在网页正文上按空格不会触发。如果输入框为空，先输入内容再按空格。WhatsApp Web 的 iframe 聊天框也在支持范围内。遇到个别网站结构不兼容时，可通过技术支持页反馈。</p>
+      <p><a href="how-to-buy.html#install">查看安装步骤 →</a>　<a href="product.html">看界面示意图 →</a></p>
+    </article>
+
+    <article class="guide-article" id="guide-install">
+      <div class="article-meta"><span class="article-tag">安装激活</span><span>适用：Chrome / Edge 桌面版</span></div>
+      <h2>安装、7 天试用与激活：从零开始</h2>
+      <p>Boss翻译助手是 Chrome / Edge 桌面扩展，不需要注册账号。安装完成后自动开始 7 天全功能试用，期间六语双向不限次、单次最高 20,000 字符。</p>
+      <h3>安装与固定图标</h3>
+      <ul>
+        <li>Chrome / Edge 打开 Chrome 应用商店搜索「Boss翻译助手」并安装；也可以在 <a href="https://github.com/Jsons-03/boss-translator-release/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> 下载压缩包，解压后在扩展管理页开启「开发者模式」→「加载已解压的扩展程序」。</li>
+        <li>点浏览器右上角拼图图标，把「译」固定到工具栏；点一下能看到剩余试用天数与当前套餐。</li>
+      </ul>
+      <h3>试用结束与激活</h3>
+      <p>7 天试用到期后自动降为免费版：英语 ↔ 汉语，每天 30 次、单次 1,000 字符，不需要做任何操作，也不会扣费。需要继续解锁六语不限次时，购买任意订阅或买断版，把拿到的激活码粘到扩展「授权」页：</p>
+      <ul>
+        <li><b>订阅码（BTK. 开头）：</b>粘贴到「授权」页激活；再到「接口」页把服务商选成「订阅服务」，点「测试连接」显示译文即配置完成。</li>
+        <li><b>买断离线码：</b>粘贴到「授权」页激活；买断版不含云端额度，需要到「接口」页选择 DeepSeek / OpenAI / DeepL 等服务商并填入自己的 API Key。</li>
+      </ul>
+      <p><a href="how-to-buy.html">查看完整购买流程 →</a></p>
+    </article>
+
+    <article class="guide-article" id="guide-languages">
+      <div class="article-meta"><span class="article-tag">六语与语气</span><span>适用：全部付费档位与 7 天试用</span></div>
+      <h2>六语双向、阿语 RTL 与巴葡：怎么选语气</h2>
+      <p>Boss翻译助手支持中文与英语、西班牙语、法语、阿拉伯语、葡萄牙语六种语言双向互译，语种自动识别，不需要逐次切换语言菜单。</p>
+      <h3>六语与本地化细节</h3>
+      <ul>
+        <li>中文固定为简体中文；葡萄牙语按巴西用法，减少写给巴西客户时的二次修改。</li>
+        <li>阿拉伯语会自动按 RTL（从右到左）排版，中英阿混排时不乱序。</li>
+        <li>客户发来的外文也可以粘贴进输入框按空格，译成中文帮助你读懂询盘，再切回中文写回复。</li>
+      </ul>
+      <h3>两种语气怎么选</h3>
+      <ul>
+        <li><b>商务正式：</b>第一次联系、报价、合同与交期确认、开发信。句子完整、措辞礼貌，适合邮件与正式文件。</li>
+        <li><b>自然日常：</b>熟悉的客户、WhatsApp 即时聊天、售后跟进。表达更口语，像真人发消息。</li>
+      </ul>
+      <p>示例：中文「样品已经寄出，物流单号我稍后发您。」的商务正式译文是 “The samples have been shipped. I will send you the tracking number shortly.”，自然日常译文是 “Samples are on their way — I’ll send the tracking number in a bit.”。</p>
+      <p><a href="features.html">查看核心功能 →</a>　<a href="pricing.html">查看六语额度与价格 →</a></p>
+    </article>
+
+    <article class="guide-article" id="guide-payment">
+      <div class="article-meta"><span class="article-tag">购买付款</span><span>适用：人民币 / 美元两种路径</span></div>
+      <h2>人民币扫码与 Creem 美元：两条路径怎么走</h2>
+      <p>两种币种给到的授权权益与设备名额一致，只是付款渠道不同；三档订阅均不自动续费。按你方便的币种选一条即可，不要在同一笔订单里混用。</p>
+      <h3>人民币付款：官网微信 / 支付宝扫码</h3>
+      <ol>
+        <li>在价格页选好档位与月付 / 年付，点「立即购买」，弹层会生成订单号与应付金额。</li>
+        <li>扫微信或支付宝收款码付款：订阅备注写订单号后 4 位；买断版备注「买断 1 台 / 3 台」+ 你的微信号或邮箱。</li>
+        <li>回到弹层点「我已完成付款」并填写付款用的微信昵称。订阅核对到账后自动出码（通常 5 分钟内）；买断版人工核对后 24 小时内发码。</li>
+        <li>把拿到的码粘到扩展「授权」页；订阅在「接口」页选「订阅服务」，买断版填自己的 API Key。</li>
+      </ol>
+      <h3>美元付款：扩展内 Creem 收银台</h3>
+      <ol>
+        <li>先安装扩展，点击浏览器工具栏「译」图标进入扩展内置购买页。</li>
+        <li>选择「美元支付 · Creem」、套餐与时长，点「使用 Creem 支付」。</li>
+        <li>在 Creem 收银台用银行卡等支持的方式完成付款；付款成功后 Webhook 验签并自动发码，扩展通常会在数秒到几分钟内自动检测并激活。</li>
+        <li>美元订单的收据由 Creem 提供，最终金额与适用税费以 Creem 收银台显示为准。</li>
+      </ol>
+      <p>续费与换机：人民币订阅可在 <a href="payment.html">付款说明页</a> 自助续费，码不变、到期日顺延；换电脑时在新设备激活一次会占用一个设备名额，名额满了可联系客服清空旧绑定。</p>
+      <p><a href="pricing.html">查看价格方案 →</a>　<a href="payment.html">查看付款说明 →</a></p>
+    </article>
   </div>
 </section>
 </main>
@@ -90,7 +179,7 @@
       <p>7 天全功能试用，六语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p>
     </div>
     <div class="cta-acts">
-      <a class="btn btn-primary" href="pricing.html">查看价格方案</a>
+      <a class="btn btn-primary" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
       <a class="btn btn-secondary" href="contact.html">联系客服</a>
     </div>
   </div>
@@ -133,9 +222,6 @@
     </div>
   </div>
 </footer>
-
-
-<script src="i18n.js?v=4" defer></script>
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>

@@ -1083,6 +1083,194 @@
     [/^已复制付款备注：(.+)$/, function (_, s) { return 'Payment note copied: ' + s; }]
   ];
 
+  /* v1.23 additions */
+  Object.assign(EXACT, {
+    "买断永久有效": "Lifetime license never expires",
+    "跳到主要内容": "Skip to main content",
+    "安装扩展 · 免费试用 7 天": "Install extension · Free 7-day trial",
+    "安装扩展 · 免费试用": "Install extension · Free trial",
+    "安装扩展 · 先试 7 天 →": "Install extension · Try 7 days →",
+    "快速操作": "Quick actions",
+    "装好即用，到期不扣费": "Ready in minutes, no charge at trial end",
+    "交互演示": "Interactive demo",
+    "示例句": "Example sentences",
+    "发货通知": "Shipping notice",
+    "报价跟进": "Quote follow-up",
+    "寄样通知": "Sample dispatch",
+    "写中文，按 Space 翻译": "Type in Chinese, press Space to translate",
+    "按空格翻译": "Translate on Space",
+    "撤销，恢复原文": "Undo and restore original",
+    "译文语气": "Translation tone",
+    "自然日常": "Natural",
+    "界面示意 · 不调用翻译服务": "UI illustration only · no live translation service is called",
+    "从哪一步开始": "Where would you like to start?",
+    "选一个最接近你现在的问题": "Pick the option closest to your current question",
+    "第一次了解、对比价格、安装试用或售后支持，直接进入对应页面。": "New here, comparing prices, ready to install, or need support — go straight to the right page.",
+    "01 · 第一次了解": "01 · New here",
+    "把翻译放回输入框": "Put translation back in the input box",
+    "它是什么、适合谁、界面长什么样：先看 1 分钟产品介绍。": "What it is, who it is for and how it looks: start with the one-minute product tour.",
+    "02 · 对比与价格": "02 · Compare & pricing",
+    "先试 7 天，再决定买哪档": "Try 7 days first, then pick a plan",
+    "三档订阅与永久买断；人民币 / 美元明码标价，订阅不自动续费。": "Three subscription plans and a one-time Lifetime license; CNY and USD prices listed clearly, no auto-renewal.",
+    "03 · 安装与试用": "03 · Install & trial",
+    "装好就能用，试用 7 天": "Install and start your 7-day trial",
+    "安装步骤、激活方式与两条付款路径（人民币扫码 / 美元 Creem）都在这一页。": "Install steps, activation and both payment paths (CNY QR / USD Creem) are all on this page.",
+    "查看安装步骤 →": "See install steps →",
+    "04 · 售后支持": "04 · Support",
+    "遇到问题，先看技术支持": "Need help? Start with technical support",
+    "安装、触发、额度、续费、退款与人工客服入口集中在这里。": "Installation, triggering, quota, renewal, refunds and human support are all here.",
+    "打开技术支持 →": "Open technical support →",
+    "US$1.99 / 月 · Creem": "US$1.99 / mo · Creem",
+    "US$4.99 / 月 · Creem": "US$4.99 / mo · Creem",
+    "US$9.99 / 月 · Creem": "US$9.99 / mo · Creem",
+    "年付：轻量 ¥88 / $14.99 · 标准 ¥288 / $39.99 · 专业 ¥688 / $69.99；买断 3 台 ¥499 / $69.99。": "Annual: Lite US$14.99 · Standard US$39.99 · Pro US$69.99; Lifetime 3 devices US$69.99. CNY prices also available.",
+    "收到外文询盘 → 写中文按空格 → 对照确认后发出": "Receive an inquiry → type Chinese and press Space → check side by side, then send",
+    "无需注册": "No sign-up",
+    "不自动续费": "No auto-renewal",
+    "三档订阅均按月 / 年一次付清；买断一次付清永久有效。": "All three subscription plans are paid once per month or year; Lifetime is a one-time payment valid forever.",
+    "界面示意图覆盖从收到询盘到确认发出的关键环节。图片按产品真实交互样式渲染，用于说明界面与操作方式，不代表具体客户的真实聊天记录。": "The UI illustrations cover the key steps from receiving an inquiry to confirming the reply. Images follow the product’s actual interaction style to explain the interface and workflow; they are not real conversations with specific customers.",
+    "轻交互示例": "Quick interactive demo",
+    "译文在上、原文在下：看完再决定发哪句": "Translation above, original below: check before you send",
+    "用一句发货通知演示：切换「商务正式 / 自然日常」看译文如何变化；点「只留译文」可隐藏原文，模拟发出前的最后一步。实际使用时在网页输入框里按空格完成。": "Try a shipping notice: switch between Formal and Natural to see how the wording changes; click “Keep translation only” to hide the original, just like the final step before sending. In real use you simply press Space in a web input box.",
+    "只留译文": "Keep translation only",
+    "还原原文": "Restore original",
+    "选择方案查看摘要": "Choose a plan to see a summary",
+    "先安装，再试用，最后选付款方式": "Install first, try free for 7 days, then choose how to pay",
+    "按 ① 安装扩展 → ② 7 天试用 → ③ 选人民币或美元付款的顺序走一遍。人民币支持微信 / 支付宝，本页自助下单；美元通过扩展内 Creem 安全收银台付款，自动发码并激活。": "Follow the flow: ① install the extension → ② start the 7-day trial → ③ choose CNY or USD payment. CNY supports WeChat / Alipay self-service checkout on this page; USD goes through the Creem secure checkout inside the extension, with automatic code delivery and activation.",
+    "① 安装扩展 · 开始 7 天试用": "① Install extension · Start 7-day trial",
+    "① 安装扩展 · ② 7 天试用": "① Install · ② 7-day trial",
+    "装好扩展，自动开始 7 天全功能试用": "Install the extension and your 7-day full-feature trial starts automatically",
+    "Chrome 与 Edge 都是 Chromium 内核，装法一样；无需注册账号。装好后先在任意网页输入框里试 7 天，再决定要不要付费。": "Chrome and Edge are both Chromium-based and install the same way. No account sign-up is needed. Try it in any web input box for 7 days before deciding whether to pay.",
+    "下载 GitHub Releases 版": "Download from GitHub Releases",
+    "Chrome 应用商店搜索说明": "Chrome Web Store search guide",
+    "安装：": "Install: ",
+    "Chrome / Edge 打开 Chrome 应用商店搜索「Boss翻译助手」安装；或下载 GitHub Releases 压缩包解压，在扩展管理页开启「开发者模式」→「加载已解压的扩展程序」。": "Open the Chrome Web Store in Chrome / Edge, search “Boss Translator” and install. Alternatively, download the GitHub Releases archive, unzip it, enable Developer mode on the extensions page and choose “Load unpacked”.",
+    "固定图标：": "Pin the icon: ",
+    "点浏览器右上角拼图图标，把「译」固定到工具栏，点一下可看到剩余天数与当前套餐。": "Click the puzzle icon in the browser toolbar and pin “B” so it is always visible. Click it to see the remaining trial days and your current plan.",
+    "试用：": "Trial: ",
+    "安装即自动获得 7 天全功能试用——六语双向不限次、单次最高 20,000 字符，到期前不会扣费。": "Installing starts a 7-day full-feature trial: six-language two-way translation with no limit and up to 20,000 characters per request. Nothing is charged before it ends.",
+    "到期后：": "After the trial: ",
+    "自动降为免费版（英语 ↔ 汉语，每天 30 次、单次 1,000 字符），不需要做任何操作。": "It automatically drops to the Free plan (English ↔ Chinese, 30 requests per day, 1,000 characters per request). No action is required.",
+    "需要更多额度：": "Need more quota? ",
+    "回到下方选人民币或美元付款，付款后把激活码粘到扩展「授权」页即可。": "Choose CNY or USD below; after payment, paste the license code into the extension’s License page.",
+    "③ 选付款方式": "③ Choose payment method",
+    "按你的币种选择付款路径": "Choose the payment path that matches your currency",
+    "两条路径对应同一套授权权益与设备名额；订阅均不自动续费。": "Both paths give the same license features and device allowance; subscriptions never auto-renew.",
+    "查看完整价格 →": "See full pricing →",
+    "在价格页即可完成：订阅自助下单、付款后自动出码；买断版人工核对后 24 小时内发码。": "Complete it on the pricing page: subscriptions are self-service and codes are issued automatically after payment; Lifetime codes are verified manually and issued within 24 hours.",
+    "先完成上方 ① 安装 Boss Translator 扩展。": "First complete step ① above to install the Boss Translator extension.",
+    "查看美元付款步骤": "See USD payment steps",
+    "想续费怎么办：打开任一档位的购买弹层，点底部「续费 · 延长有效期」，或直接到「付款说明」页点 ② 自助续费，填原订阅码后按提示付款即可，到期日自动顺延。换电脑：订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件或加 QQ，我帮你清空旧的设备绑定，码不变。买断码是本地离线码（1 台或 3 台），换机同样联系我人工处理。": "Renewal: open the purchase dialog for any plan and click “Renew · extend validity” at the bottom, or go to the Payment page and use ② Self-service renewal. Enter your existing subscription code, pay as instructed and the expiry date is extended automatically. Switching computers: activate the same subscription code once on the new computer; it uses one device slot. If all slots are full, email or QQ us and we will clear the old device binding while keeping your code. Lifetime codes are local offline codes (1 or 3 devices); contact us for a device change as well.",
+    "人民币": "CNY",
+    "：本页微信 / 支付宝扫码自助付款　·": ": pay by WeChat / Alipay QR on this page　·",
+    "美元": "USD",
+    "：在扩展内通过 Creem 收银台付款": ": pay via Creem checkout inside the extension",
+    "查看两条付款路径 →": "See both payment paths →",
+    "到期后英语 ↔ 汉语，每天 30 次（单次 1,000 字符）": "After the trial: English ↔ Chinese, 30 requests/day (1,000 characters each)",
+    "轻量版：改用美元 Creem 付款": "Lite: pay in USD via Creem",
+    "按月付 · 随时停，不自动续费": "Billed monthly · cancel anytime, no auto-renewal",
+    "标准版：改用美元 Creem 付款": "Standard: pay in USD via Creem",
+    "含轻量版全部功能": "Everything in Lite",
+    "专业版：改用美元 Creem 付款": "Pro: pay in USD via Creem",
+    "含标准版全部功能": "Everything in Standard",
+    "单次最多 20,000 字符 · 优先技术支持": "Up to 20,000 characters per request · priority support",
+    "合计（人民币 / 美元）": "Total (CNY / USD)",
+    "人民币下单 →": "Order in CNY →",
+    "改用美元付款（Creem）→": "Pay in USD (Creem) →",
+    "价格、额度与退款说明": "Pricing, quota and refund notes",
+    "，不带云端额度，翻译请求直接走你自己的 API Key；三档订阅则可以用我提供的云端额度，不想申请 Key 就选订阅。": " — it does not include cloud quota; translation requests go directly through your own API key. The three subscription plans include cloud quota, so choose a subscription if you do not want to set up a key.",
+    "额度与续费": "Quota and renewal",
+    "：额度用尽即暂停翻译，下月 1 号自动重置，也可随时点弹层里的「续费」提前续期、到期日顺延；付款 7 天内且用量不足 20% 可全额退款。": ": translation pauses when quota runs out and resets automatically on the 1st of the next month. You can also click “Renew” in the purchase dialog to extend early; the expiry date moves forward. Full refund within 7 days of payment if usage is under 20%.",
+    "当前版本": "Current version",
+    "双路径购买 · 本地购买页 · 自动检测授权": "Dual payment paths · Local purchase page · Automatic license detection",
+    "新增 Creem 美元付款：在扩展内置的本地购买页选择套餐与时长，跳转 Creem 安全收银台完成支付。": "Added Creem USD checkout: choose a plan and term on the local purchase page inside the extension, then complete payment on Creem’s secure checkout.",
+    "Creem Webhook 验签后自动发码，扩展自动检测授权并在购买页恢复等待状态，通常数秒到几分钟内完成激活。": "After the Creem webhook signature is verified, the code is issued automatically; the extension detects the license and resumes the waiting state on the purchase page, usually within seconds to minutes.",
+    "保留人民币微信 / 支付宝自助购买与自助续费：订阅付款后自动出码，买断版人工核对发码。": "Kept self-service CNY WeChat / Alipay purchase and renewal: subscription codes are issued automatically after payment, while Lifetime codes are verified and issued manually.",
+    "买断版同时支持人民币与美元两条路径，终身码池与本地离线码激活方式不变。": "Lifetime now supports both CNY and USD paths; the lifetime code pool and local offline activation remain unchanged.",
+    "双语体验": "Bilingual experience",
+    "网页悬浮层 · 官网英文页 · 扩展弹窗": "In-page overlay · English website · Extension popup",
+    "网页悬浮层支持中英双语显示；扩展弹窗接入 i18n 基础能力。": "The in-page overlay supports Chinese and English; the extension popup gained basic i18n support.",
+    "官网新增英文页面与语言切换入口，海外用户可按英文阅读产品、价格与付款说明。": "Added English pages and a language switcher on the website so overseas users can read product, pricing and payment information in English.",
+    "套餐体系": "Plan structure",
+    "三档订阅 · 买断版 · 一客一码": "Three subscriptions · Lifetime · One code per customer",
+    "订阅拆分为轻量版、标准版、专业版三档，对应 30 万 / 200 万 / 600 万字符每月云端额度。": "Split subscriptions into Lite, Standard and Pro, with 300K / 2M / 6M characters of cloud quota per month.",
+    "新增买断版（1 台 / 3 台）：本地离线码激活，不含云端额度，需自带 API Key。": "Added Lifetime (1 or 3 devices): activated with a local offline code, no cloud quota included, bring your own API key.",
+    "订阅采用一客一码，支持绑定有限台数设备与自助续费，到期日顺延、码不变。": "Each subscription uses a unique code with a limited number of device slots and self-service renewal; the expiry date extends and the code stays the same.",
+    "语言能力": "Language support",
+    "六语双向 · 语种识别 · 阿语 RTL": "Six languages two-way · Auto-detect · Arabic RTL",
+    "支持中文与英语、西班牙语、法语、阿拉伯语、葡萄牙语六语双向互译。": "Added two-way translation between Chinese and English, Spanish, French, Arabic and Portuguese.",
+    "新增语种自动识别与翻译方向切换；阿拉伯语自动 RTL 排版，葡萄牙语按巴西用法。": "Added automatic language detection and direction switching; Arabic uses RTL layout automatically and Portuguese follows Brazilian usage.",
+    "需要旧版本安装包？前往": "Need an older installer? Go to",
+    "查看最新发布；安装与更新步骤见": "for the latest release; see",
+    "购买流程页": "the How to buy page",
+    "4 篇已发布指南：WhatsApp 询盘回复、安装与试用、六语与语气设置、人民币 / 美元付款路径。内容按当前版本 v1.20.0 的实际行为整理。": "Four published guides: replying to WhatsApp inquiries, installing and trial, six languages and tone settings, and CNY / USD payment paths. Based on the actual behavior of v1.20.0.",
+    "指南目录": "Guide contents",
+    "沟通场景": "Communication",
+    "WhatsApp Web 收到询盘，怎么用空格直接回？": "Got an inquiry on WhatsApp Web? Reply directly with Space",
+    "从写中文到发出译文：触发条件、对照检查与撤销。": "From typing Chinese to sending the translation: trigger rules, side-by-side check and undo.",
+    "安装激活": "Install & activate",
+    "安装、7 天试用与激活：从零开始": "Install, 7-day trial and activation: start from zero",
+    "Chrome / Edge 安装、固定图标、免费版与订阅码激活。": "Chrome / Edge installation, pinning the icon, the Free plan and activating a subscription code.",
+    "六语与语气": "Languages & tone",
+    "六语双向、阿语 RTL 与巴葡：怎么选语气": "Six languages, Arabic RTL and Brazilian Portuguese: choosing the right tone",
+    "语种识别、商务正式与自然日常的适用场景。": "Language detection and when to use Formal vs Natural.",
+    "购买付款": "Payment",
+    "人民币扫码与 Creem 美元：两条路径怎么走": "CNY QR and Creem USD: how the two payment paths work",
+    "订单号、备注、自动出码、买断发码与续费说明。": "Order number, payment note, automatic code delivery, Lifetime issuance and renewal.",
+    "适用：WhatsApp Web · 邮箱 · CRM 输入框": "Best for: WhatsApp Web · email · CRM input boxes",
+    "客户在 WhatsApp Web 发来英文询盘时，不用把句子复制到翻译网页：直接在聊天输入框里写中文，按一下空格，译文就会写回同一个输入框，而且译文在上、原文在下。": "When a customer sends an English inquiry on WhatsApp Web, you do not need to copy it to a translation website. Type Chinese directly in the chat input box and press Space: the translation is written back into the same box, with the translation above the original.",
+    "操作步骤": "Steps",
+    "安装并登录 Boss翻译助手扩展，打开 web.whatsapp.com 进入与客户的聊天。": "Install and sign in to the Boss Translator extension, open web.whatsapp.com and go to the chat with your customer.",
+    "点一下底部聊天输入框，先用中文把要回复的内容写完，例如「这批货下周三可以发货，提单确认后我把单据发您。」": "Click the chat input box at the bottom and type your reply in Chinese, for example “这批货下周三可以发货，提单确认后我把单据发您。”",
+    "按一下空格键（Space）。扩展会识别目标语言并触发翻译：译文在上、原文在下，仍在同一个输入框里。": "Press the Space bar once. The extension detects the target language and translates: the translation appears above the original, still in the same input box.",
+    "发出前对照检查型号、数字、交期和语气；需要正式一点或随和一点，可以切换「商务正式 / 自然日常」。": "Before sending, check model numbers, figures, delivery dates and tone side by side; switch between Formal and Natural if you want it more formal or more casual.",
+    "确认无误后发出；也可以点「只留译文」隐藏原文，或按 Ctrl+Z / 点「还原」恢复原文（翻译后 5 秒内可撤销）。": "Send once it looks right. You can also click “Keep translation only” to hide the original, or press Ctrl+Z / click “Restore” to bring the original back (undo is available for 5 seconds after translating).",
+    "为什么我按空格没反应？": "Why does pressing Space do nothing?",
+    "空格翻译只在「网页输入框 / 文本框」且框里已经有文字时触发；在网页正文上按空格不会触发。如果输入框为空，先输入内容再按空格。WhatsApp Web 的 iframe 聊天框也在支持范围内。遇到个别网站结构不兼容时，可通过技术支持页反馈。": "Space translation only triggers inside a web input box or text area that already contains text; pressing Space on page content does nothing. If the input box is empty, type something first. WhatsApp Web’s iframe chat box is supported. If a particular site is incompatible, report it on the technical support page.",
+    "看界面示意图 →": "See UI illustrations →",
+    "适用：Chrome / Edge 桌面版": "Best for: Chrome / Edge desktop",
+    "Boss翻译助手是 Chrome / Edge 桌面扩展，不需要注册账号。安装完成后自动开始 7 天全功能试用，期间六语双向不限次、单次最高 20,000 字符。": "Boss Translator is a Chrome / Edge desktop extension and requires no account. Installing it automatically starts a 7-day full-feature trial with unlimited six-language two-way translation and up to 20,000 characters per request.",
+    "安装与固定图标": "Install and pin the icon",
+    "Chrome / Edge 打开 Chrome 应用商店搜索「Boss翻译助手」并安装；也可以在": "Open the Chrome Web Store in Chrome / Edge, search “Boss Translator” and install. You can also",
+    "下载压缩包，解压后在扩展管理页开启「开发者模式」→「加载已解压的扩展程序」。": "download the archive, unzip it, enable Developer mode on the extensions page and choose “Load unpacked”.",
+    "点浏览器右上角拼图图标，把「译」固定到工具栏；点一下能看到剩余试用天数与当前套餐。": "Click the puzzle icon in the browser toolbar and pin “B” so it stays visible; click it to see the remaining trial days and current plan.",
+    "试用结束与激活": "When the trial ends and how to activate",
+    "7 天试用到期后自动降为免费版：英语 ↔ 汉语，每天 30 次、单次 1,000 字符，不需要做任何操作，也不会扣费。需要继续解锁六语不限次时，购买任意订阅或买断版，把拿到的激活码粘到扩展「授权」页：": "When the 7-day trial ends, the extension automatically drops to the Free plan: English ↔ Chinese, 30 requests per day, 1,000 characters per request. No action is needed and nothing is charged. To keep six languages unlimited, buy any subscription or Lifetime and paste the license code into the extension’s License page:",
+    "订阅码（BTK. 开头）：": "Subscription code (starts with BTK.): ",
+    "粘贴到「授权」页激活；再到「接口」页把服务商选成「订阅服务」，点「测试连接」显示译文即配置完成。": "Paste it into the License page and activate. Then open the API page, choose Subscription as the provider and click Test connection; seeing a translation means you are set.",
+    "买断离线码：": "Lifetime offline code: ",
+    "粘贴到「授权」页激活；买断版不含云端额度，需要到「接口」页选择 DeepSeek / OpenAI / DeepL 等服务商并填入自己的 API Key。": "Paste it into the License page and activate. Lifetime does not include cloud quota; open the API page, choose a provider such as DeepSeek / OpenAI / DeepL and enter your own API key.",
+    "查看完整购买流程 →": "See the full purchase flow →",
+    "适用：全部付费档位与 7 天试用": "Best for: all paid plans and the 7-day trial",
+    "Boss翻译助手支持中文与英语、西班牙语、法语、阿拉伯语、葡萄牙语六种语言双向互译，语种自动识别，不需要逐次切换语言菜单。": "Boss Translator supports two-way translation between Chinese and English, Spanish, French, Arabic and Portuguese. Languages are detected automatically, so there is no language menu to switch each time.",
+    "六语与本地化细节": "Six languages and localization details",
+    "中文固定为简体中文；葡萄牙语按巴西用法，减少写给巴西客户时的二次修改。": "Chinese is always Simplified Chinese; Portuguese follows Brazilian usage, reducing edits when writing to Brazilian customers.",
+    "阿拉伯语会自动按 RTL（从右到左）排版，中英阿混排时不乱序。": "Arabic is laid out RTL (right to left) automatically, keeping mixed Chinese, English and Arabic text in order.",
+    "客户发来的外文也可以粘贴进输入框按空格，译成中文帮助你读懂询盘，再切回中文写回复。": "You can also paste a customer’s foreign-language message into an input box and press Space to translate it into Chinese, understand the inquiry, then switch back to typing your reply in Chinese.",
+    "两种语气怎么选": "Choosing between the two tones",
+    "商务正式：": "Formal: ",
+    "第一次联系、报价、合同与交期确认、开发信。句子完整、措辞礼貌，适合邮件与正式文件。": "First contact, quotations, contracts, delivery confirmations and cold emails. Complete sentences and polite wording, suitable for email and formal documents.",
+    "自然日常：": "Natural: ",
+    "熟悉的客户、WhatsApp 即时聊天、售后跟进。表达更口语，像真人发消息。": "Familiar customers, instant chats on WhatsApp and after-sales follow-ups. More conversational, like a real person typing.",
+    "示例：中文「样品已经寄出，物流单号我稍后发您。」的商务正式译文是 “The samples have been shipped. I will send you the tracking number shortly.”，自然日常译文是 “Samples are on their way — I’ll send the tracking number in a bit.”。": "Example: for the Chinese sentence “样品已经寄出，物流单号我稍后发您。”, the Formal translation is “The samples have been shipped. I will send you the tracking number shortly.” and the Natural translation is “Samples are on their way — I’ll send the tracking number in a bit.”",
+    "查看六语额度与价格 →": "See six-language quota and pricing →",
+    "适用：人民币 / 美元两种路径": "Best for: CNY / USD payment paths",
+    "两种币种给到的授权权益与设备名额一致，只是付款渠道不同；三档订阅均不自动续费。按你方便的币种选一条即可，不要在同一笔订单里混用。": "Both currencies grant the same license features and device allowance; only the payment channel differs. None of the subscriptions auto-renew. Pick the currency that suits you and do not mix currencies in one order.",
+    "人民币付款：官网微信 / 支付宝扫码": "CNY payment: WeChat / Alipay QR on the website",
+    "在价格页选好档位与月付 / 年付，点「立即购买」，弹层会生成订单号与应付金额。": "Choose a plan and monthly / annual billing on the pricing page and click “Buy now”; the dialog generates an order number and the amount due.",
+    "扫微信或支付宝收款码付款：订阅备注写订单号后 4 位；买断版备注「买断 1 台 / 3 台」+ 你的微信号或邮箱。": "Scan the WeChat or Alipay QR code to pay: for subscriptions, write the last 4 digits of the order number in the note; for Lifetime, write “Lifetime 1 device / 3 devices” plus your WeChat ID or email.",
+    "回到弹层点「我已完成付款」并填写付款用的微信昵称。订阅核对到账后自动出码（通常 5 分钟内）；买断版人工核对后 24 小时内发码。": "Return to the dialog, click “I have paid” and enter the WeChat nickname used for payment. Subscription codes are issued automatically after payment is verified (usually within 5 minutes); Lifetime codes are verified and issued manually within 24 hours.",
+    "把拿到的码粘到扩展「授权」页；订阅在「接口」页选「订阅服务」，买断版填自己的 API Key。": "Paste the code into the extension’s License page. For subscriptions, choose Subscription on the API page; for Lifetime, enter your own API key.",
+    "美元付款：扩展内 Creem 收银台": "USD payment: Creem checkout inside the extension",
+    "先安装扩展，点击浏览器工具栏「译」图标进入扩展内置购买页。": "First install the extension, then click the “B” toolbar icon to open the built-in purchase page.",
+    "选择「美元支付 · Creem」、套餐与时长，点「使用 Creem 支付」。": "Choose “USD payment · Creem”, a plan and a term, then click “Pay with Creem”.",
+    "在 Creem 收银台用银行卡等支持的方式完成付款；付款成功后 Webhook 验签并自动发码，扩展通常会在数秒到几分钟内自动检测并激活。": "Complete payment on Creem with a card or another supported method. After payment succeeds, the webhook is verified and the code is issued automatically; the extension usually detects and activates it within seconds to minutes.",
+    "美元订单的收据由 Creem 提供，最终金额与适用税费以 Creem 收银台显示为准。": "Creem provides receipts for USD orders; the final amount and applicable taxes are shown on the Creem checkout.",
+    "续费与换机：人民币订阅可在": "Renewal and switching computers: CNY subscriptions can be renewed in",
+    "付款说明页": "the Payment page",
+    "自助续费，码不变、到期日顺延；换电脑时在新设备激活一次会占用一个设备名额，名额满了可联系客服清空旧绑定。": " through self-service renewal; the code stays the same and the expiry date moves forward. Activating on a new computer uses one device slot; if all slots are full, contact support to clear the old binding."
+  });
+
   var PHRASES = [
     ['Boss翻译助手', 'Boss Translator'],
     ['轻量版', 'Lite'], ['标准版', 'Standard'], ['专业版', 'Pro'], ['体验版', 'Trial'], ['买断版', 'Lifetime'],
@@ -1133,7 +1321,7 @@
   }
 
   function translateNode(node) {
-    if (node.parentElement && node.parentElement.closest && node.parentElement.closest('[data-no-i18n]')) return;
+    if (node.parentElement && node.parentElement.closest && node.parentElement.closest('[data-no-i18n],.zh-only,.en-only')) return;
     var raw = node.nodeValue;
     if (!raw) return;
     /* 无汉字但含中文全角标点（如「（Jason）」或邮箱后单独的「。」），英文界面转成英文标点 */
@@ -1158,7 +1346,7 @@
     if (node.nodeValue !== next) node.nodeValue = next;
   }
   function translateAttr(el, attr) {
-    if (el.closest && el.closest('[data-no-i18n]')) return;
+    if (el.closest && el.closest('[data-no-i18n],.zh-only,.en-only')) return;
     var raw = el.getAttribute(attr);
     if (raw == null) return;
     var map = attrMeta.get(el);
@@ -1173,7 +1361,7 @@
   }
   function walk(root) {
     if (!root) return;
-    if (root.nodeType === 1 && root.closest && root.closest('[data-no-i18n]')) return;
+    if (root.nodeType === 1 && root.closest && root.closest('[data-no-i18n],.zh-only,.en-only')) return;
     if (root.nodeType === 3) { translateNode(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
     if (root.nodeType === 1) {
@@ -1219,17 +1407,45 @@
     }
     applyChrome();
   }
+  function maybeLangSuggest(isLegalPage) {
+    if (window.__BOSS_BUILD__) return;
+    var isEnPath = /\/en(\/|$)/.test(location.pathname);
+    if (isEnPath || isLegalPage) return;
+    try { if (/[?&]lang=/.test(location.search)) return; } catch (e) {}
+    if (!/^en\b/i.test(navigator.language || '')) return;
+    try { if (sessionStorage.getItem('bossLangSuggestDismissed') === '1') return; } catch (e) {}
+    var path = location.pathname.replace(/index\.html$/i, '');
+    var file = path.split('/').pop() || '';
+    var target = file ? ('/en/' + file) : '/en/';
+    if (location.hash) target += location.hash;
+    var bar = document.createElement('div');
+    bar.className = 'lang-suggest';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Language suggestion');
+    bar.innerHTML = '<span>This page is available in English.</span><a href="' + target + '">View in English →</a><button type="button" aria-label="Dismiss language suggestion">×</button>';
+    bar.querySelector('button').addEventListener('click', function () {
+      try { sessionStorage.setItem('bossLangSuggestDismissed', '1'); } catch (e) {}
+      bar.remove();
+    });
+    if (document.body) document.body.insertBefore(bar, document.body.firstChild);
+  }
   function init() {
+    if (ready) return;
     var qp = null;
     try { qp = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-    var saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     var isEnPath = /\/en(\/|$)/.test(location.pathname);
-    var lang = isEnPath ? 'en' : ((qp === 'en' || qp === 'zh') ? qp : (saved === 'en' || saved === 'zh') ? saved : ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'));
+    var isLegal = /(?:terms|refund|privacy)\.html$/i.test(location.pathname);
+    /* zh content pages are never machine-translated in place; English browsers get a suggestion bar linking to /en/. Legal pages keep both languages in one file. */
+    var lang;
+    if (isEnPath) lang = 'en';
+    else if (qp === 'en' || qp === 'zh') lang = qp;
+    else if (isLegal) lang = ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+    else lang = 'zh';
     current = lang;
+    maybeLangSuggest(isLegal);
     var style = document.createElement('style');
-    style.textContent = '.site-lang-toggle{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:2px;border:1px solid rgba(0,0,0,.12);border-radius:999px;background:rgba(255,255,255,.65);flex:none}' +
-      '.site-lang-toggle button{border:0;background:transparent;color:#555;font:inherit;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer}' +
+    style.textContent = '.site-lang-toggle{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:3px;border:1px solid rgba(0,0,0,.12);border-radius:999px;background:rgba(255,255,255,.65);flex:none}' +
+      '.site-lang-toggle button{border:0;background:transparent;color:#555;font:inherit;font-size:12px;line-height:1.2;min-height:42px;min-width:42px;padding:8px 11px;border-radius:999px;cursor:pointer}' +
       '.site-lang-toggle button.active{background:#123f2e;color:#fff;font-weight:600}' +
       '.site-lang-toggle button:focus-visible{outline:2px solid #0b7a55;outline-offset:2px}' +
       'header .site-lang-toggle{order:9} header .site-lang-toggle button{color:#4F4E4C}' +

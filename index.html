@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://boss-relay.minyong-business.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <style>html{display:none!important}html.fg-ok{display:block!important}</style>
+<noscript><style>html{display:block!important}</style></noscript>
 <script src="frame-guard.js?v=1"></script>
 <meta name="theme-color" content="#255A41">
 <title>Boss翻译助手 · 网页输入框里的跨境翻译助手</title>
@@ -22,15 +23,23 @@
 <meta property="og:description" content="Boss翻译助手：网页输入框里按一下空格，中 ↔ 英/西/法/阿/葡 六语双向翻译。面向外贸、跨境电商与海外项目团队，支持订阅、买断与人民币 / 美元两种付款方式。">
 <meta property="og:url" content="https://boss-translator.online/">
 <meta property="og:image" content="https://boss-translator.online/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boss翻译助手 · 网页输入框里的跨境翻译助手">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boss翻译助手 · 网页输入框里的跨境翻译助手">
+<meta name="twitter:description" content="Boss翻译助手：网页输入框里按一下空格，中 ↔ 英/西/法/阿/葡 六语双向翻译。面向外贸、跨境电商与海外项目团队，支持订阅、买断与人民币 / 美元两种付款方式。">
+<meta name="twitter:image" content="https://boss-translator.online/images/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="buy.css?v=6">
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="buy.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Boss翻译助手","alternateName":"Boss Translator","url":"https://boss-translator.online/","logo":"https://boss-translator.online/images/og-cover.png","email":"minyong.business@gmail.com"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Boss翻译助手","alternateName":"Boss Translator","url":"https://boss-translator.online/","inLanguage":["zh-CN","en"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Boss翻译助手","alternateName":"Boss Translator","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge","description":"面向外贸、跨境电商与海外项目团队的网页输入框翻译扩展，支持中 ↔ 英/西/法/阿/葡 六语双向。","url":"https://boss-translator.online/","inLanguage":["zh-CN","en"],"offers":[{"@type":"Offer","name":"轻量版月付","price":"9.9","priceCurrency":"CNY"},{"@type":"Offer","name":"标准版月付","price":"29","priceCurrency":"CNY"},{"@type":"Offer","name":"专业版月付","price":"69","priceCurrency":"CNY"},{"@type":"Offer","name":"轻量版年付","price":"88","priceCurrency":"CNY"},{"@type":"Offer","name":"标准版年付","price":"288","priceCurrency":"CNY"},{"@type":"Offer","name":"专业版年付","price":"688","priceCurrency":"CNY"},{"@type":"Offer","name":"买断版 1 台","price":"299","priceCurrency":"CNY"},{"@type":"Offer","name":"买断版 3 台","price":"499","priceCurrency":"CNY"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><div class="noscript-note">本页需要启用 JavaScript 才能正常显示导航与交互。 / This page needs JavaScript for navigation and interactive features.</div></noscript>
 <header>
   <div class="wrap">
     <div class="logo">译</div>
@@ -47,7 +56,8 @@
     <details class="mnav">
       <summary aria-label="打开导航菜单"><span class="bars"></span></summary>
       <div class="mnav-panel">
-        <a href="product.html">产品介绍</a>
+        
+        <a class="mnav-cta" href="how-to-buy.html#install">安装扩展 · 免费试用 7 天</a><a href="product.html">产品介绍</a>
         <a href="features.html">核心功能</a>
         <a href="pricing.html">价格方案</a>
         <a href="compare.html">方案对比</a>
@@ -64,11 +74,11 @@
         <a href="updates.html">内容更新</a>
       </div>
     </details>
-    <a class="btn btn-primary header-cta" href="pricing.html">免费试用 7 天</a>
+    <a class="btn btn-primary header-cta" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
     <div class="site-lang-toggle" role="group" aria-label="界面语言 / Interface language"><button type="button" data-ui-lang="zh" aria-pressed="true" data-no-i18n>中文</button><button type="button" data-ui-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
-<main>
+<main id="main">
 <div class="hero-wrap">
   <div class="wrap hero">
     <div class="hero-grid">
@@ -77,8 +87,8 @@
         <h1>按一下空格，把中文写成客户的语言</h1>
         <p class="lead">Boss翻译助手是一款面向外贸、跨境电商与海外项目团队的浏览器扩展。中 ↔ 英 / 西 / 法 / 阿 / 葡 六语双向，译文直接写回 WhatsApp Web、邮箱、CRM 和后台输入框，不打断你的回复节奏。</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="pricing.html">免费试用 7 天</a>
-          <a class="btn btn-secondary" href="how-to-buy.html">查看安装与激活 →</a>
+          <a class="btn btn-primary" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
+          <a class="btn btn-secondary" href="pricing.html">查看价格方案 →</a>
         </div>
         <ul class="hero-trust">
           <li>无需注册账号</li>
@@ -92,27 +102,40 @@
           <div class="hero-stat"><b>7 天试用</b><span>到期自动降为免费版</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="float-chip c1"><i></i><b>商务正式</b>语气</div>
-        <div class="float-chip c2"><i></i><b>5 秒内</b>可撤销还原</div>
-        <div class="mock-window">
+      <div class="hero-visual">
+        <div class="float-chip c1" aria-hidden="true"><i></i><b>商务正式</b>语气</div>
+        <div class="float-chip c2" aria-hidden="true"><i></i><b>5 秒内</b>可撤销还原</div>
+        <div class="mock-window demo-live" id="hero-demo">
           <div class="mock-top">
-            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="mock-url">web.whatsapp.com · Boss翻译助手</span>
+            <span class="demo-badge">交互演示</span>
           </div>
           <div class="mock-body">
             <div class="mock-client">
-              <span class="mock-avatar">C</span>
-              <div class="mock-bubble">Hi Jason, could you confirm the delivery date for this batch?</div>
+              <span class="mock-avatar" aria-hidden="true">C</span>
+              <div class="mock-bubble" data-no-i18n>Hi Jason, could you confirm the delivery date for this batch?</div>
             </div>
-            <div class="mock-reply">
-              <div class="mock-reply-top">
-                <span>输入框 · 双向翻译</span>
-                <span class="mock-lang" data-no-i18n><span>中文</span><span>EN</span></span>
+            <div class="demo-samples" role="group" aria-label="示例句">
+              <button type="button" class="demo-chip on" data-sample="ship" aria-pressed="true">发货通知</button>
+              <button type="button" class="demo-chip" data-sample="quote" aria-pressed="false">报价跟进</button>
+              <button type="button" class="demo-chip" data-sample="sample" aria-pressed="false">寄样通知</button>
+            </div>
+            <div class="demo-box">
+              <div class="demo-out" id="demo-out" role="status" aria-live="polite" hidden></div>
+              <textarea class="demo-src" id="demo-src" rows="2" spellcheck="false" aria-label="中文原文" data-no-i18n>这批货下周三可以发货，提单确认后我把单据发您。</textarea>
+              <div class="demo-bar">
+                <span class="demo-hint" id="demo-status">写中文，按 Space 翻译</span>
+                <button type="button" class="demo-btn primary" id="demo-run" style="margin-left:auto">按空格翻译</button>
+                <button type="button" class="demo-btn" id="demo-undo" hidden>撤销，恢复原文</button>
               </div>
-              <div class="mock-trans">This batch can ship next Wednesday. I will send you the documents once the bill of lading is confirmed.</div>
-              <div class="mock-src" data-no-i18n>这批货下周三可以发货，提单确认后我把单据发您。</div>
-              <div class="mock-foot"><span>译文在上 · 原文在下</span><span class="keycap">Space</span></div>
+            </div>
+            <div class="demo-foot">
+              <div class="demo-tone" role="group" aria-label="译文语气">
+                <button type="button" data-tone="formal" class="on" aria-pressed="true">商务正式</button>
+                <button type="button" data-tone="natural" aria-pressed="false">自然日常</button>
+              </div>
+              <span class="demo-note">界面示意 · 不调用翻译服务</span>
             </div>
           </div>
         </div>
@@ -120,7 +143,6 @@
     </div>
   </div>
 </div>
-
 
 <section class="home-flow">
   <div class="wrap">
@@ -135,7 +157,7 @@
         <div class="flow-step"><span class="n">2</span><div><b>输入中文，按空格</b><span>在 WhatsApp、邮件或 CRM 的输入框里直接写中文。</span></div></div>
         <div class="flow-step"><span class="n">3</span><div><b>核对译文再发出</b><span>译文在上、原文在下；5 秒内可撤销或还原原文。</span></div></div>
       </div>
-      <div class="flow-acts"><a class="btn btn-primary btn-sm" href="how-to-buy.html">查看安装步骤</a><a class="btn btn-secondary btn-sm" href="product.html">查看界面示意图 →</a></div>
+      <div class="flow-acts"><a class="btn btn-primary btn-sm" href="how-to-buy.html#install">查看安装步骤</a><a class="btn btn-secondary btn-sm" href="product.html">查看界面示意图 →</a></div>
     </div>
   </div>
 </section>
@@ -143,60 +165,35 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-eyebrow">独立页面导航</div>
-        <h2>按你的问题，直接进入对应页面</h2>
-        <p class="sub">7 个核心页面平铺在顶栏；客服入口、使用指南与政策条款放在网页下方和页脚。</p>
+        <div class="sec-eyebrow">从哪一步开始</div>
+        <h2>选一个最接近你现在的问题</h2>
+        <p class="sub">第一次了解、对比价格、安装试用或售后支持，直接进入对应页面。</p>
       </div>
-      <a class="btn btn-secondary btn-sm" href="how-to-buy.html">查看购买流程 →</a>
     </div>
     <div class="hub-grid">
       <a class="hub-card" href="product.html">
-        <span class="kicker">01 · 了解产品</span>
-        <h3>把翻译放回输入框，而不是打断你的工作流</h3>
-        <p>外贸沟通的难点不是看不懂，而是来不及回。译文直接写回 WhatsApp、邮件和 CRM 输入框。</p>
+        <span class="kicker">01 · 第一次了解</span>
+        <h3>把翻译放回输入框</h3>
+        <p>它是什么、适合谁、界面长什么样：先看 1 分钟产品介绍。</p>
         <span class="more">查看产品介绍 →</span>
       </a>
-      <a class="hub-card" href="features.html">
-        <span class="kicker">02 · 核心能力</span>
-        <h3>为跨境沟通打磨的六个细节</h3>
-        <p>空格即译、译文在上原文在下、5 秒撤销、商务/自然语气、阿语 RTL、任意网页输入框可用。</p>
-        <span class="more">查看核心功能 →</span>
-      </a>
       <a class="hub-card featured" href="pricing.html">
-        <span class="kicker">03 · 价格方案</span>
-        <h3>明码标价，先试 7 天再决定</h3>
-        <p>人民币 / 美元双币标价：轻量 ¥9.9 / $1.99 起，买断 ¥299 / $39.99 起；所有订阅不自动续费。</p>
+        <span class="kicker">02 · 对比与价格</span>
+        <h3>先试 7 天，再决定买哪档</h3>
+        <p>三档订阅与永久买断；人民币 / 美元明码标价，订阅不自动续费。</p>
         <span class="more">查看价格方案 →</span>
       </a>
-      <a class="hub-card" href="compare.html">
-        <span class="kicker">04 · 方案对比</span>
-        <h3>和其他翻译方式比，差在哪？</h3>
-        <p>对比浏览器翻译、通用 AI 聊天工具与人工翻译，按场景说明各自适用边界。</p>
-        <span class="more">查看方案对比 →</span>
-      </a>
-      <a class="hub-card" href="how-to-buy.html">
-        <span class="kicker">05 · 购买流程</span>
-        <h3>两条付款路径，按你的币种选择</h3>
-        <p>人民币微信/支付宝扫码，本页自助下单；美元在扩展内通过 Creem 安全收银台付款。</p>
-        <span class="more">查看购买流程 →</span>
-      </a>
-      <a class="hub-card" href="payment.html">
-        <span class="kicker">06 · 付款说明</span>
-        <h3>人民币扫码，美元走 Creem</h3>
-        <p>微信 / 支付宝收款码、订单查询、防骗提醒，以及 Creem 自动发码与激活说明。</p>
-        <span class="more">查看付款说明 →</span>
+      <a class="hub-card" href="how-to-buy.html#install">
+        <span class="kicker">03 · 安装与试用</span>
+        <h3>装好就能用，试用 7 天</h3>
+        <p>安装步骤、激活方式与两条付款路径（人民币扫码 / 美元 Creem）都在这一页。</p>
+        <span class="more">查看安装步骤 →</span>
       </a>
       <a class="hub-card" href="support.html">
-        <span class="kicker">07 · 技术支持</span>
-        <h3>先自助排查，大多数问题能自己解决</h3>
-        <p>安装、激活、续费、空格不触发、输入框兼容、API Key 与退款发票说明。</p>
-        <span class="more">打开技术支持中心 →</span>
-      </a>
-      <a class="hub-card" href="contact.html">
-        <span class="kicker">页脚入口 · 客服</span>
-        <h3>需要人工确认时，直接找我</h3>
-        <p>QQ 2845816133 或邮件联系；付款核对、人工发码、设备解绑与发票问题都可处理。</p>
-        <span class="more">查看客服入口 →</span>
+        <span class="kicker">04 · 售后支持</span>
+        <h3>遇到问题，先看技术支持</h3>
+        <p>安装、触发、额度、续费、退款与人工客服入口集中在这里。</p>
+        <span class="more">打开技术支持 →</span>
       </a>
     </div>
   </div>
@@ -210,13 +207,13 @@
         <p>人民币在本页用微信 / 支付宝自助付款；美元在扩展内通过 Creem 收银台付款。两种币种权益一致，订阅均不自动续费。</p>
       </div>
       <div class="pt-grid">
-        <div class="pt-item"><span>轻量版</span><b>¥9.9 <small>/ 月</small></b><em>$1.99 / 月</em></div>
-        <div class="pt-item"><span>标准版</span><b>¥29 <small>/ 月</small></b><em>$4.99 / 月</em></div>
-        <div class="pt-item"><span>专业版</span><b>¥69 <small>/ 月</small></b><em>$9.99 / 月</em></div>
-        <div class="pt-item"><span>买断版 · 1 台</span><b>¥299</b><em>$39.99</em></div>
+        <div class="pt-item" data-pt="lite"><span>轻量版</span><b>¥9.9 <small>/ 月</small></b><em>US$1.99 / 月 · Creem</em></div>
+        <div class="pt-item" data-pt="basic"><span>标准版</span><b>¥29 <small>/ 月</small></b><em>US$4.99 / 月 · Creem</em></div>
+        <div class="pt-item" data-pt="pro"><span>专业版</span><b>¥69 <small>/ 月</small></b><em>US$9.99 / 月 · Creem</em></div>
+        <div class="pt-item" data-pt="life"><span>买断版 · 1 台</span><b>¥299</b><em>US$39.99 · 永久有效</em></div>
       </div>
       <div class="pt-foot">
-        <span>年付美元价：轻量 $14.99 · 标准 $39.99 · 专业 $69.99；买断 3 台 $69.99。</span>
+        <span>年付：轻量 ¥88 / $14.99 · 标准 ¥288 / $39.99 · 专业 ¥688 / $69.99；买断 3 台 ¥499 / $69.99。</span>
         <a class="btn btn-primary btn-sm" href="pricing.html">查看完整价格与年付优惠 →</a>
       </div>
     </div>
@@ -262,9 +259,7 @@
     </div>
   </div>
 </footer>
-
-
-<script src="i18n.js?v=4" defer></script>
-<script src="site.js?v=3" defer></script>
+<div class="m-cta" role="region" aria-label="快速操作"><div class="txt"><b>7 天全功能试用</b>装好即用，到期不扣费</div><a class="m-cta-btn" href="how-to-buy.html#install">安装扩展</a></div>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>

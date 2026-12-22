@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://boss-relay.minyong-business.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <style>html{display:none!important}html.fg-ok{display:block!important}</style>
+<noscript><style>html{display:block!important}</style></noscript>
 <script src="frame-guard.js?v=1"></script>
 <meta name="theme-color" content="#255A41">
 <title>核心功能 · 空格翻译、六语双向与阿语 RTL | Boss翻译助手</title>
@@ -22,14 +23,22 @@
 <meta property="og:description" content="Boss翻译助手核心功能：空格即译、译文在上原文在下、5 秒撤销、商务正式与自然日常语气、阿拉伯语 RTL、巴西葡萄牙语、任意网页输入框可用。">
 <meta property="og:url" content="https://boss-translator.online/features.html">
 <meta property="og:image" content="https://boss-translator.online/images/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="核心功能 · 空格翻译、六语双向与阿语 RTL | Boss翻译助手">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="核心功能 · 空格翻译、六语双向与阿语 RTL | Boss翻译助手">
+<meta name="twitter:description" content="Boss翻译助手核心功能：空格即译、译文在上原文在下、5 秒撤销、商务正式与自然日常语气、阿拉伯语 RTL、巴西葡萄牙语、任意网页输入框可用。">
+<meta name="twitter:image" content="https://boss-translator.online/images/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="buy.css?v=6">
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="buy.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://boss-translator.online/"},{"@type":"ListItem","position":2,"name":"核心功能","item":"https://boss-translator.online/features.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Boss翻译助手","alternateName":"Boss Translator","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge","description":"面向外贸、跨境电商与海外项目团队的网页输入框翻译扩展，支持中 ↔ 英/西/法/阿/葡 六语双向。","url":"https://boss-translator.online/","inLanguage":["zh-CN","en"],"offers":[{"@type":"Offer","name":"轻量版月付","price":"9.9","priceCurrency":"CNY"},{"@type":"Offer","name":"标准版月付","price":"29","priceCurrency":"CNY"},{"@type":"Offer","name":"专业版月付","price":"69","priceCurrency":"CNY"},{"@type":"Offer","name":"轻量版年付","price":"88","priceCurrency":"CNY"},{"@type":"Offer","name":"标准版年付","price":"288","priceCurrency":"CNY"},{"@type":"Offer","name":"专业版年付","price":"688","priceCurrency":"CNY"},{"@type":"Offer","name":"买断版 1 台","price":"299","priceCurrency":"CNY"},{"@type":"Offer","name":"买断版 3 台","price":"499","priceCurrency":"CNY"}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><div class="noscript-note">本页需要启用 JavaScript 才能正常显示导航与交互。 / This page needs JavaScript for navigation and interactive features.</div></noscript>
 <header>
   <div class="wrap">
     <div class="logo">译</div>
@@ -46,7 +55,8 @@
     <details class="mnav">
       <summary aria-label="打开导航菜单"><span class="bars"></span></summary>
       <div class="mnav-panel">
-        <a href="product.html">产品介绍</a>
+        
+        <a class="mnav-cta" href="how-to-buy.html#install">安装扩展 · 免费试用 7 天</a><a href="product.html">产品介绍</a>
         <a href="features.html" aria-current="page">核心功能</a>
         <a href="pricing.html">价格方案</a>
         <a href="compare.html">方案对比</a>
@@ -63,17 +73,17 @@
         <a href="updates.html">内容更新</a>
       </div>
     </details>
-    <a class="btn btn-primary header-cta" href="pricing.html">免费试用 7 天</a>
+    <a class="btn btn-primary header-cta" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
     <div class="site-lang-toggle" role="group" aria-label="界面语言 / Interface language"><button type="button" data-ui-lang="zh" aria-pressed="true" data-no-i18n>中文</button><button type="button" data-ui-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
-<div class="page-hero">
+<div class="page-hero" id="main">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">核心功能</span></nav>
     <div class="eyebrow">核心功能</div>
     <h1>为跨境沟通打磨的六个细节</h1>
     <p class="lead">不是把整页网页翻一遍，只翻译你准备发出去的那一段。WhatsApp Web、邮箱、CRM 后台都能用，装 Chrome / Edge 扩展即用，不改变你现有的打字习惯。</p>
-    <div class="hero-cta"><a class="btn btn-primary" href="pricing.html">免费试用 7 天</a><a class="btn btn-secondary" href="compare.html">查看方案对比 →</a></div>
+    <div class="hero-cta"><a class="btn btn-primary" href="how-to-buy.html#install">安装扩展 · 免费试用</a><a class="btn btn-secondary" href="compare.html">查看方案对比 →</a></div>
   </div>
 </div>
 <main class="page-main">
@@ -111,13 +121,25 @@
         <p>订阅提供云端额度，不用申请 API Key；买断版一次付清，使用你自己的 DeepSeek / OpenAI / DeepL 等 Key。</p>
       </div>
     </div>
-    <div class="demo">
-      <div class="demo-head"><span class="demo-tag">输入框内原地翻译</span><span class="demo-tag">商务正式</span></div>
-      <div class="dim">你输入：</div>
-      <div>这批货下周能发吗？<span class="out">␣</span></div>
-      <div class="dim" style="margin-top:8px">写回输入框（译文在上、原文在下）：</div>
-      <div class="out">Can this batch be shipped next week?</div>
-      <div style="color:#94A3A0" data-no-i18n>这批货下周能发吗？</div>
+    <div class="feature-demo" id="feature-demo">
+      <div>
+        <span class="article-tag">轻交互示例</span>
+        <h3>译文在上、原文在下：看完再决定发哪句</h3>
+        <p>用一句发货通知演示：切换「商务正式 / 自然日常」看译文如何变化；点「只留译文」可隐藏原文，模拟发出前的最后一步。实际使用时在网页输入框里按空格完成。</p>
+        <div class="demo-tone" role="group" aria-label="译文语气">
+          <button type="button" data-tone="formal" class="on" aria-pressed="true">商务正式</button>
+          <button type="button" data-tone="natural" aria-pressed="false">自然日常</button>
+        </div>
+      </div>
+      <div class="demo-box">
+        <div class="demo-out" id="fd-out" aria-live="polite">This batch can ship next Wednesday. I will send you the documents once the bill of lading is confirmed.</div>
+        <div class="demo-src" id="fd-src" data-no-i18n>这批货下周三可以发货，提单确认后我把单据发您。</div>
+        <div class="demo-bar">
+          <button type="button" class="demo-btn" id="fd-keep" aria-pressed="false">只留译文</button>
+          <button type="button" class="demo-btn" id="fd-reset">还原原文</button>
+          <span class="demo-hint" id="fd-status" aria-live="polite"></span>
+        </div>
+      </div>
     </div>
     <div class="showcase-foot">
       <span>想看完整界面示意图、适用对象与六语示例？</span>
@@ -141,7 +163,7 @@
       <p>7 天全功能试用，六语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p>
     </div>
     <div class="cta-acts">
-      <a class="btn btn-primary" href="pricing.html">查看价格方案</a>
+      <a class="btn btn-primary" href="how-to-buy.html#install">安装扩展 · 免费试用</a>
       <a class="btn btn-secondary" href="contact.html">联系客服</a>
     </div>
   </div>
@@ -184,9 +206,7 @@
     </div>
   </div>
 </footer>
-
-
-<script src="i18n.js?v=4" defer></script>
-<script src="site.js?v=3" defer></script>
+<div class="m-cta" role="region" aria-label="快速操作"><div class="txt"><b>7 天全功能试用</b>装好即用，到期不扣费</div><a class="m-cta-btn" href="how-to-buy.html#install">安装扩展</a></div>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>
