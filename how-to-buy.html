@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://boss-relay.minyong-business.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<style>html{display:none!important}html.fg-ok{display:block!important}</style>
+<script src="frame-guard.js?v=1"></script>
+<meta name="theme-color" content="#255A41">
+<title>购买流程 · 人民币扫码与 Creem 美元付款 | Boss翻译助手</title>
+<meta name="description" content="Boss翻译助手购买流程：人民币微信/支付宝自助下单与自动发码，美元通过扩展内 Creem 安全收银台付款、Webhook 自动发码并激活；含安装、续费与换机说明。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://boss-translator.online/how-to-buy.html">
+<link rel="alternate" hreflang="zh-CN" href="https://boss-translator.online/how-to-buy.html">
+<link rel="alternate" hreflang="en" href="https://boss-translator.online/en/how-to-buy.html">
+<link rel="alternate" hreflang="x-default" href="https://boss-translator.online/how-to-buy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boss翻译助手">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="购买流程 · 人民币扫码与 Creem 美元付款 | Boss翻译助手">
+<meta property="og:description" content="Boss翻译助手购买流程：人民币微信/支付宝自助下单与自动发码，美元通过扩展内 Creem 安全收银台付款、Webhook 自动发码并激活；含安装、续费与换机说明。">
+<meta property="og:url" content="https://boss-translator.online/how-to-buy.html">
+<meta property="og:image" content="https://boss-translator.online/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="buy.css?v=6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://boss-translator.online/"},{"@type":"ListItem","position":2,"name":"购买流程","item":"https://boss-translator.online/how-to-buy.html"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">译</div>
+    <a class="brand" href="index.html">Boss翻译助手</a>
+    <nav aria-label="主导航">
+      <a href="product.html">产品介绍</a>
+      <a href="features.html">核心功能</a>
+      <a href="pricing.html">价格方案</a>
+      <a href="compare.html">方案对比</a>
+      <a href="how-to-buy.html" aria-current="page">购买流程</a>
+      <a href="payment.html">付款说明</a>
+      <a href="support.html">技术支持</a>
+    </nav>
+    <details class="mnav">
+      <summary aria-label="打开导航菜单"><span class="bars"></span></summary>
+      <div class="mnav-panel">
+        <a href="product.html">产品介绍</a>
+        <a href="features.html">核心功能</a>
+        <a href="pricing.html">价格方案</a>
+        <a href="compare.html">方案对比</a>
+        <a href="how-to-buy.html" aria-current="page">购买流程</a>
+        <a href="payment.html">付款说明</a>
+        <a href="support.html">技术支持</a>
+        <div class="sep"></div>
+        <a href="contact.html">客服入口</a>
+        <a href="terms.html">服务条款</a>
+        <a href="refund.html">退款政策</a>
+        <a href="privacy.html">隐私条款</a>
+        <div class="sep"></div>
+        <a href="guides.html">使用指南</a>
+        <a href="updates.html">内容更新</a>
+      </div>
+    </details>
+    <a class="btn btn-primary header-cta" href="pricing.html">免费试用 7 天</a>
+    <div class="site-lang-toggle" role="group" aria-label="界面语言 / Interface language"><button type="button" data-ui-lang="zh" aria-pressed="true" data-no-i18n>中文</button><button type="button" data-ui-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<div class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span aria-hidden="true">/</span><span aria-current="page">购买流程</span></nav>
+    <div class="eyebrow">购买流程</div>
+    <h1>两条付款路径，按你的币种选择</h1>
+    <p class="lead">人民币支持微信 / 支付宝，本页自助下单；美元通过扩展内 Creem 安全收银台付款，自动发码并激活。</p>
+    <div class="hero-cta"><a class="btn btn-primary" href="pricing.html">查看价格并购买</a><a class="btn btn-secondary" href="payment.html">查看付款说明 →</a></div>
+  </div>
+</div>
+<main class="page-main">
+<section id="how">
+  <div class="wrap">
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="path-head"><h3>人民币付款 · 微信 / 支付宝</h3><span class="path-tag">国内用户推荐</span></div>
+        <p class="path-lead">在本页即可完成：订阅自助下单、付款后自动出码；买断版人工核对后 24 小时内发码。</p>
+        <ol class="path-steps">
+          <li>在价格方案里选好档位，点「立即购买」，系统生成订单号与应付金额。</li>
+          <li>扫微信或支付宝收款码付款，备注写订单号后 4 位；买断版备注「买断 1 台」或「买断 3 台」+ 微信号或邮箱。</li>
+          <li>回到弹层点「我已完成付款」并填写付款昵称；订阅核对后自动出码，买断版 24 小时内人工发码。</li>
+          <li>打开扩展「授权」页粘贴激活码；订阅选「订阅服务」，买断版在「接口」页填自己的 API Key。</li>
+        </ol>
+        <div class="path-foot"><a class="btn btn-primary btn-sm" href="pricing.html">查看价格并购买</a><a class="btn btn-secondary btn-sm" href="payment.html">查看收款码</a></div>
+      </div>
+      <div class="path-card usd">
+        <div class="path-head"><h3>美元付款 · Creem</h3><span class="path-tag">海外用户推荐</span></div>
+        <p class="path-lead">在扩展内打开本地购买页，跳转 Creem 安全收银台；付款成功后 Webhook 自动发码，扩展自动检测并激活。</p>
+        <ol class="path-steps">
+          <li>在 Chrome 应用商店或 Edge 安装 Boss Translator 扩展。</li>
+          <li>点击浏览器工具栏的「译」图标，进入购买页，选择月付 / 年付或买断档位。</li>
+          <li>点「使用 Creem 支付」，在新标签页用银行卡等 Creem 支持的方式完成付款。</li>
+          <li>回到购买页等待自动检测；订阅自动写入「订阅服务」，买断版在「接口」页填自己的 API Key。</li>
+        </ol>
+        <div class="path-foot"><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/search/Boss%E7%BF%BB%E8%AF%91%E5%8A%A9%E6%89%8B" target="_blank" rel="noopener">前往 Chrome 应用商店</a><a class="btn btn-secondary btn-sm" href="payment.html">查看美元说明</a></div>
+      </div>
+    </div>
+    <div class="install-strip">
+      <div><b>安装入口：</b>Chrome 应用商店搜索「Boss翻译助手」；Edge 用户用 Edge 打开同一商店页面即可安装。也可以在 GitHub Releases 下载解压版，解压后在扩展管理页开启「开发者模式」并加载已解压的扩展程序。</div>
+      <div class="install-acts"><a class="btn btn-secondary btn-sm" href="https://chromewebstore.google.com/search/Boss%E7%BF%BB%E8%AF%91%E5%8A%A9%E6%89%8B" target="_blank" rel="noopener">Chrome 应用商店</a><a class="btn btn-secondary btn-sm" href="https://github.com/Jsons-03/boss-translator-release/releases/latest" target="_blank" rel="noopener">GitHub Releases</a></div>
+    </div>
+    <div class="note">
+      想续费怎么办：打开任一档位的购买弹层，点底部「续费 · 延长有效期」，或直接到下方「付款方式」点 ② 自助续费，填原订阅码后按提示付款即可，到期日自动顺延。换电脑：订阅码在新电脑上激活一次即可，占用一个设备名额；名额满了发邮件或加 QQ，我帮你清空旧的设备绑定，码不变。买断码是本地离线码（1 台或 3 台），换机同样联系我人工处理。
+    </div>
+  </div>
+</section>
+</main>
+<section class="wrap" style="padding-top:0;padding-bottom:12px">
+  <div class="cta-band">
+    <div>
+      <h2>先装好，试 7 天再决定</h2>
+      <p>7 天全功能试用，六语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p>
+    </div>
+    <div class="cta-acts">
+      <a class="btn btn-primary" href="pricing.html">查看价格方案</a>
+      <a class="btn btn-secondary" href="contact.html">联系客服</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-brand"><span class="logo">译</span>Boss翻译助手</div>
+        <p>网页输入框里的跨境翻译助手。中 ↔ 英 / 西 / 法 / 阿 / 葡 六语双向，为外贸、跨境电商与海外项目团队设计。</p>
+        <p>联系：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="product.html">产品介绍</a>
+        <a href="features.html">核心功能</a>
+        <a href="pricing.html">价格方案</a>
+        <a href="compare.html">方案对比</a>
+      </div>
+      <div class="footer-col">
+        <h4>购买与支持</h4>
+        <a href="how-to-buy.html">购买流程</a>
+        <a href="payment.html">付款说明</a>
+        <a href="support.html">技术支持</a>
+        <a href="contact.html">客服入口</a>
+      </div>
+      <div class="footer-col">
+        <h4>页脚入口</h4>
+        <a href="guides.html">使用指南</a>
+        <a href="updates.html">内容更新</a>
+        <a href="terms.html">服务条款</a>
+        <a href="refund.html">退款政策</a>
+        <a href="privacy.html">隐私条款</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Boss翻译助手</span>
+      <a href="contact.html">客服 QQ 2845816133</a>
+      <span class="note-inline">订阅三档支持自助下单、自助续费，人民币付款后自动出码；买断版为人工发码；美元付款在扩展内通过 Creem 自动发码。</span>
+    </div>
+  </div>
+</footer>
+
+
+<script src="i18n.js?v=3" defer></script>
+<script src="site.js?v=3" defer></script>
+</body>
+</html>
