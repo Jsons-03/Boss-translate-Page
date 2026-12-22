@@ -17,6 +17,10 @@
   var QQ = '2845816133';
 
   function $(id) { return document.getElementById(id); }
+  function tr(zh, en) {
+    var i = window.BossSiteI18n;
+    return (i && i.getLang && i.getLang() === 'en') ? en : zh;
+  }
 
   function bindQrTabs() {
     var tabs = document.querySelectorAll('.qr-tab');
@@ -164,12 +168,19 @@
         if (amt) amt.textContent = amt.getAttribute(isY ? 'data-y' : 'data-m');
         if (per) per.textContent = per.getAttribute(isY ? 'data-y' : 'data-m');
         if (sub) sub.textContent = sub.getAttribute(isY ? 'data-y' : 'data-m');
+        var uamt = plan.querySelector('.usd-amt');
+        var uper = plan.querySelector('.usd-per');
+        var usub = plan.querySelector('.usd-sub');
+        if (uamt) uamt.textContent = uamt.getAttribute(isY ? 'data-y' : 'data-m');
+        if (uper) uper.textContent = uper.getAttribute(isY ? 'data-y' : 'data-m');
+        if (usub) usub.textContent = usub.getAttribute(isY ? 'data-y' : 'data-m');
         var save = plan.querySelector('[data-switch-year]');
         if (save) {
           var n = plan.getAttribute('data-save') || '';
+          var nu = plan.getAttribute('data-save-usd') || '';
           save.innerHTML = isY
-            ? ('年付已省 ¥' + n + ' · 按 10 个月计')
-            : ('年付立省 ¥' + n + ' <span>→</span>');
+            ? tr('年付已省 ¥' + n + (nu ? ' · 美元省 $' + nu : ''), 'Annual saves ¥' + n + (nu ? ' · $' + nu : ''))
+            : tr('年付立省 ¥' + n + (nu ? ' / $' + nu : '') + ' <span>→</span>', 'Save ¥' + n + (nu ? ' / $' + nu : '') + ' with annual <span>→</span>');
           save.classList.toggle('is-static', isY);
         }
         var buy = plan.querySelector('[data-buy]');
@@ -179,7 +190,9 @@
     var mBtn = document.querySelector('.m-cta [data-buy]');
     if (mBtn) mBtn.setAttribute('data-months', isY ? '12' : '1');
     var mTitle = $('m-cta-title');
-    if (mTitle) mTitle.textContent = isY ? '¥88/年起 · 7 天全功能试用' : '¥9.9/月起 · 7 天全功能试用';
+    if (mTitle) mTitle.textContent = isY
+      ? tr('¥88 / $14.99 起 · 7 天全功能试用', 'From ¥88 / $14.99 · 7-day full trial')
+      : tr('¥9.9 / $1.99 起 · 7 天全功能试用', 'From ¥9.9 / $1.99 · 7-day full trial');
   }
 
   function bindBilling() {
@@ -198,7 +211,7 @@
   }
 
   function bindBuyoutSeats() {
-    var seg = $('bo-seg'), total = $('bo-total'), go = $('bo-go');
+    var seg = $('bo-seg'), total = $('bo-total'), usdTotal = $('bo-total-usd'), go = $('bo-go');
     if (!seg || !total || !go) return;
     Array.prototype.forEach.call(seg.querySelectorAll('[data-bo-seats]'), function (btn) {
       btn.addEventListener('click', function () {
@@ -209,6 +222,7 @@
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         total.textContent = seats === 3 ? '¥499' : '¥299';
+        if (usdTotal) usdTotal.textContent = seats === 3 ? '$69.99' : '$39.99';
         go.setAttribute('data-buyout', String(seats));
       });
     });
