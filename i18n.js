@@ -1470,6 +1470,56 @@
     observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   }
 
+
+  /* v1.24 product story */
+  Object.assign(EXACT, {
+    "5 秒": "5 sec",
+  "01 · 输入框原地翻译": "01 · Translate in place",
+  "按一下空格，": "Press Space.",
+  "话就说对了。": "Say it right.",
+  "中文写，直接发。Boss翻译助手把翻译放回你每天用的网页输入框——不跳页、不复制粘贴，译文就地生成。": "Write in Chinese. Send with confidence. Boss Translator puts translation back inside the web input boxes you already use — no extra tab, no copy-paste twice, translation appears in place.",
+  "继续看 ↓": "See how it works ↓",
+  "Chrome / Edge · 无需注册 · 到期自动降为免费版，不扣费": "Chrome / Edge · No sign-up · Drops to the free plan at trial end, no charge",
+  "02 · 六语双向": "02 · Six languages, two-way",
+  "六种语言，": "Six languages.",
+  "一个空格来回。": "One Space away.",
+  "中文与英、西、法、阿、葡自动识别、双向互译。阿拉伯语自动 RTL 排版，葡语按巴西用法。": "Chinese with English, Spanish, French, Arabic and Portuguese — detected automatically, translated both ways. Arabic lays out RTL automatically; Portuguese follows Brazilian usage.",
+  "03 · 对照 · 撤销 · 语气": "03 · Review · Undo · Tone",
+  "先看清，": "Review first.",
+  "再发出。": "Then send.",
+  "译文在上，原文在下。5 秒内可一键还原；商务正式与自然日常两种语气，按客户切换。": "Translation on top, original below. Restore with one click within 5 seconds. Switch between formal business and natural everyday tone to fit the customer.",
+  "04 · 任意网页输入框": "04 · Any web input box",
+  "你的网站，": "Your websites.",
+  "就是翻译工作台。": "Your translation workspace.",
+  "WhatsApp Web、Gmail、Outlook、CRM、独立站后台——凡是有输入框的地方，都能原地翻译。": "WhatsApp Web, Gmail, Outlook, CRM, store admin — wherever there is an input box, translation happens in place.",
+  "简单，也足够能打": "Simple, and seriously capable",
+  "少一点工具感，": "Less busywork.",
+  "多一点确定感。": "More confidence.",
+  "种语言双向互译": "languages, two-way",
+  "字符单次上限": "characters per translation",
+  "标准版及以上": "Standard plan and above",
+  "内一键还原原文": "to restore the original",
+  "误操作也不怕": "Undo mistakes instantly",
+  "全功能免费试用": "full-feature free trial",
+  "到期自动降为免费版": "Drops to free plan automatically",
+  "免费版长期可用": "free plan, always available",
+  "英语 ↔ 汉语，每天 30 次": "English ↔ Chinese, 30 times a day",
+  "为外贸业务员": "Foreign-trade sales",
+  "跨境电商客服": "E-commerce support",
+  "海外项目与售后工程师": "Overseas project & service engineers",
+  "出海团队": "Global teams",
+  "不适合整页网页翻译、手机端输入法或合同级人工审校。Boss翻译助手专注桌面端输入框里的商务沟通。": "Not built for whole-page translation, mobile keyboards or contract-grade human review. Boss Translator focuses on business conversations inside desktop web input boxes.",
+  "先试，再决定": "Try first, decide after",
+  "装好，试 7 天。": "Install. Try 7 days.",
+  "好用，再留下。": "Keep it if it helps.",
+  "7 天全功能试用，六语双向不限次。到期自动降为免费版，不扣费、不自动续费。": "A 7-day full-feature trial with unlimited two-way translation in six languages. At trial end you drop to the free plan — no charge, no auto-renewal.",
+  "查看价格": "See pricing",
+  "输入框内原地翻译示意图：WhatsApp Web 收到英文询盘，在输入框写中文按空格后，译文在上、原文在下生成": "Translate in place: an English inquiry arrives on WhatsApp Web; type Chinese in the input box and press Space to get the translation above the original",
+  "六语双向示意图：中文与英语、西班牙语、法语、阿拉伯语、葡萄牙语互译，阿拉伯语 RTL 排版，葡语按巴西用法": "Six languages, two-way: Chinese with English, Spanish, French, Arabic and Portuguese, with Arabic RTL layout and Brazilian Portuguese usage",
+  "对照、撤销与语气示意图：译文在上原文在下，5 秒内可撤销还原，支持商务正式和自然日常两种语气": "Review, undo and tone: translation above the original, restore within 5 seconds, formal business and natural everyday tones",
+  "任意网页输入框示意图：WhatsApp Web、Gmail、Outlook、CRM 系统与独立站后台，写中文按空格即可原地翻译": "Any web input box: WhatsApp Web, Gmail, Outlook, CRM and store admin — type Chinese, press Space, translate in place"
+});
+
   window.BossSiteI18n = {
     init: init, t: t, translateText: translateText, getLang: function () { return current; },
     setLang: setLang, onChange: function (fn) { listeners.push(fn); }, hasChinese: hasChinese
