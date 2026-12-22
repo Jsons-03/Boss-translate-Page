@@ -24,6 +24,8 @@
     "客服": "Support",
     "技术支持": "Help",
     "隐私政策": "Privacy Policy",
+    "服务条款": "Terms of Service",
+    "退款政策": "Refund Policy",
     "购买与激活": "Buy & activate",
     "隐私与数据说明 · 扩展 1.17.0 及以后": "Privacy & data overview · Extension 1.17.0 and later",
     "最后更新：2026 年 12 月 18 日 ｜ 适用版本：Boss翻译助手 Chrome / Edge 扩展 1.17.0 及以后": "Last updated: December 18, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.17.0 and later",

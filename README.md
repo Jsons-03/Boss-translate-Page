@@ -6,8 +6,11 @@
 
 | 文件 | 用途 | 上线后地址 |
 | --- | --- | --- |
-| `index.html` | 购买与激活说明（档位、流程、付款、常见问题） | `https://<用户名>.github.io/Boss-translate-Page/` |
-| `privacy.html` | 隐私政策（Chrome 应用商店「隐私政策」字段要求） | `https://<用户名>.github.io/Boss-translate-Page/privacy.html` |
+| `index.html` | 购买与激活说明（档位、流程、付款、常见问题） | `https://boss-translator.online/` |
+| `privacy.html` | 隐私政策（Chrome 应用商店「隐私政策」字段要求） | `https://boss-translator.online/privacy.html` |
+| `support.html` | 技术支持、激活续费、故障排查与联系方式 | `https://boss-translator.online/support.html` |
+| `terms.html` | 服务条款（中英文） | `https://boss-translator.online/terms.html` |
+| `refund.html` | 退款政策（中英文） | `https://boss-translator.online/refund.html` |
 
 ## 需要你替换的三处占位
 
