@@ -15,6 +15,7 @@
     pro: { name: '专业版', m: 69, y: 688 }
   };
   var SS_KEY = 'bossBuyOrderV3';
+  var WF_KEY = 'bossWaffoPendingV1';
 
   var st = {
     mode: 'new', plan: 'basic', months: 1,
@@ -70,6 +71,10 @@
     } catch (e) { /* 隐私模式忽略 */ }
   }
   function clearOrder() { try { sessionStorage.removeItem(SS_KEY); } catch (e) { } }
+
+  function saveWaffoPending(p) {
+    try { localStorage.setItem(WF_KEY, JSON.stringify(p)); } catch (e) { /* 隐私模式忽略 */ }
+  }
 
   function build() {
     if (mask) return;
@@ -404,6 +409,7 @@
     if (act === 'retry') { if (st.mode === 'renew') { st.no = ''; st.err = ''; render(); } else create(); return; }
     if (act === 'quote') { quote(); return; }
     if (act === 'close-guide') { close(); return; }
+    if (act === 'waffo-pay') { startWaffoCheckout(t); return; }
     if (act === 'claim') {
       if (!st.no) return;
       var payer = (body.querySelector('#bb-payer') || {}).value || '';
@@ -522,50 +528,90 @@
     if (st.no) startPoll();
   }
 
-  /* 美元付款（Creem）引导弹层：英文站与中文站“改用美元”共用 */
-  function openUsdGuide(plan, monthsOrSeats) {
+  /* 美元付款（Waffo Pancake）：点击后由 Worker 创建收银台会话并整页跳转，付款后回官网展示授权码 */
+  var wfSt = { info: null, busy: false };
+
+  function openWaffoCheckout(plan, monthsOrSeats) {
     build(); stopPoll();
     var isEn = getLang() === 'en';
     var namesZh = { lite: '轻量版', basic: '标准版', pro: '专业版', life: '买断版' };
     var namesEn = { lite: 'Lite', basic: 'Standard', pro: 'Pro', life: 'Lifetime' };
-    var usd = { lite: { m: '1.99', y: '14.99' }, basic: { m: '4.99', y: '39.99' }, pro: { m: '9.99', y: '69.99' } };
-    var key = PLANS[plan] || plan === 'life' ? plan : 'basic';
-    var priceLine, priceSub;
+    var key = PLANS[plan] ? plan : (plan === 'life' ? 'life' : 'basic');
+    var productKey, priceLine, priceSub;
     if (key === 'life') {
       var seats = Number(monthsOrSeats) === 3 ? 3 : 1;
+      productKey = 'life-' + seats;
       priceLine = seats === 3 ? 'US$69.99' : 'US$39.99';
       priceSub = isEn ? ('Lifetime · ' + seats + ' device' + (seats > 1 ? 's' : '') + ' · one-time payment') : ('买断版 · ' + seats + ' 台设备 · 一次付清，永久有效');
     } else {
       var months = Number(monthsOrSeats) === 12 ? 12 : 1;
       var isY = months === 12;
+      productKey = key + (isY ? '-year' : '-month');
+      var usd = { lite: { m: '1.99', y: '14.99' }, basic: { m: '4.99', y: '39.99' }, pro: { m: '9.99', y: '69.99' } };
       priceLine = 'US$' + (isY ? usd[key].y : usd[key].m);
-      priceSub = (isEn ? namesEn[key] : namesZh[key]) + (isY ? (isEn ? ' · yearly' : ' · 年付') : (isEn ? ' · monthly' : ' · 月付'));
+      priceSub = (isEn ? namesEn[key] : namesZh[key]) + (isY ? (isEn ? ' · yearly' : ' · 年付') : (isEn ? ' · monthly' : ' · 月付')) + (isY ? (isEn ? ' · no auto-renewal' : ' · 不自动续费') : '');
     }
-    mask.querySelector('#bb-title').textContent = isEn ? 'Pay in USD — Creem checkout in the extension' : '美元付款 · 在扩展内用 Creem 完成';
-    var steps = isEn ? [
-      'Install Boss Translator in Chrome or Edge (skip if it is already installed).',
-      'Click the <b>译</b> icon in the browser toolbar to open the extension’s built-in purchase page.',
-      'Choose <b>USD payment (Creem)</b>, confirm the plan and term, then click <b>Pay with Creem</b>.',
-      'Complete payment on the Creem checkout (cards supported), then return to the purchase page — the extension usually detects and activates your license within seconds.'
-    ] : [
-      '在 Chrome 或 Edge 安装 Boss翻译助手扩展（已安装可跳过）。',
-      '点浏览器工具栏的<b>「译」</b>图标，打开扩展内置的「购买」页。',
-      '在购买页选择<b>「美元支付 · Creem」</b>，确认套餐与时长后点<b>「使用 Creem 支付」</b>。',
-      '在 Creem 收银台用银行卡等完成付款，回到购买页；扩展通常会在几秒内自动检测并激活授权。'
-    ];
+    wfSt.info = { productKey: productKey, plan: key, planName: priceSub, priceLine: priceLine };
+    wfSt.busy = false;
+    mask.querySelector('#bb-title').textContent = isEn ? 'Pay in USD — Waffo secure checkout' : '美元付款 · Waffo 安全收银台';
+    var lead = isEn
+      ? 'You will be redirected to Waffo Pancake, our merchant of record, to pay by card or another supported method. Once payment succeeds, you come back here and your license code appears automatically.'
+      : '点击下方按钮跳转到 Waffo Pancake 安全收银台，可用银行卡等方式付款。付款成功后会自动回到本页并显示授权码，无需联系客服。';
     var note = isEn
-      ? 'Creem is the merchant of record for USD orders and provides the receipt; the final charge follows the Creem checkout. Your 7-day full-feature trial starts at first install and falls back to the free tier automatically — no surprise charge.'
-      : 'Creem 是美元订单的记录商户（Merchant of Record），收据由 Creem 提供；实际扣款金额以 Creem 收银台为准。7 天全功能试用从首次安装起算，到期自动降为免费版，不会自动扣费。';
+      ? 'Waffo Pancake is the merchant of record for USD orders and provides the receipt. The final amount and any applicable tax are shown on the Waffo checkout page. No auto-renewal — plans are one-time purchases for the selected term.'
+      : 'Waffo Pancake 是美元订单的记录商户（Merchant of Record），收据由 Waffo 提供；最终金额与适用税费以收银台显示为准。订阅为单期一次性购买，不自动续费。';
     body.innerHTML =
       '<div class="bb-usd-price"><b>' + priceLine + '</b><small>' + priceSub + '</small></div>' +
-      '<ol class="bb-steps">' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>' +
+      '<p class="bb-wf-lead">' + lead + '</p>' +
+      '<label class="bb-wf-label" for="bb-wf-email">' + (isEn ? 'Receipt email (optional)' : '收据邮箱（可选，收银台也可填写）') + '</label>' +
+      '<input class="bb-wf-email" id="bb-wf-email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="you@example.com">' +
       '<div class="bb-tip">' + note + '</div>' +
+      '<div class="bb-wf-err" id="bb-wf-err" role="alert" hidden></div>' +
       '<div class="bb-guide-acts">' +
-        '<a class="bb-btn" href="how-to-buy.html#install">' + (isEn ? 'Install extension · free 7-day trial' : '去安装扩展 · 7 天免费试用') + '</a>' +
-        '<a class="bb-btn ghost" href="payment.html#usd">' + (isEn ? 'See full USD payment steps' : '查看美元付款完整说明') + '</a>' +
-        '<button class="bb-btn ghost" type="button" data-act="close-guide">' + (isEn ? 'Close' : '关闭') + '</button>' +
+        '<button class="bb-btn" type="button" data-act="waffo-pay">' + (isEn ? 'Continue to Waffo secure checkout →' : '前往 Waffo 安全收银台支付 →') + '</button>' +
+        '<a class="bb-btn ghost" href="payment.html#usd">' + (isEn ? 'See USD payment details' : '查看美元付款说明') + '</a>' +
+        '<button class="bb-btn ghost" type="button" data-act="close-guide">' + (isEn ? 'Cancel' : '取消') + '</button>' +
       '</div>';
     showMask();
+  }
+
+  function startWaffoCheckout(btn) {
+    var info = wfSt.info;
+    if (!info || wfSt.busy) return;
+    var isEn = getLang() === 'en';
+    var errEl = body.querySelector('#bb-wf-err');
+    var emailEl = body.querySelector('#bb-wf-email');
+    var email = emailEl ? emailEl.value.replace(/^\s+|\s+$/g, '') : '';
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (errEl) { errEl.hidden = false; errEl.textContent = isEn ? 'Please check the email address, or leave it blank.' : '邮箱格式不对，请检查或留空。'; }
+      if (emailEl) emailEl.focus();
+      return;
+    }
+    wfSt.busy = true;
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    btn.disabled = true;
+    btn.textContent = isEn ? 'Creating secure checkout…' : '正在创建 Waffo 收银台…';
+    fetch(API + '/waffo/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productKey: info.productKey, source: 'website', lang: isEn ? 'en' : 'zh', buyerEmail: email })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.checkoutUrl || !d.no || !d.secret) {
+        throw new Error((d && d.error && d.error.message) || (isEn ? 'Could not create checkout. Please try again.' : '暂时无法创建 Waffo 收银台，请稍后再试'));
+      }
+      var expiresMs = Date.parse(d.expiresAt);
+      saveWaffoPending({
+        no: d.no, secret: d.secret, productKey: info.productKey, plan: info.plan, planName: info.planName,
+        amount: d.amount, currency: d.currency || 'USD', createdAt: Date.now(),
+        expiresAt: isFinite(expiresMs) ? expiresMs : Date.now() + 7200e3
+      });
+      window.location.href = d.checkoutUrl;
+    }).catch(function (err) {
+      wfSt.busy = false;
+      btn.disabled = false;
+      btn.textContent = isEn ? 'Continue to Waffo secure checkout →' : '前往 Waffo 安全收银台支付 →';
+      if (errEl) { errEl.hidden = false; errEl.textContent = (err && err.message) || (isEn ? 'Network error. Please try again.' : '网络连接失败，请重试'); }
+    });
   }
 
   function bind() {
@@ -573,7 +619,7 @@
     for (var i = 0; i < list.length; i++) {
       list[i].addEventListener('click', function (e) {
         e.preventDefault();
-        if (getLang() === 'en') openUsdGuide(this.getAttribute('data-buy'), this.getAttribute('data-months'));
+        if (getLang() === 'en') openWaffoCheckout(this.getAttribute('data-buy'), this.getAttribute('data-months'));
         else open(this.getAttribute('data-buy'), this.getAttribute('data-months'));
       });
     }
@@ -588,15 +634,51 @@
     for (var k = 0; k < bo.length; k++) {
       bo[k].addEventListener('click', function (e) {
         e.preventDefault();
-        if (getLang() === 'en') openUsdGuide('life', this.getAttribute('data-buyout'));
+        if (getLang() === 'en') openWaffoCheckout('life', this.getAttribute('data-buyout'));
         else openBuyout(this.getAttribute('data-buyout'));
+      });
+    }
+    /* 中文价格卡上的美元参考价：直接进入 Waffo 收银台（英文站该位置是人民币参考价，保留普通链接） */
+    var alts = document.querySelectorAll('.p-alt[data-usd-buy]');
+    for (var n = 0; n < alts.length; n++) {
+      alts[n].addEventListener('click', function (e) {
+        if (getLang() === 'en') return;
+        e.preventDefault();
+        var card = this.closest ? this.closest('.plan') : null;
+        var buy = card ? card.querySelector('[data-buy]') : null;
+        openWaffoCheckout(this.getAttribute('data-usd-buy'), buy ? buy.getAttribute('data-months') : '1');
+      });
+    }
+    var altBo = document.querySelectorAll('.alt-pay-link[data-usd-buyout]');
+    for (var p = 0; p < altBo.length; p++) {
+      altBo[p].addEventListener('click', function (e) {
+        if (getLang() === 'en') return;
+        e.preventDefault();
+        var on = document.querySelector('#bo-seg .on');
+        var seats = on && on.getAttribute('data-bo-seats') === '3' ? 3 : 1;
+        openWaffoCheckout('life', seats);
+      });
+    }
+    /* 付款说明页的美元按钮：任何语言都直接创建 Waffo 收银台 */
+    var wfBuys = document.querySelectorAll('[data-wf-buy]');
+    for (var w = 0; w < wfBuys.length; w++) {
+      wfBuys[w].addEventListener('click', function (e) {
+        e.preventDefault();
+        openWaffoCheckout(this.getAttribute('data-wf-buy'), this.getAttribute('data-months') || '1');
+      });
+    }
+    var wfBos = document.querySelectorAll('[data-wf-buyout]');
+    for (var x = 0; x < wfBos.length; x++) {
+      wfBos[x].addEventListener('click', function (e) {
+        e.preventDefault();
+        openWaffoCheckout('life', this.getAttribute('data-wf-buyout'));
       });
     }
     /* 从扩展「去续费」跳过来：/#renew 直接打开续费弹层 */
     if (/^#renew/i.test(location.hash || '')) openRenew('');
   }
 
-  window.BossBuy = { open: open, openRenew: openRenew, openBuyout: openBuyout, openUsdGuide: openUsdGuide, resume: resume, queryOrder: queryOrder, close: close };
+  window.BossBuy = { open: open, openRenew: openRenew, openBuyout: openBuyout, openWaffoCheckout: openWaffoCheckout, openUsdGuide: openWaffoCheckout, resume: resume, queryOrder: queryOrder, close: close };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();

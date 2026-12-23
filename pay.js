@@ -199,7 +199,7 @@
         if (altCur) altCur.textContent = isEn ? 'CN¥' : 'US$';
         if (altAmt) altAmt.textContent = isEn ? cny : usd;
         if (altPer) altPer.textContent = isEn ? '/ mo' : '/ 月';
-        if (altSrc) altSrc.textContent = isEn ? 'WeChat / Alipay' : 'Creem 美元';
+        if (altSrc) altSrc.textContent = isEn ? 'WeChat / Alipay' : 'Waffo 美元';
         if (note) {
           if (isY) {
             note.textContent = isEn
@@ -215,14 +215,14 @@
         if (alt) {
           alt.setAttribute('aria-label', isEn
             ? (planName + ': CNY ' + cny + (isY ? ' per year' : ' per month') + ' via WeChat / Alipay')
-            : (planName + '：人民币 ¥' + cny + (isY ? ' / 年' : ' / 月') + '，微信或支付宝付款'));
+            : (planName + '：改用美元 US$' + usd + (isY ? ' / 年' : ' / 月') + '，通过 Waffo 安全收银台付款'));
         }
         var buy = plan.querySelector('[data-buy]');
         if (buy) {
           buy.setAttribute('data-months', isY ? '12' : '1');
-          buy.textContent = isEn ? 'Buy in USD — Creem' : '立即购买';
+          buy.textContent = isEn ? 'Buy in USD — Waffo' : '立即购买';
           buy.setAttribute('aria-label', isEn
-            ? ('Buy ' + planName + ' with USD via Creem, ' + (isY ? 'yearly' : 'monthly'))
+            ? ('Buy ' + planName + ' with USD via Waffo, ' + (isY ? 'yearly' : 'monthly'))
             : ('立即购买' + planName + '，' + (isY ? '年付' : '月付')));
         }
         // legacy pricing cards (if any page still uses the old markup)

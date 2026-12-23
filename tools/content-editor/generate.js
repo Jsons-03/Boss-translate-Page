@@ -51,7 +51,7 @@ function listBlock(posts, folder, lang) {
     const en = lang === 'en';
     const empty = folder === 'guides'
       ? (en ? 'Guides are being prepared. Published articles will appear here automatically and be added to the sitemap. Planned topics include WhatsApp reply templates, quotation and lead-time emails, Arabic RTL formatting, Brazilian Portuguese usage, and installation and activation walkthroughs.' : '指南内容正在整理中。已发布的文章会自动出现在这里，并同步更新到 sitemap。重点主题包括：WhatsApp 外贸回复模板、报价与交期邮件表达、阿拉伯语 RTL 排版、巴西葡萄牙语用法、安装与激活教程。')
-      : (en ? 'Current version: v1.20.0 — dual-path purchase (CNY QR + Creem USD), a local purchase page inside the extension and automatic license detection are live. Future release notes will be posted here.' : '当前版本：v1.20.0。已上线双路径购买（人民币扫码 + Creem 美元付款）、扩展内本地购买页与自动检测授权。后续更新日志会发布在这里。');
+      : (en ? 'Current version: v1.21.0 — USD payments now run through Waffo Pancake with automatic license delivery, alongside CNY QR payments, the local purchase page inside the extension and automatic license detection. Future release notes will be posted here.' : '当前版本：v1.21.0。已上线 Waffo Pancake 美元收款与自动发码，保留人民币扫码付款、扩展内本地购买页与自动检测授权。后续更新日志会发布在这里。');
     return `\n      <div class="empty-state">${empty}</div>\n    `;
   }
   const items = posts.map(p => L.renderCard(p, `${folder}/${p.slug}.html`, lang)).join('\n      ');

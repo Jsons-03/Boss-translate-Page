@@ -31,8 +31,8 @@
 <meta name="twitter:description" content="Boss翻译助手产品更新日志与功能说明，记录版本升级、修复与使用变化。">
 <meta name="twitter:image" content="https://boss-translator.online/images/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=4">
-<link rel="stylesheet" href="buy.css?v=7">
+<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="buy.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://boss-translator.online/"},{"@type":"ListItem","position":2,"name":"内容更新","item":"https://boss-translator.online/updates.html"}]}</script>
 </head>
 <body>
@@ -89,10 +89,18 @@
   <div class="wrap">
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.20.0</h2><span class="article-tag">当前版本</span><span>双路径购买 · 本地购买页 · 自动检测授权</span></div>
+        <div class="changelog-head"><h2>v1.21.0</h2><span class="article-tag">当前版本</span><span>Waffo 美元收款 · 官网直接付款 · 返回页发码</span></div>
         <ul>
-          <li>新增 Creem 美元付款：在扩展内置的本地购买页选择套餐与时长，跳转 Creem 安全收银台完成支付。</li>
-          <li>Creem Webhook 验签后自动发码，扩展自动检测授权并在购买页恢复等待状态，通常数秒到几分钟内完成激活。</li>
+          <li>美元收款切换到 Waffo Pancake：官网价格页、付款说明页和扩展购买页都能直接跳转 Waffo 安全收银台，无需先装扩展。</li>
+          <li>Webhook 验签后自动发码；官网返回页直接展示激活码，扩展购买页自动检测并激活。</li>
+          <li>修复付款回调延迟时扩展提前清除等待状态的问题；客服邮箱统一为 support@boss-translator.online。</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.20.0</h2><span class="article-tag">双路径购买</span><span>双路径购买 · 本地购买页 · 自动检测授权</span></div>
+        <ul>
+          <li>新增美元付款：在扩展内置的本地购买页选择套餐与时长，跳转安全收银台完成支付。</li>
+          <li>支付 Webhook 验签后自动发码，扩展自动检测授权并在购买页恢复等待状态，通常数秒到几分钟内完成激活。</li>
           <li>保留人民币微信 / 支付宝自助购买与自助续费：订阅付款后自动出码，买断版人工核对发码。</li>
           <li>买断版同时支持人民币与美元两条路径，终身码池与本地离线码激活方式不变。</li>
         </ul>
@@ -170,7 +178,7 @@
     <div class="footer-bottom">
       <span>© 2026 Boss翻译助手</span>
       <a href="contact.html">客服 QQ 2845816133</a>
-      <span class="note-inline">订阅三档支持自助下单、自助续费，人民币付款后自动出码；买断版为人工发码；美元付款在扩展内通过 Creem 自动发码。</span>
+      <span class="note-inline">订阅三档支持自助下单、自助续费，人民币付款后自动出码；买断版为人工发码；美元在官网或扩展内通过 Waffo 自动发码。</span>
     </div>
   </div>
 </footer>

@@ -31,8 +31,8 @@
 <meta name="twitter:description" content="Boss翻译助手使用指南：WhatsApp 与外贸邮件回复、六语本地化表达、安装激活、API Key 配置与常见问题教程。">
 <meta name="twitter:image" content="https://boss-translator.online/images/og-cover.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="site.css?v=4">
-<link rel="stylesheet" href="buy.css?v=7">
+<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="buy.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://boss-translator.online/"},{"@type":"ListItem","position":2,"name":"使用指南","item":"https://boss-translator.online/guides.html"}]}</script>
 </head>
 <body>
@@ -91,7 +91,7 @@
       <a href="#guide-whatsapp"><span class="article-tag">沟通场景</span><b>WhatsApp Web 收到询盘，怎么用空格直接回？</b><span>从写中文到发出译文：触发条件、对照检查与撤销。</span></a>
       <a href="#guide-install"><span class="article-tag">安装激活</span><b>安装、7 天试用与激活：从零开始</b><span>Chrome / Edge 安装、固定图标、免费版与订阅码激活。</span></a>
       <a href="#guide-languages"><span class="article-tag">六语与语气</span><b>六语双向、阿语 RTL 与巴葡：怎么选语气</b><span>语种识别、商务正式与自然日常的适用场景。</span></a>
-      <a href="#guide-payment"><span class="article-tag">购买付款</span><b>人民币扫码与 Creem 美元：两条路径怎么走</b><span>订单号、备注、自动出码、买断发码与续费说明。</span></a>
+      <a href="#guide-payment"><span class="article-tag">购买付款</span><b>人民币扫码与 Waffo 美元：两条路径怎么走</b><span>订单号、备注、自动出码、买断发码与续费说明。</span></a>
     </div>
 
     <article class="guide-article" id="guide-whatsapp">
@@ -150,7 +150,7 @@
 
     <article class="guide-article" id="guide-payment">
       <div class="article-meta"><span class="article-tag">购买付款</span><span>适用：人民币 / 美元两种路径</span></div>
-      <h2>人民币扫码与 Creem 美元：两条路径怎么走</h2>
+      <h2>人民币扫码与 Waffo 美元：两条路径怎么走</h2>
       <p>两种币种给到的授权权益与设备名额一致，只是付款渠道不同；三档订阅均不自动续费。按你方便的币种选一条即可，不要在同一笔订单里混用。</p>
       <h3>人民币付款：官网微信 / 支付宝扫码</h3>
       <ol>
@@ -159,12 +159,12 @@
         <li>回到弹层点「我已完成付款」并填写付款用的微信昵称。订阅核对到账后自动出码（通常 5 分钟内）；买断版人工核对后 24 小时内发码。</li>
         <li>把拿到的码粘到扩展「授权」页；订阅在「接口」页选「订阅服务」，买断版填自己的 API Key。</li>
       </ol>
-      <h3>美元付款：扩展内 Creem 收银台</h3>
+      <h3>美元付款：官网或扩展内 Waffo 收银台</h3>
       <ol>
-        <li>先安装扩展，点击浏览器工具栏「译」图标进入扩展内置购买页。</li>
-        <li>选择「美元支付 · Creem」、套餐与时长，点「使用 Creem 支付」。</li>
-        <li>在 Creem 收银台用银行卡等支持的方式完成付款；付款成功后 Webhook 验签并自动发码，扩展通常会在数秒到几分钟内自动检测并激活。</li>
-        <li>美元订单的收据由 Creem 提供，最终金额与适用税费以 Creem 收银台显示为准。</li>
+        <li>安装扩展后，打开官网「付款说明 → 美元付款」选择套餐，或点浏览器工具栏「译」图标进入扩展购买页。</li>
+        <li>确认套餐与时长，点「前往 Waffo 安全收银台支付」。</li>
+        <li>在 Waffo 收银台用银行卡等支持的方式完成付款；付款成功后 Webhook 验签并自动发码，官网返回页会直接显示激活码，扩展内购买会自动检测并激活。</li>
+        <li>美元订单的收据由 Waffo Pancake 提供，最终金额与适用税费以 Waffo 收银台显示为准。</li>
       </ol>
       <p>续费与换机：人民币订阅可在 <a href="payment.html">付款说明页</a> 自助续费，码不变、到期日顺延；换电脑时在新设备激活一次会占用一个设备名额，名额满了可联系客服清空旧绑定。</p>
       <p><a href="pricing.html">查看价格方案 →</a>　<a href="payment.html">查看付款说明 →</a></p>
@@ -218,7 +218,7 @@
     <div class="footer-bottom">
       <span>© 2026 Boss翻译助手</span>
       <a href="contact.html">客服 QQ 2845816133</a>
-      <span class="note-inline">订阅三档支持自助下单、自助续费，人民币付款后自动出码；买断版为人工发码；美元付款在扩展内通过 Creem 自动发码。</span>
+      <span class="note-inline">订阅三档支持自助下单、自助续费，人民币付款后自动出码；买断版为人工发码；美元在官网或扩展内通过 Waffo 自动发码。</span>
     </div>
   </div>
 </footer>
