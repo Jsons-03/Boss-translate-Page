@@ -20,7 +20,7 @@
   var st = {
     mode: 'new', plan: 'basic', months: 1,
     target: '', no: '', secret: '', claimed: false,
-    licCode: '', err: '', busy: false, timer: 0,
+    licCode: '', err: '', errMsg: '', busy: false, timer: 0,
     amount: 0, planName: '', monthsText: '', expectedExp: '', curExp: '', done: '',
     seats: 1, pay: 'wx', contact: ''
   };
@@ -235,11 +235,22 @@
         '付款备注请写 <b>' + tail(st.no) + '</b>（订单号后 4 位，方便对账）</div>';
     } else if (st.err) {
       html +=
-        '<div class="bb-no">订单号 <code>生成失败</code></div>' +
-        '<div class="bb-hint">网络没连上，订单号没生成。可以先点下面的按钮重试；' +
-        '急着付款就扫码付款后备注你的微信号，再加客服 QQ 或发邮件到 ' +
-        '<a href="mailto:support@boss-translator.online">support@boss-translator.online</a>。</div>' +
-        '<button class="bb-btn ghost" type="button" data-act="retry">重新生成订单号</button>';
+        '<div class="bb-no">订单号 <code>' + tr('生成失败', 'Generation failed') + '</code></div>';
+      if (st.errMsg) {
+        html +=
+          '<div class="bb-hint">' + esc(st.errMsg) + '</div>' +
+          '<div class="bb-hint">' +
+          tr('可以先点下面的按钮重试；急着付款就扫码付款后备注你的微信号，再加客服 QQ 或发邮件到 ',
+            'You can retry with the button below. If you need to pay now, scan and pay, note your WeChat ID, then contact QQ or email ') +
+          '<a href="mailto:support@boss-translator.online">support@boss-translator.online</a>。</div>';
+      } else {
+        html +=
+          '<div class="bb-hint">' +
+          tr('网络没连上，订单号没生成。可以先点下面的按钮重试；急着付款就扫码付款后备注你的微信号，再加客服 QQ 或发邮件到 ',
+            'No network connection, so the order number was not generated. Click the button below to retry; if you need to pay now, scan and pay, note your WeChat ID, then contact QQ or email ') +
+          '<a href="mailto:support@boss-translator.online">support@boss-translator.online</a>。</div>';
+      }
+      html += '<button class="bb-btn ghost" type="button" data-act="retry">重新生成订单号</button>';
     } else {
       html +=
         '<div class="bb-no">订单号 <code>生成中…</code></div>' +
@@ -272,7 +283,7 @@
 
   /* 新购下单 */
   function create() {
-    st.no = ''; st.secret = ''; st.claimed = false; st.done = ''; st.err = ''; st.busy = false;
+    st.no = ''; st.secret = ''; st.claimed = false; st.done = ''; st.err = ''; st.errMsg = ''; st.busy = false;
     st.licCode = ''; st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = '';
     stopPoll(); clearOrder();
     render();
@@ -280,13 +291,32 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ plan: st.plan, months: st.months })
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.ok) throw new Error((d && d.error && d.error.message) || '下单失败');
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        return { ok: r.ok, status: r.status, d: d };
+      }, function () {
+        return { ok: false, status: r.status, d: null };
+      });
+    }).then(function (res) {
+      var d = res.d;
+      if (!d || !d.ok) {
+        var code = d && d.error && d.error.code;
+        var msg = (d && d.error && d.error.message) || '下单失败，请稍后再试';
+        if (getLang() === 'en') {
+          if (code === 'BUY_TOO_MANY') msg = 'Too many unpaid orders. Please finish an existing order or wait for it to expire.';
+          else if (code === 'RATE_LIMIT') msg = 'Too many requests. Please try again later.';
+          else msg = 'Order creation failed. Please try again later.';
+        }
+        st.err = 'down';
+        st.errMsg = msg;
+        render(); return;
+      }
       st.no = d.no; st.secret = d.secret || ''; st.amount = Number(d.amount) || 0;
       st.planName = d.planName || ''; st.monthsText = monthsLabel(d.months);
+      st.errMsg = '';
       saveOrder(); render(); startPoll();
     }).catch(function () {
-      st.err = 'down'; render();
+      st.err = 'down'; st.errMsg = ''; render();
     });
   }
 
@@ -333,11 +363,11 @@
       return;
     }
     if (d.status === 'rejected') {
-      stopPoll(); st.err = 'rej'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
+      stopPoll(); st.err = 'rej'; st.errMsg = ''; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
       render(); state('这笔订单未通过核对（没查到对应付款或金额不符）。可重新下单，或加客服 QQ 咨询', true); return;
     }
     if (d.status === 'expired') {
-      stopPoll(); st.err = 'exp'; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
+      stopPoll(); st.err = 'exp'; st.errMsg = ''; st.no = ''; st.secret = ''; st.claimed = false; clearOrder();
       render(); state('订单已过期，请重新下单', true);
     }
   }
@@ -451,7 +481,7 @@
       st.no = s.no; st.secret = s.secret; st.target = s.target || '';
       st.amount = Number(s.amount) || 0; st.planName = s.planName || '';
       st.expectedExp = s.expectedExp || ''; st.monthsText = monthsLabel(st.months);
-      st.claimed = false; st.done = ''; st.err = '';
+      st.claimed = false; st.done = ''; st.err = ''; st.errMsg = '';
       return true;
     } catch (e) { return false; }
   }
@@ -461,7 +491,7 @@
     build();
     stopPoll(); clearOrder();
     st.mode = 'new'; st.plan = plan; st.months = Number(months) === 12 ? 12 : 1; st.claimed = false; st.no = ''; st.secret = '';
-    st.licCode = ''; st.done = ''; st.err = ''; st.busy = false;
+    st.licCode = ''; st.done = ''; st.err = ''; st.errMsg = ''; st.busy = false;
     st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = ''; st.target = '';
     st.seats = 1; st.pay = 'wx'; st.contact = '';
     body.innerHTML = '';
@@ -518,7 +548,7 @@
     stopPoll(); clearOrder();
     if (!resumeIfAny()) {
       st.mode = 'renew'; st.months = 1; st.no = ''; st.secret = ''; st.claimed = false;
-      st.licCode = ''; st.done = ''; st.err = ''; st.busy = false;
+      st.licCode = ''; st.done = ''; st.err = ''; st.errMsg = ''; st.busy = false;
       st.amount = 0; st.planName = ''; st.monthsText = ''; st.expectedExp = ''; st.curExp = '';
       st.target = String(code || '').trim();
     }
