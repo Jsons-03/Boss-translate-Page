@@ -92,7 +92,15 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.1</h2><span class="article-tag">当前版本</span><span>韩语 / 俄语翻译 · 八语双向 · 官网同步</span></div>
+        <div class="changelog-head"><h2>v1.22.2</h2><span class="article-tag">当前版本</span><span>DeepSeek V4 适配 · 旧配置自动迁移 · 云端翻译修复</span></div>
+        <ul>
+          <li>DeepSeek 直连接口升级到 V4：默认模型改为 deepseek-flash，可选 deepseek-v4-pro，Base URL 改为 https://api.deepseek.com。</li>
+          <li>旧配置自动迁移：原来保存的 deepseek-chat / deepseek-reasoner 与旧 /v1 地址会自动切到新模型和新地址，无需手动重配。</li>
+          <li>DeepSeek 翻译请求关闭思考模式，减少等待时间和 token 消耗；云端订阅服务的上游接口同步修复。</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.1</h2><span class="article-tag">语言更新</span><span>韩语 / 俄语翻译 · 八语双向 · 官网同步</span></div>
         <ul>
           <li>新增韩语、俄语翻译：支持中 ↔ 韩、中 ↔ 俄双向互译；网页输入框悬浮菜单、弹窗源语言与目标语言均可选择，并支持自动识别韩文与西里尔字母。</li>
           <li>八语权限：免费版仍为英语 ↔ 汉语；7 天试用、订阅版与买断版同步解锁法语 / 阿拉伯语 / 葡萄牙语 / 韩语 / 俄语。</li>

@@ -29,7 +29,7 @@
     "购买与激活": "Buy & activate",
     "隐私与数据说明 · 扩展 1.17.0 及以后": "Privacy & data overview · Extension 1.17.0 and later",
     "最后更新：2026 年 12 月 18 日 ｜ 适用版本：Boss翻译助手 Chrome / Edge 扩展 1.17.0 及以后": "Last updated: December 18, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.17.0 and later",
-    "最后更新：2026 年 12 月 23 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.1 及以后": "Last updated: December 23, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.1 and later",
+    "最后更新：2026 年 12 月 23 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.2 及以后": "Last updated: December 23, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.2 and later",
     "© 2026 Boss翻译助手": "© 2026 Boss Translator",
     "联系：": "Contact: ",
     "界面语言 / Interface language": "Interface language",

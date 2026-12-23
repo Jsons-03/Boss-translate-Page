@@ -90,7 +90,15 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.1</h2><span class="article-tag">Current version</span><span>Korean / Russian translation · Eight languages · Website sync</span></div>
+        <div class="changelog-head"><h2>v1.22.2</h2><span class="article-tag">Current version</span><span>DeepSeek V4 support · Automatic config migration · Cloud translation fix</span></div>
+        <ul>
+          <li>Upgraded the direct DeepSeek integration to V4: the default model is now deepseek-flash, with deepseek-v4-pro available, and the Base URL is now https://api.deepseek.com.</li>
+          <li>Legacy settings migrate automatically: saved deepseek-chat / deepseek-reasoner models and the old /v1 URL switch to the new model and endpoint without manual reconfiguration.</li>
+          <li>DeepSeek translation requests disable thinking mode to reduce latency and token usage; the cloud subscription upstream endpoint was fixed at the same time.</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.1</h2><span class="article-tag">Language update</span><span>Korean / Russian translation · Eight languages · Website sync</span></div>
         <ul>
           <li>Added Korean and Russian: two-way Chinese ↔ Korean and Chinese ↔ Russian translation, selectable from the in-page hover menu and the popup source/target language controls, with automatic Hangul and Cyrillic detection.</li>
           <li>Eight-language access: the Free plan remains English ↔ Chinese; the 7-day trial, subscriptions and Lifetime plans unlock French, Arabic, Portuguese, Korean and Russian together.</li>
