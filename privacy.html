@@ -183,7 +183,7 @@
   <div class="doc-head">
     <div class="doc-pill"><i></i>隐私与数据说明 · 扩展 1.17.0 及以后</div>
     <h1>隐私政策</h1>
-    <p class="meta">最后更新：2026 年 12 月 18 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.17.0 及以后</p>
+    <p class="meta">最后更新：2026 年 12 月 23 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.0 及以后</p>
   </div>
 
   <div class="lead">
@@ -244,6 +244,13 @@
           <td>计量额度、设备数限制、续费提醒</td>
         </tr>
         <tr>
+          <td>试用验证信息</td>
+          <td>领取试用时填写的邮箱（仅用于发送验证码；服务端保存邮箱哈希与脱敏地址）、设备指纹哈希（由浏览器平台/语言/时区等特征生成的 SHA-256，不含完整 User-Agent）、IP 哈希、6 位验证码哈希、试用起止时间与试用 token</td>
+          <td>你领取 7 天全功能试用时；试用有效期内每天最多联网校验一次，浏览器启动或打开弹窗时也可能校验</td>
+          <td>邮箱哈希、设备指纹哈希、IP 哈希、试用起止时间和验证码哈希存于订阅中转服务（Cloudflare Workers + D1）；本机 <code>chrome.storage.local</code> 只存试用 token、到期时间与脱敏邮箱</td>
+          <td>验证邮箱真实性，确保每个邮箱与设备只能领取一次试用，防止卸载重装重复领取</td>
+        </tr>
+        <tr>
           <td>售后联系信息<br><span style="color:var(--muted)">（可选）</span></td>
           <td>你购买时提供的姓名 / 公司、邮箱或微信号、订单号</td>
           <td>你付款后为核对发码、开发票或售后主动提供时；不填也能正常使用</td>
@@ -295,6 +302,7 @@
     <li><strong>待翻译文本</strong>：默认不保存。开启「翻译缓存」时，原文与译文以哈希键存在本机 <code>chrome.storage.local</code>，可点「清空」随时删除，卸载扩展也会一并删除。</li>
     <li><strong>API Key / 偏好 / 授权信息</strong>：存于浏览器本地，直到你手动清除或卸载扩展。</li>
     <li><strong>订阅用量</strong>：订阅有效期内保存月度字符计数；到期后最长保留 12 个月用于对账与续费，之后删除或匿名化。</li>
+    <li><strong>试用验证信息</strong>：验证码只存哈希，10 分钟后失效；试用身份记录（邮箱哈希、设备指纹哈希、IP 哈希、起止时间）保留用于防止同一邮箱或设备重复领取。你可以发邮件申请删除试用记录，删除后该邮箱与设备不能再领取试用。</li>
     <li><strong>售后联系信息</strong>：只保存到你不再需要售后为止；你可以随时发邮件要求删除，删除后不影响已激活的码继续使用。</li>
   </ul>
 
@@ -303,7 +311,7 @@
     <li><strong>随时查看 / 修改</strong>：设置页所有字段可见可改。</li>
     <li><strong>随时删除</strong>：「清空缓存」删除翻译记录；「解除本机」解绑激活码；浏览器扩展管理页「移除」清空全部本地数据。</li>
     <li><strong>不授权也能用</strong>：除 <code>raw.githubusercontent.com</code>（仅查版本号）外，所有翻译接口域名都是运行时按需申请的可选权限。</li>
-    <li><strong>不想联网就不联网</strong>：不触发翻译时，扩展不发起任何翻译请求。</li>
+    <li><strong>不想联网就不联网</strong>：除版本检查和试用期内的每日在线校验外，不触发翻译时扩展不会上传待翻译文本；试用校验只发送设备指纹哈希与试用 token。</li>
     <li><strong>不想留联系方式就不留</strong>：买码时只给码也能用；只留一个邮箱或微信是为了以后你自己忘了码时能查回来。</li>
   </ol>
 
@@ -315,7 +323,8 @@
         <tr><td><code>storage</code></td><td>保存 API Key、语言与语气偏好、授权与订阅镜像</td></tr>
         <tr><td><code>activeTab</code></td><td>你点扩展图标时，才临时获得当前标签页的操作权（诊断用）</td></tr>
         <tr><td><code>scripting</code></td><td>诊断按钮需要在当前页读取输入框结构（注入本地函数，不加载远程代码）</td></tr>
-        <tr><td><code>alarms</code></td><td>每 6 小时检查一次新版本</td></tr>
+        <tr><td><code>alarms</code></td><td>每 6 小时检查一次新版本；试用有效期内每 24 小时在线校验一次试用状态</td></tr>
+        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>订阅服务、Waffo 订单状态查询，以及试用验证码发送与每日试用校验</td></tr>
         <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>读取版本清单 <code>update.json</code>，仅 GET，不含你的任何内容</td></tr>
         <tr><td><code>optional_host_permissions: https://*/*</code></td><td>你选择的翻译接口域名在保存设置时按需申请，可随时在 Chrome 权限页撤销</td></tr>
         <tr><td>内容脚本 <code>&lt;all_urls&gt;</code> + <code>all_frames</code></td><td>核心功能：任何网站的输入框（含 WhatsApp Web 等 iframe 内聊天框）都能按空格翻译。脚本本地运行，不读取页面内容，除非你在输入框里触发翻译</td></tr>
@@ -342,7 +351,7 @@
   <p>与数据相关的请求（查询、删除、投诉）请发送至 <a href="mailto:support@boss-translator.online">support@boss-translator.online</a>，我们会在 7 个工作日内回复。</p>
 
   <h2 id="en">English Summary</h2>
-  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; the only automatic network call is a version check to <code>raw.githubusercontent.com</code> (no user content). Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept only in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
+  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; automatic network calls are limited to a version check to <code>raw.githubusercontent.com</code> (no user content) and, during an active 7-day trial, at most one trial-status check per day to the relay service (hashed device fingerprint and trial token only). To claim the 7-day trial you enter an email address, which is used only to send a 6-digit verification code; the server stores a hash of the email, a masked address, hashed device fingerprint, hashed IP, trial timestamps and hashed verification code to enforce one trial per email and device. Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept only in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
 </main>
 
 <footer>

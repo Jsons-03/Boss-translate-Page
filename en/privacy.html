@@ -181,7 +181,7 @@
   <div class="doc-head">
     <div class="doc-pill"><i></i>Privacy &amp; data overview · Extension 1.17.0 and later</div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 18, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.17.0 and later</p>
+    <p class="meta">Last updated: December 23, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.0 and later</p>
   </div>
 
   <div class="lead">
@@ -242,6 +242,13 @@
           <td>Metering quota, enforcing device limits, renewal reminders</td>
         </tr>
         <tr>
+          <td>Trial verification information</td>
+          <td>Email address entered to claim the trial (used only to send a verification code; the server stores an email hash and masked address), device fingerprint hash (SHA-256 derived from browser platform/language/time zone, not the full User-Agent), hashed IP, hashed 6-digit verification code, trial start/end times and trial token</td>
+          <td>When you claim the 7-day full-feature trial; at most once a day during the trial to validate status, and possibly when the browser starts or the popup opens</td>
+          <td>Email hash, device fingerprint hash, IP hash, trial timestamps and verification-code hash are stored in the subscription relay service (Cloudflare Workers + D1); locally, <code>chrome.storage.local</code> stores only the trial token, expiry time and masked email</td>
+          <td>Verifying that the email is real and ensuring one trial per email and device, preventing repeat trials after uninstall/reinstall</td>
+        </tr>
+        <tr>
           <td>After-sales contact information<br><span style="color:var(--muted)">(optional)</span></td>
           <td>Name / company, email or WeChat ID, and order number you provide when purchasing</td>
           <td>When you voluntarily provide them after payment for code verification, invoicing or support; the extension works normally without them</td>
@@ -293,6 +300,7 @@
     <li><strong>Text to translate</strong>: not stored by default. If “Translation cache” is enabled, the source and translation are stored locally under a hashed key <code>chrome.storage.local</code> and can be deleted anytime with “Clear”; uninstalling the extension deletes them as well.</li>
     <li><strong>API Key / preferences / license information</strong>: stored locally in your browser until you clear them or uninstall the extension.</li>
     <li><strong>Subscription usage</strong>: monthly character counts are kept while the subscription is active; after expiry they are retained for up to 12 months for reconciliation and renewals, then deleted or anonymized.</li>
+    <li><strong>Trial verification information</strong>: verification codes are stored only as hashes and expire after 10 minutes; trial identity records (email hash, device fingerprint hash, IP hash, start/end times) are retained to prevent repeat claims by the same email or device. You may email us to request deletion of your trial record; after deletion, that email and device can no longer claim a trial.</li>
     <li><strong>After-sales contact information</strong>: kept only until you no longer need after-sales service. You can email us to request deletion at any time; deletion does not affect continued use of an activated code.</li>
   </ul>
 
@@ -301,7 +309,7 @@
     <li><strong>View / edit anytime</strong>: every field in Settings is visible and editable.</li>
     <li><strong>Delete anytime</strong>: “Clear cache” deletes translation records; “Unbind this device” releases the license binding; “Remove” in the browser’s extension manager deletes all local data.</li>
     <li><strong>Usable without granting permissions</strong>: except for  <code>raw.githubusercontent.com</code> (only checks the version number), all translation API domains are optional permissions requested on demand at runtime.</li>
-    <li><strong>Stay offline if you want</strong>: the extension makes no translation requests unless you trigger a translation.</li>
+    <li><strong>Stay offline if you want</strong>: apart from version checks and the daily trial-status check during an active trial, the extension does not upload text to translate unless you trigger a translation; trial checks send only a hashed device fingerprint and the trial token.</li>
     <li><strong>Keep contact details private if you want</strong>: a code works without sharing contact details; an email or WeChat is optional and only helps recover your code if you lose it.</li>
   </ol>
 
@@ -313,7 +321,8 @@
         <tr><td><code>storage</code></td><td>Stores your API Key, language and tone preferences, license and subscription display copy</td></tr>
         <tr><td><code>activeTab</code></td><td>Temporarily grants access to the current tab only when you click the extension icon (for diagnostics)</td></tr>
         <tr><td><code>scripting</code></td><td>The diagnose button needs to read input-box structure on the current page (injects a local function, no remote code)</td></tr>
-        <tr><td><code>alarms</code></td><td>Checks for a new version every 6 hours</td></tr>
+        <tr><td><code>alarms</code></td><td>Checks for a new version every 6 hours; checks trial status online once every 24 hours during an active trial</td></tr>
+        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>Subscription service, Waffo order status, trial verification-code delivery and daily trial-status checks</td></tr>
         <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>Reads the version manifest <code>update.json</code>, GET only, and contains none of your content</td></tr>
         <tr><td><code>optional_host_permissions: https://*/*</code></td><td>Your chosen translation API domain is requested on demand when saving settings; revoke it anytime in Chrome’s site-permission settings</td></tr>
         <tr><td>Content script <code>&lt;all_urls&gt;</code> + <code>all_frames</code></td><td>Core feature: works with input boxes on any website (including chat boxes inside iframes such as WhatsApp Web). The script runs locally and does not read page content unless you trigger translation in an input box</td></tr>
