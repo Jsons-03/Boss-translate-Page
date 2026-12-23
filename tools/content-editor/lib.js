@@ -177,7 +177,7 @@ function footer(lang) {
       <div class="footer-about">
         <div class="footer-brand"><span class="logo">${en ? 'B' : '译'}</span>${en ? SITE_NAME_EN : SITE_NAME_ZH}</div>
         <p>${en ? 'The cross-border translation assistant inside your web input boxes. Two-way translation between Chinese and English, Spanish, French, Arabic and Portuguese, designed for foreign-trade, e-commerce and overseas project teams.' : '网页输入框里的跨境翻译助手。中 ↔ 英 / 西 / 法 / 阿 / 葡 六语双向，为外贸、跨境电商与海外项目团队设计。'}</p>
-        <p>${en ? 'Contact' : '联系'}：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></p>
+        <p>${en ? 'Contact' : '联系'}：<a href="mailto:support@boss-translator.online">support@boss-translator.online</a></p>
       </div>
       <div class="footer-col"><h4>${en ? 'Product' : '产品'}</h4>
         <a href="${p}/product.html">${en ? 'Product' : '产品介绍'}</a><a href="${p}/features.html">${en ? 'Core features' : '核心功能'}</a><a href="${p}/pricing.html">${en ? 'Pricing' : '价格方案'}</a><a href="${p}/compare.html">${en ? 'Compare' : '方案对比'}</a></div>

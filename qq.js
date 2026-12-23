@@ -29,7 +29,7 @@
         '<b>买之前想先问一句？付款后没收到码？</b><br>' +
         '加我 QQ <span class="q">' + NUM + '</span>（Jason），备注订单号或你的问题，我尽快回；' +
         '扫左边二维码直接加好友。<br>' +
-        '微信、邮箱也都行：<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>' +
+        '微信、邮箱也都行：<a href="mailto:support@boss-translator.online">support@boss-translator.online</a>' +
       '</div>';
   }
 
@@ -38,7 +38,7 @@
     d.className = 'bb-qq';
     d.innerHTML = '<img src="' + QR + '" alt="QQ 二维码">' +
       '<div>付了没出码 / 购买前想先问一句？<br>加 QQ <b>' + NUM + '</b>（备注订单号），或发邮件到 ' +
-      '<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a></div>';
+      '<a href="mailto:support@boss-translator.online">support@boss-translator.online</a></div>';
     return d;
   }
 

@@ -233,7 +233,7 @@
         '<div class="bb-no">订单号 <code>生成失败</code></div>' +
         '<div class="bb-hint">网络没连上，订单号没生成。可以先点下面的按钮重试；' +
         '急着付款就扫码付款后备注你的微信号，再加客服 QQ 或发邮件到 ' +
-        '<a href="mailto:minyong.business@gmail.com">minyong.business@gmail.com</a>。</div>' +
+        '<a href="mailto:support@boss-translator.online">support@boss-translator.online</a>。</div>' +
         '<button class="bb-btn ghost" type="button" data-act="retry">重新生成订单号</button>';
     } else {
       html +=

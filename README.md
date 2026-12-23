@@ -16,7 +16,7 @@
 
 1. **微信二维码**：把收款码图片命名为 `qr-wechat.png` 放进 `images/` 目录，再把 `index.html` 里
    `<div class="qr">…</div>` 整块换成 `<img src="images/qr-wechat.png" alt="微信二维码" style="width:220px;height:220px;border-radius:12px">`。
-2. **联系邮箱**：两页里的 `minyong.business@gmail.com` 全部换成你的真实邮箱。
+2. **联系邮箱**：两页里的 `support@boss-translator.online` 全部换成你的真实邮箱。
 3. **价格**：`index.html` 的「档位与额度」表下方有一句「价格按档位与时长单独报价」，如果要公开明码标价，直接在那张表里加一列「价格」填数字。
 
 ## 本地预览
