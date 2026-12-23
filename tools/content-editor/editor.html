@@ -93,7 +93,7 @@
     <div class="field"><label>标题 Title</label><input id="title" placeholder="例如：WhatsApp 外贸回复的 6 个常用句式"><div class="hint" id="titleHint">建议中文 10–36 字，英文 20–70 字符。</div></div>
     <div class="row">
       <div class="field"><label>Slug（URL 文件名）</label><input id="slug" placeholder="whatsapp-foreign-trade-replies"><div class="hint">小写字母、数字、连字符；中英文同 slug 会自动配对 hreflang。</div></div>
-      <div class="field"><label>日期</label><input id="date" type="date" value="2026-12-22"></div>
+      <div class="field"><label>日期</label><input id="date" type="date"></div>
     </div>
     <div class="field"><label>描述 Description（搜索结果摘要）</label><textarea id="description" placeholder="用一两句话写清文章解决什么问题，包含关键词。"></textarea></div>
     <div class="field"><label>标签 Tags（逗号分隔，可选）</label><input id="tags" placeholder="WhatsApp, 外贸邮件"></div>
@@ -125,8 +125,9 @@
   function activeTab(name){ document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab===name); }); $('previewPane').style.display = name==='preview'?'block':'none'; $('seoPane').style.display = name==='seo'?'block':'none'; }
   document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ activeTab(b.dataset.tab); }); });
 
-  var EMPTY = { title:'', slug:'', date:'2026-12-22', description:'', tags:'', body:'', lang:'zh', type:'guide' };
-  function setForm(d){ $('type').value=d.type||'guide'; $('lang').value=d.lang||'zh'; $('title').value=d.title||''; $('slug').value=d.slug||''; $('date').value=d.date||'2026-12-22'; $('description').value=d.description||''; $('tags').value=Array.isArray(d.tags)?d.tags.join(', '):(d.tags||''); $('body').value=d.body||d.raw||''; if(d.raw){ /* raw body passed separately */ } refreshPreview(); }
+  function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  var EMPTY = { title:'', slug:'', date:todayStr(), description:'', tags:'', body:'', lang:'zh', type:'guide' };
+  function setForm(d){ $('type').value=d.type||'guide'; $('lang').value=d.lang||'zh'; $('title').value=d.title||''; $('slug').value=d.slug||''; $('date').value=d.date||todayStr(); $('description').value=d.description||''; $('tags').value=Array.isArray(d.tags)?d.tags.join(', '):(d.tags||''); $('body').value=d.body||d.raw||''; if(d.raw){ /* raw body passed separately */ } refreshPreview(); }
 
   function refreshPreview(){
     clearTimeout(state.timer);

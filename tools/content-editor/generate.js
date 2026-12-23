@@ -7,7 +7,8 @@ const L = require('./lib');
 
 const SITE = L.SITE;
 const CONTENT = path.join(SITE, 'content');
-const TODAY = '2026-12-22';
+const now = new Date();
+const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 const TYPE_DIR = { guide: 'guides', update: 'updates' };
 const TYPE_FOLDER = { guides: 'guide', updates: 'update' };
 
@@ -47,19 +48,13 @@ function loadPosts() {
 }
 
 function listBlock(posts, folder, lang) {
-  if (!posts.length) {
-    const en = lang === 'en';
-    const empty = folder === 'guides'
-      ? (en ? 'Guides are being prepared. Published articles will appear here automatically and be added to the sitemap. Planned topics include WhatsApp reply templates, quotation and lead-time emails, Arabic RTL formatting, Brazilian Portuguese usage, and installation and activation walkthroughs.' : '指南内容正在整理中。已发布的文章会自动出现在这里，并同步更新到 sitemap。重点主题包括：WhatsApp 外贸回复模板、报价与交期邮件表达、阿拉伯语 RTL 排版、巴西葡萄牙语用法、安装与激活教程。')
-      : (en ? 'Current version: v1.21.0 — USD payments now run through Waffo Pancake with automatic license delivery, alongside CNY QR payments, the local purchase page inside the extension and automatic license detection. Future release notes will be posted here.' : '当前版本：v1.21.0。已上线 Waffo Pancake 美元收款与自动发码，保留人民币扫码付款、扩展内本地购买页与自动检测授权。后续更新日志会发布在这里。');
-    return `\n      <div class="empty-state">${empty}</div>\n    `;
-  }
+  if (!posts.length) return '';
   const items = posts.map(p => L.renderCard(p, `${folder}/${p.slug}.html`, lang)).join('\n      ');
   return `\n      ${items}\n    `;
 }
 
 function replaceList(html, id, inner) {
-  const rx = new RegExp(`(<div class="article-list" id="${id}">\\s*<!-- LIST:START -->)[\\s\\S]*?(<!-- LIST:END --></div>)`);
+  const rx = new RegExp(`(<div class="article-list" id="${id}">\\s*<!-- LIST:START -->)[\\s\\S]*?(<!-- LIST:END -->\\s*</div>)`);
   if (!rx.test(html)) throw new Error(`list markers not found: #${id}`);
   return html.replace(rx, (_, a, b) => a + inner + b);
 }
