@@ -176,7 +176,7 @@ function footer(lang) {
     <div class="footer-grid">
       <div class="footer-about">
         <div class="footer-brand"><span class="logo">${en ? 'B' : '译'}</span>${en ? SITE_NAME_EN : SITE_NAME_ZH}</div>
-        <p>${en ? 'The cross-border translation assistant inside your web input boxes. Two-way translation between Chinese and English, Spanish, French, Arabic and Portuguese, designed for foreign-trade, e-commerce and overseas project teams.' : '网页输入框里的跨境翻译助手。中 ↔ 英 / 西 / 法 / 阿 / 葡 六语双向，为外贸、跨境电商与海外项目团队设计。'}</p>
+        <p>${en ? 'The cross-border translation assistant inside your web input boxes. Two-way translation between Chinese and English, Spanish, French, Arabic, Portuguese, Korean and Russian, designed for foreign-trade, e-commerce and overseas project teams.' : '网页输入框里的跨境翻译助手。中 ↔ 英 / 西 / 法 / 阿 / 葡 / 韩 / 俄 八语双向，为外贸、跨境电商与海外项目团队设计。'}</p>
         <p>${en ? 'Contact' : '联系'}：<a href="mailto:support@boss-translator.online">support@boss-translator.online</a></p>
       </div>
       <div class="footer-col"><h4>${en ? 'Product' : '产品'}</h4>
@@ -228,8 +228,8 @@ function renderArticle(meta, bodyHtml, opt) {
     ['en', en ? url : (altEn || url)]
   ];
   const cta = en
-    ? `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>Install it first. Try free for 7 days.</h2><p>7 days of full-feature access with unlimited six-language translation. After that you move to the Free plan automatically — no charge and no auto-renewal.</p></div><div class="cta-acts"><a class="btn btn-primary" href="/en/pricing.html">View pricing</a><a class="btn btn-secondary" href="/en/contact.html">Contact support</a></div></div></section>`
-    : `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>先装好，试 7 天再决定</h2><p>7 天全功能试用，六语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p></div><div class="cta-acts"><a class="btn btn-primary" href="/pricing.html">查看价格方案</a><a class="btn btn-secondary" href="/contact.html">联系客服</a></div></div></section>`;
+    ? `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>Install it first. Try free for 7 days.</h2><p>7 days of full-feature access with unlimited eight-language translation. After that you move to the Free plan automatically — no charge and no auto-renewal.</p></div><div class="cta-acts"><a class="btn btn-primary" href="/en/pricing.html">View pricing</a><a class="btn btn-secondary" href="/en/contact.html">Contact support</a></div></div></section>`
+    : `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>先装好，试 7 天再决定</h2><p>7 天全功能试用，八语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p></div><div class="cta-acts"><a class="btn btn-primary" href="/pricing.html">查看价格方案</a><a class="btn btn-secondary" href="/contact.html">联系客服</a></div></div></section>`;
   return `<!DOCTYPE html>
 <html lang="${en ? 'en' : 'zh-CN'}">
 <head>
