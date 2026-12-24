@@ -92,7 +92,16 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.2</h2><span class="article-tag">当前版本</span><span>DeepSeek V4 适配 · 旧配置自动迁移 · 云端翻译修复</span></div>
+        <div class="changelog-head"><h2>v1.22.3</h2><span class="article-tag">当前版本</span><span>价目与额度统一 · Waffo 商品同步 · 购买页修复</span></div>
+        <ul>
+          <li>美元订阅调整为轻量 $12 / 月（30 万字符）、标准 $29 / 月（100 万字符）、专业 $59 / 月（250 万字符）；买断版 1 台 $79、3 台 $120，美元仅支持月付，无自动续费。</li>
+          <li>人民币价格保持不变：轻量 ¥9.9 / 月、¥88 / 年；标准 ¥29 / 月、¥288 / 年；专业 ¥69 / 月、¥688 / 年；买断 ¥299（1 台）/ ¥499（3 台）。</li>
+          <li>Waffo 店铺商品名称、描述、额度与官网和扩展购买页全部同步；旧年付商品已下架，历史订单仍可正常验签与补发。</li>
+          <li>扩展购买页移除美元年付切换，修复美元标题被覆盖、旧官网链接与旧方案卡额度残留的问题。</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.2</h2><span class="article-tag">模型升级</span><span>DeepSeek V4 适配 · 旧配置自动迁移 · 云端翻译修复</span></div>
         <ul>
           <li>DeepSeek 直连接口升级到 V4：默认模型改为 deepseek-flash，可选 deepseek-v4-pro，Base URL 改为 https://api.deepseek.com。</li>
           <li>旧配置自动迁移：原来保存的 deepseek-chat / deepseek-reasoner 与旧 /v1 地址会自动切到新模型和新地址，无需手动重配。</li>

@@ -29,7 +29,7 @@
     "购买与激活": "Buy & activate",
     "隐私与数据说明 · 扩展 1.17.0 及以后": "Privacy & data overview · Extension 1.17.0 and later",
     "最后更新：2026 年 12 月 18 日 ｜ 适用版本：Boss翻译助手 Chrome / Edge 扩展 1.17.0 及以后": "Last updated: December 18, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.17.0 and later",
-    "最后更新：2026 年 12 月 23 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.2 及以后": "Last updated: December 23, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.2 and later",
+    "最后更新：2026 年 12 月 24 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.3 及以后": "Last updated: December 24, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.3 and later",
     "© 2026 Boss翻译助手": "© 2026 Boss Translator",
     "联系：": "Contact: ",
     "界面语言 / Interface language": "Interface language",
@@ -1587,7 +1587,15 @@
     "轻量 $12/月 · 30 万字符": "Lite $12/month · 300K chars",
     "标准 $29/月 · 100 万字符": "Standard $29/month · 1M chars",
     "专业 $59/月 · 250 万字符": "Pro $59/month · 2.5M chars",
-    "买断 $79 起 · 自带 Key": "Lifetime from $79 · bring your own Key"
+    "买断 $79 起 · 自带 Key": "Lifetime from $79 · bring your own Key",
+    /* v1.22.3 changelog */
+    "价目与额度统一 · Waffo 商品同步 · 购买页修复": "Unified pricing and quotas · Waffo product sync · Purchase page fixes",
+    "模型升级": "Model upgrade",
+    "美元订阅调整为轻量 $12 / 月（30 万字符）、标准 $29 / 月（100 万字符）、专业 $59 / 月（250 万字符）；买断版 1 台 $79、3 台 $120，美元仅支持月付，无自动续费。": "USD subscriptions are now Lite $12/month (300K chars), Standard $29/month (1M chars) and Pro $59/month (2.5M chars); Lifetime is $79 for 1 device and $120 for 3 devices. USD plans are monthly only, with no auto-renewal.",
+    "人民币价格保持不变：轻量 ¥9.9 / 月、¥88 / 年；标准 ¥29 / 月、¥288 / 年；专业 ¥69 / 月、¥688 / 年；买断 ¥299（1 台）/ ¥499（3 台）。": "CNY prices are unchanged: Lite ¥9.9/month or ¥88/year; Standard ¥29/month or ¥288/year; Pro ¥69/month or ¥688/year; Lifetime ¥299 (1 device) / ¥499 (3 devices).",
+    "Waffo 店铺商品名称、描述、额度与官网和扩展购买页全部同步；旧年付商品已下架，历史订单仍可正常验签与补发。": "Waffo product names, descriptions and quotas now match the website and extension purchase page. Legacy annual USD products are retired, while historical orders still verify and deliver normally.",
+    "扩展购买页移除美元年付切换，修复美元标题被覆盖、旧官网链接与旧方案卡额度残留的问题。": "Removed the USD annual toggle from the extension purchase page and fixed the overwritten USD header, outdated website links and stale plan-card quotas.",
+    "4 篇已发布指南：WhatsApp 询盘回复、安装与试用、八语与语气设置、人民币 / 美元付款路径。内容按当前版本 v1.22.3 的实际行为整理。": "Four published guides: replying to WhatsApp inquiries, installing and trial, eight languages and tone settings, and CNY / USD payment paths. Based on the actual behavior of v1.22.3."
   });
 
   window.BossSiteI18n = {

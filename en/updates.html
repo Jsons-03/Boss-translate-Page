@@ -90,7 +90,16 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.2</h2><span class="article-tag">Current version</span><span>DeepSeek V4 support · Automatic config migration · Cloud translation fix</span></div>
+        <div class="changelog-head"><h2>v1.22.3</h2><span class="article-tag">Current version</span><span>Unified pricing and quotas · Waffo product sync · Purchase page fixes</span></div>
+        <ul>
+          <li>USD subscriptions are now Lite $12/month (300K chars), Standard $29/month (1M chars) and Pro $59/month (2.5M chars); Lifetime is $79 for 1 device and $120 for 3 devices. USD plans are monthly only, with no auto-renewal.</li>
+          <li>CNY prices are unchanged: Lite ¥9.9/month or ¥88/year; Standard ¥29/month or ¥288/year; Pro ¥69/month or ¥688/year; Lifetime ¥299 (1 device) / ¥499 (3 devices).</li>
+          <li>Waffo product names, descriptions and quotas now match the website and extension purchase page. Legacy annual USD products are retired, while historical orders still verify and deliver normally.</li>
+          <li>Removed the USD annual toggle from the extension purchase page and fixed the overwritten USD header, outdated website links and stale plan-card quotas.</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.2</h2><span class="article-tag">Model upgrade</span><span>DeepSeek V4 support · Automatic config migration · Cloud translation fix</span></div>
         <ul>
           <li>Upgraded the direct DeepSeek integration to V4: the default model is now deepseek-flash, with deepseek-v4-pro available, and the Base URL is now https://api.deepseek.com.</li>
           <li>Legacy settings migrate automatically: saved deepseek-chat / deepseek-reasoner models and the old /v1 URL switch to the new model and endpoint without manual reconfiguration.</li>
