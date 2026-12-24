@@ -196,7 +196,7 @@
         var note = plan.querySelector('.p-note');
         if (mainCur) mainCur.textContent = isEn ? 'US$' : '¥';
         if (mainAmt) mainAmt.textContent = isEn ? usdM : cny;
-        if (mainPer) mainPer.textContent = isEn ? '/ mo' : '/ 月';
+        if (mainPer) mainPer.textContent = isEn ? '/ mo' : (isY ? '/ 年' : '/ 月');
         if (altCur) altCur.textContent = isEn ? 'CN¥' : 'US$';
         if (altAmt) altAmt.textContent = isEn ? cnyM : usd;
         if (altPer) altPer.textContent = isEn ? '/ mo' : (usdYearly ? '/ 年' : '/ 月');
