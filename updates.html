@@ -92,7 +92,15 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.3</h2><span class="article-tag">当前版本</span><span>价目与额度统一 · Waffo 商品同步 · 购买页修复</span></div>
+        <div class="changelog-head"><h2>v1.22.4</h2><span class="article-tag">当前版本</span><span>多服务商 API 密钥独立保存 · 切换自动回显</span></div>
+        <ul>
+          <li>修复多个服务商 / 模型的 API 密钥互相覆盖的问题：DeepSeek、DeepL、百度千帆、OpenAI、自定义网关和订阅服务的密钥现在分别独立保存，切换服务商时自动回显已保存的密钥，无需重复输入。</li>
+          <li>百度千帆的 API Key 与 Secret Key 分开保存；修改或清空某个服务商的密钥、激活订阅码，都不会影响其他服务商已保存的密钥。</li>
+          <li>兼容旧版单一 Key 配置并自动迁移；当前服务商的密钥仍同步到顶层字段，后台翻译与 Waffo 自动发码保持兼容。</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.3</h2><span class="article-tag">价目同步</span><span>价目与额度统一 · Waffo 商品同步 · 购买页修复</span></div>
         <ul>
           <li>美元订阅调整为轻量 $12 / 月（30 万字符）、标准 $29 / 月（100 万字符）、专业 $59 / 月（250 万字符）；买断版 1 台 $79、3 台 $120，美元仅支持月付，无自动续费。</li>
           <li>人民币价格保持不变：轻量 ¥9.9 / 月、¥88 / 年；标准 ¥29 / 月、¥288 / 年；专业 ¥69 / 月、¥688 / 年；买断 ¥299（1 台）/ ¥499（3 台）。</li>

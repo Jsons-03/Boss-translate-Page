@@ -90,7 +90,15 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.3</h2><span class="article-tag">Current version</span><span>Unified pricing and quotas · Waffo product sync · Purchase page fixes</span></div>
+        <div class="changelog-head"><h2>v1.22.4</h2><span class="article-tag">Current version</span><span>Per-provider API keys · Auto-restore on switch</span></div>
+        <ul>
+          <li>Fixed API keys overwriting each other across providers/models: DeepSeek, DeepL, Baidu Qianfan, OpenAI, custom gateways and Subscription now each keep their own API key, and switching providers automatically restores the saved key without re-entry.</li>
+          <li>Baidu Qianfan API Key and Secret Key are stored separately; editing or clearing one provider's key, or activating a subscription code, no longer affects keys saved for other providers.</li>
+          <li>Legacy single-key settings migrate automatically; the active provider's key stays synced to the top-level fields so background translation and Waffo auto-activation remain compatible.</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.3</h2><span class="article-tag">Pricing sync</span><span>Unified pricing and quotas · Waffo product sync · Purchase page fixes</span></div>
         <ul>
           <li>USD subscriptions are now Lite $12/month (300K chars), Standard $29/month (1M chars) and Pro $59/month (2.5M chars); Lifetime is $79 for 1 device and $120 for 3 devices. USD plans are monthly only, with no auto-renewal.</li>
           <li>CNY prices are unchanged: Lite ¥9.9/month or ¥88/year; Standard ¥29/month or ¥288/year; Pro ¥69/month or ¥688/year; Lifetime ¥299 (1 device) / ¥499 (3 devices).</li>
