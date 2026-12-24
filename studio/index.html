@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>云端内容编辑台 · Boss翻译助手</title>
+<style>
+  :root{--bg:#F2F4F2;--surface:#fff;--ink:#141414;--ink2:#5F5D5A;--muted:#838280;--line:#DDD;--line2:#EAEAE8;--primary:#255A41;--primary-d:#1B4531;--tint:#EDF3EF;--ok:#1E7A4B;--warn:#B54708;--bad:#B42318}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+  button,input,select,textarea{font:inherit}
+  a{color:var(--primary)}
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+  .logo{width:32px;height:32px;border-radius:9px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+  .top h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap}
+  .top .sub{color:var(--muted);font-size:12.5px;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .pill{font-size:12px;color:var(--primary);background:var(--tint);border:1px solid #D3E3D9;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .top .pill.off{color:var(--warn);background:#FFF6ED;border-color:#F5D5B5}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .layout{display:grid;grid-template-columns:250px minmax(420px,1fr) minmax(360px,.95fr);gap:16px;padding:16px 22px 40px;max-width:1600px;margin:0 auto;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line2);border-radius:16px;box-shadow:0 10px 30px -24px rgba(17,45,34,.35)}
+  .side{padding:14px;position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto}
+  .side h2,.form h2,.prev h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .newbtn{width:100%;margin-bottom:12px}
+  .post{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 10px;cursor:pointer;margin-bottom:4px}
+  .post:hover{background:#F5F8F6}
+  .post.active{background:var(--tint);border-color:#CFE2D6}
+  .post b{display:block;font-weight:600;font-size:13px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .post small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .empty{color:var(--muted);font-size:12.5px;padding:10px 4px;line-height:1.7}
+  .form{padding:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:12px;color:var(--ink2);font-weight:600;margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;outline:none}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:#7FA894;box-shadow:0 0 0 3px rgba(37,90,65,.1)}
+  .field .hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .field textarea{resize:vertical;min-height:70px;line-height:1.65}
+  #body{min-height:340px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.7}
+  .body-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .body-head label{margin:0}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500;transition:.15s;color:var(--ink)}
+  .btn:hover{border-color:#9AB9AA}
+  .btn.small{padding:5px 11px;font-size:12px}
+  .btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .btn.primary:hover{background:var(--primary-d)}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .prev{padding:16px;position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto}
+  .tabs{display:flex;gap:6px;margin-bottom:12px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer}
+  .tabs button.on{background:var(--tint);border-color:#BFD6C7;color:var(--primary);font-weight:600}
+  .preview{font-size:14px;line-height:1.8;color:var(--ink2)}
+  .preview h1{font-size:24px;line-height:1.25;color:var(--ink);margin:0 0 8px}
+  .preview h2{font-size:19px;color:var(--ink);margin:24px 0 8px}
+  .preview h3{font-size:16px;color:var(--ink);margin:18px 0 6px}
+  .preview p{margin:0 0 12px}
+  .preview ul,.preview ol{padding-left:20px;margin:0 0 12px}
+  .preview code{background:#F1F4F2;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .preview pre{background:#163C2B;color:#EAF4EE;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px}
+  .preview blockquote{border-left:3px solid #4D978D;background:#F5F9F7;margin:12px 0;padding:10px 14px;border-radius:8px}
+  .preview img{max-width:100%;border-radius:10px}
+  .preview table{border-collapse:collapse;width:100%;font-size:13px}
+  .preview th,.preview td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  .seo{list-style:none;margin:0;padding:0}
+  .seo li{display:flex;gap:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;margin-bottom:6px;font-size:13px}
+  .seo .dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none;margin-top:1px}
+  .seo .ok .dot{background:#E4F4EB;color:var(--ok)}
+  .seo .bad .dot{background:#FDECEA;color:var(--bad)}
+  .seo .bad{border-color:#F3C9C4;background:#FFFBFB}
+  .stat{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+  .publish-result{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.75;background:#F5F8F6;border:1px solid #DCE9E1;display:none;word-break:break-word}
+  .publish-result.show{display:block}
+  .publish-result.err{background:#FFFBFB;border-color:#F3C9C4;color:var(--bad)}
+  .publish-result a{font-weight:600}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#173F2E;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:80vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{background:#8A1C13}
+  .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+  .auth{width:min(560px,100%);padding:26px 28px;background:#fff;border:1px solid var(--line2);border-radius:20px;box-shadow:0 20px 60px -32px rgba(17,45,34,.45)}
+  .auth h1{font-size:21px;margin:0 0 6px}
+  .auth .lead{color:var(--ink2);font-size:13.5px;margin:0 0 16px}
+  .auth ol{margin:0 0 16px;padding-left:20px;color:var(--ink2);font-size:13px;line-height:1.85}
+  .auth code{background:#F1F4F2;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .auth .field input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .auth .check{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--ink2);margin:10px 0 16px}
+  .auth .check input{margin-top:3px}
+  .auth .msg{font-size:12.5px;color:var(--bad);min-height:20px;margin:10px 0 0}
+  .auth .msg.ok{color:var(--ok)}
+  .auth .back{margin-top:14px;font-size:12.5px;text-align:center}
+  .hidden{display:none!important}
+  @media(max-width:1100px){.layout{grid-template-columns:230px 1fr}.prev{grid-column:1/-1;position:static;max-height:none}}
+  @media(max-width:760px){.layout{grid-template-columns:1fr;padding:12px}.side,.prev{position:static;max-height:none}.row{grid-template-columns:1fr}.top{padding:10px 12px}.top .sub{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">译</div>
+  <h1>云端内容编辑台</h1>
+  <span class="sub">任意电脑可用 · Markdown → 静态指南 / 更新页 → sitemap → GitHub Pages</span>
+  <div class="top-actions">
+    <span class="pill off" id="statusPill">未连接 GitHub</span>
+    <button class="btn small ghost hidden" id="refreshAllBtn" type="button">刷新</button>
+    <button class="btn small ghost hidden" id="logoutBtn" type="button">退出</button>
+  </div>
+</div>
+
+<div class="auth-wrap" id="authPanel">
+  <section class="auth">
+    <h1>连接 GitHub 仓库</h1>
+    <p class="lead">登录后可在任意电脑写文章、预览、上传图片，并一键发布到 <code>boss-translator.online</code>。GitHub Token 只保存在当前浏览器，不会写入仓库或发给第三方。</p>
+    <ol>
+      <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub Fine-grained PAT 创建页</a>。</li>
+      <li>Token name 任填，例如 <code>boss-translator-studio</code>；Expiration 建议 90 天或自定义。</li>
+      <li>Repository access 选 <b>Only select repositories</b>，只勾选 <code>Jsons-03/Boss-translate-Page</code>。</li>
+      <li>Repository permissions → <b>Contents</b> 设为 <b>Read and write</b>（Metadata 会自动只读）。</li>
+      <li>Generate token 后复制 <code>github_pat_…</code> 粘贴到下面。</li>
+    </ol>
+    <div class="field">
+      <label for="tokenInput">GitHub Fine-grained Token</label>
+      <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+    </div>
+    <label class="check"><input type="checkbox" id="rememberToken"> <span>在这台电脑记住 Token（仅保存到当前浏览器 localStorage；公共电脑请勿勾选）</span></label>
+    <div class="acts">
+      <button class="btn primary" id="connectBtn" type="button">连接并进入编辑台</button>
+      <a class="btn" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">管理我的 Token</a>
+    </div>
+    <p class="msg" id="authMsg"></p>
+    <div class="back"><a href="https://boss-translator.online/" target="_blank" rel="noopener">返回官网</a></div>
+  </section>
+</div>
+
+<div class="layout hidden" id="app">
+  <aside class="card side">
+    <h2>已发布文章</h2>
+    <button class="btn primary newbtn" id="newBtn" type="button">＋ 新建文章</button>
+    <div id="postList"><div class="empty">正在读取 GitHub…</div></div>
+  </aside>
+
+  <section class="card form">
+    <h2>文章信息</h2>
+    <div class="row">
+      <div class="field"><label for="type">类型</label><select id="type"><option value="guide">使用指南 (guides)</option><option value="update">内容更新 (updates)</option></select></div>
+      <div class="field"><label for="lang">语言</label><select id="lang"><option value="zh">中文</option><option value="en">English</option></select></div>
+    </div>
+    <div class="field"><label for="title">标题 Title</label><input id="title" placeholder="例如：WhatsApp 外贸回复的 6 个常用句式"><div class="hint" id="titleHint">建议中文 10–36 字，英文 20–70 字符。</div></div>
+    <div class="row">
+      <div class="field"><label for="slug">Slug（URL 文件名）</label><input id="slug" placeholder="whatsapp-foreign-trade-replies"><div class="hint">小写字母、数字、连字符；中英文同 slug 会自动配对 hreflang。</div></div>
+      <div class="field"><label for="date">日期</label><input id="date" type="date"></div>
+    </div>
+    <div class="field"><label for="description">描述 Description（搜索结果摘要）</label><textarea id="description" placeholder="用一两句话写清文章解决什么问题，包含关键词。"></textarea></div>
+    <div class="field"><label for="tags">标签 Tags（逗号分隔，可选）</label><input id="tags" placeholder="WhatsApp, 外贸邮件"></div>
+    <div class="field">
+      <div class="body-head">
+        <label for="body">正文 Markdown</label>
+        <div>
+          <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+          <button class="btn small" id="insertImageBtn" type="button">插入图片</button>
+        </div>
+      </div>
+      <textarea id="body" placeholder="## 小标题&#10;&#10;正文段落…&#10;&#10;- 列表项&#10;&#10;> 引用&#10;&#10;```&#10;代码或模板&#10;```"></textarea>
+      <div class="hint">支持 ## / ### 标题、段落、列表、引用、代码块、表格、链接、粗体、图片；图片会随文章一并上传到 GitHub。</div>
+      <div class="hint" id="pendingImagesHint"></div>
+    </div>
+    <div class="acts">
+      <button class="btn primary" id="publishBtn" type="button">发布到 GitHub</button>
+      <button class="btn" id="reloadPostBtn" type="button">重新读取当前文章</button>
+    </div>
+    <div class="hint" id="lastFile" style="margin-top:10px"></div>
+    <div class="publish-result" id="publishResult"></div>
+  </section>
+
+  <section class="card prev">
+    <div class="tabs"><button class="on" data-tab="preview" type="button">预览</button><button data-tab="seo" type="button">SEO 检查</button></div>
+    <div class="stat" id="stat"></div>
+    <div id="previewPane" class="preview"><h1 id="pvTitle">文章标题</h1><p id="pvDesc">文章描述会显示在这里。</p><div id="pvBody"><p>开始在左侧输入正文，右侧实时预览。</p></div></div>
+    <div id="seoPane" style="display:none"><ul class="seo" id="seoList"></ul></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/studio/lib.js"></script>
+<script src="/studio/app.js"></script>
+</body>
+</html>
