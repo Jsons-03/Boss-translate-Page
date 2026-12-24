@@ -188,23 +188,22 @@
         var planName = planNameEl ? planNameEl.textContent.trim() : (plan.getAttribute('data-plan') || '');
         var cnyM = money(plan.getAttribute('data-cny-m')), cnyY = money(plan.getAttribute('data-cny-y'));
         var usdM = money(plan.getAttribute('data-usd-m')), usdY = money(plan.getAttribute('data-usd-y'));
-        var cny = isY ? cnyY : cnyM, usd = isY ? usdY : usdM;
-        var cnySave = plan.getAttribute('data-cny-save') || '', usdSave = plan.getAttribute('data-usd-save') || '';
+        var usdYearly = isY && !!usdY;
+        var cny = isY ? cnyY : cnyM, usd = usdYearly ? usdY : usdM;
+        var cnySave = plan.getAttribute('data-cny-save') || '';
         var mainCur = plan.querySelector('.p-cur'), mainAmt = plan.querySelector('.p-amt'), mainPer = plan.querySelector('.p-per');
         var altCur = plan.querySelector('.p-alt-cur'), altAmt = plan.querySelector('.p-alt-amt'), altPer = plan.querySelector('.p-alt-per'), altSrc = plan.querySelector('.p-alt-src');
         var note = plan.querySelector('.p-note');
         if (mainCur) mainCur.textContent = isEn ? 'US$' : '¥';
-        if (mainAmt) mainAmt.textContent = isEn ? usd : cny;
+        if (mainAmt) mainAmt.textContent = isEn ? usdM : cny;
         if (mainPer) mainPer.textContent = isEn ? '/ mo' : '/ 月';
         if (altCur) altCur.textContent = isEn ? 'CN¥' : 'US$';
-        if (altAmt) altAmt.textContent = isEn ? cny : usd;
-        if (altPer) altPer.textContent = isEn ? '/ mo' : '/ 月';
+        if (altAmt) altAmt.textContent = isEn ? cnyM : usd;
+        if (altPer) altPer.textContent = isEn ? '/ mo' : (usdYearly ? '/ 年' : '/ 月');
         if (altSrc) altSrc.textContent = isEn ? 'WeChat / Alipay' : 'Waffo 美元';
         if (note) {
-          if (isY) {
-            note.textContent = isEn
-              ? 'Billed yearly · ≈ US$' + pct(Number(usdY) / 12) + ' / mo, save US$' + usdSave
-              : '年付一次结清 · 约 ¥' + pct(Number(cnyY) / 12) + ' / 月，比月付省 ¥' + cnySave;
+          if (isY && !isEn) {
+            note.textContent = '年付一次结清 · 约 ¥' + pct(Number(cnyY) / 12) + ' / 月，比月付省 ¥' + cnySave;
           } else {
             note.textContent = isEn
               ? 'Billed monthly · no auto-renewal'
@@ -213,16 +212,21 @@
         }
         var alt = plan.querySelector('.p-alt');
         if (alt) {
-          alt.setAttribute('aria-label', isEn
-            ? (planName + ': CNY ' + cny + (isY ? ' per year' : ' per month') + ' via WeChat / Alipay')
-            : (planName + '：改用美元 US$' + usd + (isY ? ' / 年' : ' / 月') + '，通过 Waffo 安全收银台付款'));
+          var hideAlt = !isEn && isY && !usdYearly;
+          alt.hidden = hideAlt;
+          alt.style.display = hideAlt ? 'none' : '';
+          if (!hideAlt) {
+            alt.setAttribute('aria-label', isEn
+              ? (planName + ': CNY ' + cnyM + ' per month via WeChat / Alipay')
+              : (planName + '：改用美元 US$' + usd + (usdYearly ? ' / 年' : ' / 月') + '，通过 Waffo 安全收银台付款'));
+          }
         }
         var buy = plan.querySelector('[data-buy]');
         if (buy) {
-          buy.setAttribute('data-months', isY ? '12' : '1');
+          buy.setAttribute('data-months', (isEn || !isY) ? '1' : '12');
           buy.textContent = isEn ? 'Buy in USD — Waffo' : '立即购买';
           buy.setAttribute('aria-label', isEn
-            ? ('Buy ' + planName + ' with USD via Waffo, ' + (isY ? 'yearly' : 'monthly'))
+            ? ('Buy ' + planName + ' with USD via Waffo, monthly')
             : ('立即购买' + planName + '，' + (isY ? '年付' : '月付')));
         }
         // legacy pricing cards (if any page still uses the old markup)
@@ -234,14 +238,14 @@
     }
     var mBtn = document.querySelector('.m-cta [data-buy]');
     if (mBtn) {
-      mBtn.setAttribute('data-months', isY ? '12' : '1');
+      mBtn.setAttribute('data-months', (isEn || !isY) ? '1' : '12');
       mBtn.textContent = isEn ? 'Buy in USD' : '立即购买';
     }
     var mTitle = $('m-cta-title');
     if (mTitle) {
       mTitle.textContent = isEn
-        ? (isY ? 'From US$14.99 / CN¥88 · 7-day full trial' : 'From US$1.99 / CN¥9.9 · 7-day full trial')
-        : (isY ? '¥88 / $14.99 起 · 7 天全功能试用' : '¥9.9 / $1.99 起 · 7 天全功能试用');
+        ? 'From US$12 / CN¥9.9 · 7-day full trial'
+        : (isY ? '¥88 起 · 7 天全功能试用' : '¥9.9 / $12 起 · 7 天全功能试用');
     }
   }
 
@@ -272,7 +276,7 @@
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         total.textContent = seats === 3 ? '¥499' : '¥299';
-        if (usdTotal) usdTotal.textContent = seats === 3 ? 'US$69.99' : 'US$39.99';
+        if (usdTotal) usdTotal.textContent = seats === 3 ? 'US$120' : 'US$79';
         go.setAttribute('data-buyout', String(seats));
       });
     });

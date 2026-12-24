@@ -571,15 +571,15 @@
     if (key === 'life') {
       var seats = Number(monthsOrSeats) === 3 ? 3 : 1;
       productKey = 'life-' + seats;
-      priceLine = seats === 3 ? 'US$69.99' : 'US$39.99';
+      priceLine = seats === 3 ? 'US$120' : 'US$79';
       priceSub = isEn ? ('Lifetime · ' + seats + ' device' + (seats > 1 ? 's' : '') + ' · one-time payment') : ('买断版 · ' + seats + ' 台设备 · 一次付清，永久有效');
     } else {
-      var months = Number(monthsOrSeats) === 12 ? 12 : 1;
+      var months = 1; /* 美元订阅仅提供月付，不再提供年付 */
       var isY = months === 12;
       productKey = key + (isY ? '-year' : '-month');
-      var usd = { lite: { m: '1.99', y: '14.99' }, basic: { m: '4.99', y: '39.99' }, pro: { m: '9.99', y: '69.99' } };
-      priceLine = 'US$' + (isY ? usd[key].y : usd[key].m);
-      priceSub = (isEn ? namesEn[key] : namesZh[key]) + (isY ? (isEn ? ' · yearly' : ' · 年付') : (isEn ? ' · monthly' : ' · 月付')) + (isY ? (isEn ? ' · no auto-renewal' : ' · 不自动续费') : '');
+      var usd = { lite: { m: '12' }, basic: { m: '29' }, pro: { m: '59' } };
+      priceLine = 'US$' + usd[key].m;
+      priceSub = (isEn ? namesEn[key] : namesZh[key]) + (isEn ? ' · monthly · no auto-renewal' : ' · 月付 · 不自动续费');
     }
     wfSt.info = { productKey: productKey, plan: key, planName: priceSub, priceLine: priceLine };
     wfSt.busy = false;

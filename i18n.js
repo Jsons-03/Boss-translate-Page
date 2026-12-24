@@ -1553,6 +1553,43 @@
   "任意网页输入框示意图：WhatsApp Web、Gmail、Outlook、CRM 系统与独立站后台，写中文按空格即可原地翻译": "Any web input box: WhatsApp Web, Gmail, Outlook, CRM and store admin — type Chinese, press Space, translate in place"
 });
 
+  /* v1.22.3 pricing update: USD plans $12 / $29 / $59, Lifetime $79 / $120; quotas 300K / 1M / 2.5M */
+  Object.assign(EXACT, {
+    "US$12 / 月 · Waffo": "US$12 / mo · Waffo",
+    "US$29 / 月 · Waffo": "US$29 / mo · Waffo",
+    "US$59 / 月 · Waffo": "US$59 / mo · Waffo",
+    "US$79 · 永久有效": "US$79 · one-time",
+    "人民币年付：轻量 ¥88 · 标准 ¥288 · 专业 ¥688；买断 3 台 ¥499 / US$120。美元月付 $12 / $29 / $59，买断 $79 / $120。": "CNY annual: Lite ¥88 · Standard ¥288 · Pro ¥688; Lifetime 3 devices ¥499 / US$120. USD monthly: $12 / $29 / $59; Lifetime $79 / $120.",
+    "100 万字符 / 月": "1M chars / month",
+    "250 万字符 / 月": "2.5M chars / month",
+    "¥9.9 / $12 起 · 7 天全功能试用": "From ¥9.9 / $12 · 7-day full-feature trial",
+    "¥88 起 · 7 天全功能试用": "From ¥88 · 7-day full-feature trial",
+    "轻量版 $12/月 →": "Lite $12/mo →",
+    "标准版 $29/月 →": "Standard $29/mo →",
+    "专业版 $59/月 →": "Pro $59/mo →",
+    "买断 1 台 $79 →": "Lifetime 1 device $79 →",
+    "买断 3 台 $120 →": "Lifetime 3 devices $120 →",
+    "$12/月 · 30 万字符": "$12/mo · 300K chars",
+    "$29/月 · 100 万字符": "$29/mo · 1M chars",
+    "$59/月 · 250 万字符": "$59/mo · 2.5M chars",
+    "$79 · 自带 Key": "$79 · bring your own Key",
+    "$120 · 自带 Key": "$120 · bring your own Key",
+    "查看完整双币价格 →": "View full dual-currency pricing →",
+    "查看完整双币价格与年付优惠 →": "View full dual-currency pricing →",
+    "人民币年付更省：¥88 / ¥288 / ¥688；美元订阅按月付 $12 / $29 / $59，买断 $79 / $120（官网或扩展内 Waffo）· 无自动续费": "CNY annual saves more: ¥88 / ¥288 / ¥688; USD subscriptions are monthly at $12 / $29 / $59, Lifetime $79 / $120 (Waffo on the website or in the extension) · no auto-renewal",
+    "标准版 · 100 万字符/月": "Standard · 1M chars/month",
+    "专业版 · 250 万字符/月": "Pro · 2.5M chars/month",
+    "：人民币价格在本页用微信 / 支付宝支付，以人民币结算，支持月付与年付；美元价格在官网或扩展内通过 Waffo 安全收银台支付，以美元结算，按月付费（$12 / $29 / $59）或一次买断（$79 / $120），最终金额与适用税费以 Waffo 收银台显示为准。两种币种对应同一套授权权益与设备名额，但不能在同一笔订单里混用；美元订单的收据由 Waffo Pancake 按其规则提供。": ": CNY prices are paid on this page via WeChat Pay / Alipay and settled in CNY, monthly or annual. USD prices are paid via Waffo secure checkout on this website or inside the extension and settled in USD — monthly ($12 / $29 / $59) or one-time Lifetime ($79 / $120); the final amount and applicable taxes are shown at Waffo checkout. Both currencies grant the same license benefits and device seats but cannot be mixed in one order. Waffo Pancake provides receipts for USD orders under its own rules.",
+    "：轻量 30 万 / 标准 100 万 / 专业 250 万字符每月，翻译走我提供的云端服务，不用自己申请 Key，额度每月 1 号重置。": ": Lite 300K / Standard 1M / Pro 2.5M characters per month, translated through our cloud service — no API Key needed. Quota resets on the 1st of each month.",
+    "：¥299（1 台）/ ¥499（3 台），美元 US$79（1 台）/ US$120（3 台），一次付清永久有效，八语不限次、单次 20000 字符，但": ": ¥299 (1 device) / ¥499 (3 devices), or US$79 (1 device) / US$120 (3 devices), one payment valid forever, eight languages unlimited, 20,000 chars per request, but ",
+    "价格：人民币——轻量版 ¥9.9 / 月、¥88 / 年；标准版 ¥29 / 月、¥288 / 年；专业版 ¥69 / 月、¥688 / 年；买断版 ¥299（1 台）/ ¥499（3 台）。美元（官网或扩展内 Waffo）——轻量版 $12 / 月（30 万字符）；标准版 $29 / 月（100 万字符）；专业版 $59 / 月（250 万字符）；买断版 $79（1 台）/ $120（3 台），最终金额与适用税费以 Waffo 收银台为准。": "Pricing: CNY — Lite ¥9.9/month or ¥88/year; Standard ¥29/month or ¥288/year; Pro ¥69/month or ¥688/year; Lifetime ¥299 (1 device) / ¥499 (3 devices). USD (Waffo on the website or in the extension) — Lite $12/month (300K chars); Standard $29/month (1M chars); Pro $59/month (2.5M chars); Lifetime $79 (1 device) / $120 (3 devices). Final amounts and applicable taxes are shown at Waffo checkout.",
+    "免费版长期可用；订阅 ¥9.9 / $12 每月起；买断 ¥299 / $79 起": "Free plan stays available; subscriptions from ¥9.9 / $12 per month; Lifetime from ¥299 / $79",
+    "轻量 $12/月 · 30 万字符": "Lite $12/month · 300K chars",
+    "标准 $29/月 · 100 万字符": "Standard $29/month · 1M chars",
+    "专业 $59/月 · 250 万字符": "Pro $59/month · 2.5M chars",
+    "买断 $79 起 · 自带 Key": "Lifetime from $79 · bring your own Key"
+  });
+
   window.BossSiteI18n = {
     init: init, t: t, translateText: translateText, getLang: function () { return current; },
     setLang: setLang, onChange: function (fn) { listeners.push(fn); }, hasChinese: hasChinese
