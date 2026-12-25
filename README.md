@@ -2,6 +2,13 @@
 
 「Boss翻译助手」浏览器扩展的产品说明页与隐私政策页，纯静态、无依赖、无外链资源，可直接用 GitHub Pages 托管。
 
+## 云端 SEO 文章编辑台（任意电脑）
+
+- 入口：**https://boss-translator.online/studio/**
+- 登录：GitHub Fine-grained Token（仅需 Jsons-03/Boss-translate-Page 的 Contents 读写权限），Token 只保存在当前浏览器，不写入仓库。
+- 功能：新建/编辑文章、实时预览、SEO 检查、上传正文图片、发布后自动生成文章页、列表页和 sitemap.xml。
+- 本电脑也可双击桌面「Boss翻译助手-写文章」或项目目录里的 SEO文章发布入口.url。
+
 ## 页面
 
 | 文件 | 用途 | 上线后地址 |
