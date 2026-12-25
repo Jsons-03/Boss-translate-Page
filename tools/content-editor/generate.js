@@ -61,12 +61,13 @@ function replaceList(html, id, inner) {
 
 function buildSitemap(posts) {
   const pairs = [];
+  const latestDate = posts.map(p => p.date).filter(Boolean).concat('2026-12-24').sort().pop() || TODAY;
   const staticZh = ['', 'product.html', 'features.html', 'pricing.html', 'compare.html', 'how-to-buy.html', 'payment.html', 'contact.html', 'support.html', 'guides.html', 'updates.html', 'terms.html', 'refund.html', 'privacy.html'];
   for (const rel of staticZh) {
     const zh = `${L.BASE}/${rel}`;
     const en = `${L.BASE}/en/${rel}`;
-    pairs.push({ loc: zh, alt: [['zh-CN', zh], ['en', en], ['x-default', zh]], lastmod: TODAY });
-    pairs.push({ loc: en, alt: [['zh-CN', zh], ['en', en], ['x-default', zh]], lastmod: TODAY });
+    pairs.push({ loc: zh, alt: [['zh-CN', zh], ['en', en], ['x-default', zh]], lastmod: latestDate });
+    pairs.push({ loc: en, alt: [['zh-CN', zh], ['en', en], ['x-default', zh]], lastmod: latestDate });
   }
   const byKey = new Map(posts.map(p => [`${p.lang}/${p.type}/${p.slug}`, p]));
   const done = new Set();
@@ -82,12 +83,12 @@ function buildSitemap(posts) {
       const zh = p.lang === 'zh' ? p : other;
       const en = p.lang === 'en' ? p : other;
       const alts = [['zh-CN', zhUrl], ['en', enUrl], ['x-default', zhUrl]];
-      pairs.push({ loc: zhUrl, alt: alts, lastmod: zh.date || TODAY });
-      pairs.push({ loc: enUrl, alt: alts, lastmod: en.date || TODAY });
+      pairs.push({ loc: zhUrl, alt: alts, lastmod: zh.date || latestDate });
+      pairs.push({ loc: enUrl, alt: alts, lastmod: en.date || latestDate });
     } else {
       done.add(key);
       const loc = p.lang === 'en' ? enUrl : zhUrl;
-      pairs.push({ loc, alt: [[p.lang === 'en' ? 'en' : 'zh-CN', loc], ['x-default', loc]], lastmod: p.date || TODAY });
+      pairs.push({ loc, alt: [[p.lang === 'en' ? 'en' : 'zh-CN', loc], ['x-default', loc]], lastmod: p.date || latestDate });
     }
   }
   const esc = L.esc;
