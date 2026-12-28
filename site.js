@@ -6,6 +6,21 @@
   function $(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list || [], fn); }
 
+  /* ---------- legacy extension deep links (#pricing/#pay/#how) -> split pages ---------- */
+  function redirectLegacyHash() {
+    var hash = String(location.hash || '').toLowerCase();
+    var files = { '#pricing': 'pricing.html', '#pay': 'payment.html', '#how': 'how-to-buy.html' };
+    var file = files[hash];
+    if (!file) return;
+    var path = location.pathname || '/';
+    var base = path.replace(/(index\.html)?$/i, '');
+    if (!/\/$/.test(base)) base += '/';
+    if (!/^\/(?:Boss-translate-Page\/)?(?:en\/)?$/i.test(base)) return;
+    location.replace(base + file + (location.search || ''));
+  }
+  redirectLegacyHash();
+  window.addEventListener('hashchange', redirectLegacyHash);
+
   /* ---------- language toggle: static bilingual pages navigate to the matching URL ---------- */
   function isEnPath(p) { return /\/en(\/|$)/.test(p); }
   document.addEventListener('click', function (e) {
