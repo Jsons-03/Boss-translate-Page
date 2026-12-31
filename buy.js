@@ -133,7 +133,7 @@
         '<button type="button" data-seats="1" class="' + (seats === 1 ? 'on' : '') + '">1 台 · ¥299</button>' +
         '<button type="button" data-seats="3" class="' + (seats === 3 ? 'on' : '') + '">3 台 · ¥499</button>' +
       '</div>' +
-      '<div class="bb-money">¥' + amt + '<small>永久有效 · 本地离线码</small></div>' +
+      '<div class="bb-money">¥' + amt + '<small>永久有效 · 买断授权码（离线码）</small></div>' +
       '<div class="bb-seg" style="margin:10px 0 0">' +
         '<button type="button" data-pay="wx" class="' + (pay === 'wx' ? 'on' : '') + '">微信收款码</button>' +
         '<button type="button" data-pay="ali" class="' + (pay === 'ali' ? 'on' : '') + '">支付宝收款码</button>' +
@@ -146,7 +146,7 @@
       '<div class="bb-state" id="bb-state"></div>' +
       '<div class="bb-tip" style="text-align:center">付完后加客服 QQ：' +
         '<a href="https://wpa.qq.com/msgrd?v=3&uin=' + QQ + '&site=qq&menu=yes" target="_blank" rel="noopener"><b>' + QQ + '</b></a>' +
-        ' 发付款截图，核对后 <b>24 小时内人工发离线码</b>。<br>' +
+        ' 发付款截图，核对后 <b>24 小时内人工发买断码</b>。<br>' +
         '买断版不含云端额度，激活后需在扩展「接口」页填入你自己的 API Key。</div>';
   }
 

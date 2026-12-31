@@ -92,7 +92,17 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.4</h2><span class="article-tag">当前版本</span><span>多服务商 API 密钥独立保存 · 切换自动回显</span></div>
+        <div class="changelog-head"><h2>v1.22.6</h2><span class="article-tag">当前版本</span><span>离线码最多 3 台设备 · 联网登记与复核口径统一 · 检查更新按钮</span></div>
+        <ul>
+          <li>离线码（BT1）设备上限调整为最多 3 台：1 台买断码仍限 1 台，3 台买断码可绑定 3 台；Worker、扩展与签发器统一执行同一上限。</li>
+          <li>首次激活及新设备绑定需联网登记设备，激活后约每 6 小时联网复核；断网或接口异常时保留本地授权，服务端明确拒绝（超限、吊销、过期或设备绑定被重置）时清除授权。</li>
+          <li>授权页右下角新增「检查更新」按钮；修复更新浮层兜底链接，保持在线检查与更新流程一致。</li>
+          <li>激活码签发器同步升级至 v2.6.2：设备数上限改为 3 台，支持 1 台 / 2 台 / 3 台离线码，并保留离线码清空设备绑定。</li>
+          <li>官网价格页、购买流程、帮助中心、隐私政策、服务条款、退款政策和文档统一更新；隐私政策补充离线设备登记、限流 IP 记录、ECDSA P-256 签名与联网复核说明。</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.4</h2><span class="article-tag">版本记录</span><span>多服务商 API 密钥独立保存 · 切换自动回显</span></div>
         <ul>
           <li>修复多个服务商 / 模型的 API 密钥互相覆盖的问题：DeepSeek、DeepL、百度千帆、OpenAI、自定义网关和订阅服务的密钥现在分别独立保存，切换服务商时自动回显已保存的密钥，无需重复输入。</li>
           <li>百度千帆的 API Key 与 Secret Key 分开保存；修改或清空某个服务商的密钥、激活订阅码，都不会影响其他服务商已保存的密钥。</li>

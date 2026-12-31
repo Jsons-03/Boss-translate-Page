@@ -179,13 +179,13 @@
 
 <main class="wrap" id="main">
   <div class="doc-head">
-    <div class="doc-pill"><i></i>Privacy &amp; data overview · Extension 1.17.0 and later</div>
+    <div class="doc-pill"><i></i>Privacy &amp; data overview · Extension 1.22.6 and later</div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 24, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.4 and later</p>
+    <p class="meta">Last updated: December 31, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.6 and later</p>
   </div>
 
   <div class="lead">
-    This extension <strong>has no account system, does not collect browsing history, does not show ads and does not sell any data</strong>. It does one thing: it sends the text <strong>you actively trigger for translation in an input box</strong> to the translation API you choose (or subscribe to), then writes the translation back into the input box. API keys, license codes and preferences are stored only in your local browser storage.
+    This extension <strong>has no account system, does not collect browsing history, does not show ads and does not sell any data</strong>. It does one thing: it sends the text <strong>you actively trigger for translation in an input box</strong> to the translation API you choose (or subscribe to), then writes the translation back into the input box. API keys and preferences are stored only in your local browser storage; subscription codes, offline license authorization and device-registration data are sent to the licensing server as described below to verify licenses, meter quota and enforce device limits.
   </div>
 
   <nav class="toc" aria-label="Privacy policy contents">
@@ -229,10 +229,10 @@
         </tr>
         <tr>
           <td>License information</td>
-          <td>Offline license code, serial/plan/expiry decoded from the code, and local device code (hash of a random install ID, no hardware fingerprint)</td>
-          <td>When you activate or when already activated</td>
-          <td><code>chrome.storage.local</code> + <code>sync</code></td>
-          <td>Determining whether premium languages are unlocked</td>
+          <td>Offline license code, serial/plan/expiry decoded from the code, and local device code (hash of a random install ID, no hardware fingerprint); rate-limit buckets may temporarily include the IP address to prevent abuse</td>
+          <td>When you activate, bind a new device, or during the about-6-hour online review</td>
+          <td>License code and device code are stored in <code>chrome.storage.local</code>; offline-code device bindings and IP rate-limit buckets are stored in the subscription relay service (Cloudflare Workers + D1), and rate-limit buckets expire after about 2 hours</td>
+          <td>Determining whether premium languages are unlocked, enforcing offline-code device limits (1-device or 3-device codes, up to 3 devices) and preventing abuse</td>
         </tr>
         <tr>
           <td>Subscription usage</td>
@@ -252,7 +252,7 @@
           <td>After-sales contact information<br><span style="color:var(--muted)">(optional)</span></td>
           <td>Name / company, email or WeChat ID, and order number you provide when purchasing</td>
           <td>When you voluntarily provide them after payment for code verification, invoicing or support; the extension works normally without them</td>
-          <td>License ledger: subscription code records are stored in the subscription relay service (Cloudflare D1); offline code records are stored in the issuer’s local ledger</td>
+          <td>License ledger: subscription code records and offline-code device-registration records are stored in the subscription relay service (Cloudflare D1); offline-code issuance records are also kept in the issuer’s local ledger</td>
           <td>Matching a code or WeChat ID to a customer, renewal reminders, refund and invoice checks; never used for marketing</td>
         </tr>
         <tr>
@@ -298,7 +298,8 @@
   <h2 id="keep">3. How long we keep it</h2>
   <ul>
     <li><strong>Text to translate</strong>: not stored by default. If “Translation cache” is enabled, the source and translation are stored locally under a hashed key <code>chrome.storage.local</code> and can be deleted anytime with “Clear”; uninstalling the extension deletes them as well.</li>
-    <li><strong>API Key / preferences / license information</strong>: stored locally in your browser until you clear them or uninstall the extension.</li>
+    <li><strong>API Key / preferences / local license information</strong>: stored locally in your browser until you clear them or uninstall the extension.</li>
+    <li><strong>Offline-code device-registration information</strong>: stored in the subscription relay service (Cloudflare D1) until the device binding is reset, the license is revoked or you request deletion; IP rate-limit buckets expire automatically after about 2 hours.</li>
     <li><strong>Subscription usage</strong>: monthly character counts are kept while the subscription is active; after expiry they are retained for up to 12 months for reconciliation and renewals, then deleted or anonymized.</li>
     <li><strong>Trial verification information</strong>: verification codes are stored only as hashes and expire after 10 minutes; trial identity records (email hash, device fingerprint hash, IP hash, start/end times) are retained to prevent repeat claims by the same email or device. You may email us to request deletion of your trial record; after deletion, that email and device can no longer claim a trial.</li>
     <li><strong>After-sales contact information</strong>: kept only until you no longer need after-sales service. You can email us to request deletion at any time; deletion does not affect continued use of an activated code.</li>
@@ -307,9 +308,9 @@
   <h2 id="control">4. Your controls</h2>
   <ol>
     <li><strong>View / edit anytime</strong>: every field in Settings is visible and editable.</li>
-    <li><strong>Delete anytime</strong>: “Clear cache” deletes translation records; “Unbind this device” releases the license binding; “Remove” in the browser’s extension manager deletes all local data.</li>
+    <li><strong>Delete anytime</strong>: “Clear cache” deletes translation records; “Clear this device” removes only the local license and does not release the server-side offline-code device slot (contact support to reset device bindings); “Remove” in the browser’s extension manager deletes all local data.</li>
     <li><strong>Usable without granting permissions</strong>: except for  <code>raw.githubusercontent.com</code> (only checks the version number), all translation API domains are optional permissions requested on demand at runtime.</li>
-    <li><strong>Stay offline if you want</strong>: apart from version checks and the daily trial-status check during an active trial, the extension does not upload text to translate unless you trigger a translation; trial checks send only a hashed device fingerprint and the trial token.</li>
+    <li><strong>Stay offline if you want</strong>: apart from version checks, the daily trial-status check during an active trial, and offline-code first activation/new-device binding plus an about-6-hour device review, the extension does not upload text to translate unless you trigger a translation. Offline-code activation and review send only the license code, device code and necessary network requests; a network failure or server error keeps the local license, and it is cleared only on an explicit server rejection.</li>
     <li><strong>Keep contact details private if you want</strong>: a code works without sharing contact details; an email or WeChat is optional and only helps recover your code if you lose it.</li>
   </ol>
 
@@ -321,8 +322,8 @@
         <tr><td><code>storage</code></td><td>Stores your API Key, language and tone preferences, license and subscription display copy</td></tr>
         <tr><td><code>activeTab</code></td><td>Temporarily grants access to the current tab only when you click the extension icon (for diagnostics)</td></tr>
         <tr><td><code>scripting</code></td><td>The diagnose button needs to read input-box structure on the current page (injects a local function, no remote code)</td></tr>
-        <tr><td><code>alarms</code></td><td>Checks for a new version every 6 hours; checks trial status online once every 24 hours during an active trial</td></tr>
-        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>Subscription service, Waffo order status, trial verification-code delivery and daily trial-status checks</td></tr>
+        <tr><td><code>alarms</code></td><td>Checks for a new version every 6 hours and reviews the device slots of activated offline codes; checks trial status online once every 24 hours during an active trial</td></tr>
+        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>Subscription service, Waffo order status, trial verification-code delivery and daily trial-status checks, plus offline-code first activation/device binding and about-6-hour device review</td></tr>
         <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>Reads the version manifest <code>update.json</code>, GET only, and contains none of your content</td></tr>
         <tr><td><code>optional_host_permissions: https://*/*</code></td><td>Your chosen translation API domain is requested on demand when saving settings; revoke it anytime in Chrome’s site-permission settings</td></tr>
         <tr><td>Content script <code>&lt;all_urls&gt;</code> + <code>all_frames</code></td><td>Core feature: works with input boxes on any website (including chat boxes inside iframes such as WhatsApp Web). The script runs locally and does not read page content unless you trigger translation in an input box</td></tr>
@@ -335,7 +336,7 @@
     <li>HTTPS site-wide; the extension loads no remote code (no  <code>eval</code>, no remote scripts, no CDN dependencies).</li>
     <li>Content Security Policy: <code>script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'</code>.</li>
     <li>API Keys stay on your device and are masked in the popup by default; the subscription relay only verifies signatures and quota and never records your Key.</li>
-    <li>Offline license codes use Ed25519 signatures; the device code is a hash of a random local ID with no hardware serial number.</li>
+    <li>Offline license codes use ECDSA P-256 signatures; the device code is a hash of a random local ID with no hardware serial number.</li>
     <li>After-sales contact details live in a ledger accessible only with an admin key, with no public API or lookup page.</li>
   </ul>
 
@@ -349,7 +350,7 @@
   <p>For data-related requests (access, deletion, complaints), please email  <a href="mailto:support@boss-translator.online">support@boss-translator.online</a>. We will respond within 7 business days.</p>
 
   <h2 id="en">English Summary</h2>
-  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; the only automatic network call is a version check to <code>raw.githubusercontent.com</code> (no user content). Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept only in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
+  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>. Automatic network calls are limited to: a version check (<code>raw.githubusercontent.com</code>, no user content; or Chrome’s built-in update check in the Store build); at most one trial-status check per day during an active trial (hashed device fingerprint and trial token); and offline-code activation or device review (license code, hashed device ID and necessary request metadata such as IP for rate limiting, on first activation/new-device binding and about every 6 hours; network failures keep the local license and only an explicit server rejection clears it). Offline-code device bindings are stored in Cloudflare D1 (license code, hashed device ID, first/last-seen timestamps) to enforce the per-code device limit (1-device or 3-device codes, up to 3 devices); IP rate-limit buckets expire after about 2 hours. Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. “Clear this device” only removes the local license and does not release the server-side device slot; contact support to reset device bindings. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
 </main>
 
 <footer>

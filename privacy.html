@@ -181,13 +181,13 @@
 
 <main class="wrap" id="main">
   <div class="doc-head">
-    <div class="doc-pill"><i></i>隐私与数据说明 · 扩展 1.17.0 及以后</div>
+    <div class="doc-pill"><i></i>隐私与数据说明 · 扩展 1.22.6 及以后</div>
     <h1>隐私政策</h1>
-    <p class="meta">最后更新：2026 年 12 月 24 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.4 及以后</p>
+    <p class="meta">最后更新：2026 年 12 月 31 日　｜　适用版本：Boss翻译助手 Chrome / Edge 扩展 1.22.6 及以后</p>
   </div>
 
   <div class="lead">
-    本扩展<strong>没有账号体系，不收集浏览历史，不投放广告，不出售任何数据</strong>。它只做一件事：把你<strong>主动在输入框里触发翻译的那段文字</strong>，发给你自己选定（或订阅）的翻译接口，再把译文写回输入框。API Key、授权码、偏好设置只存在你本机的浏览器存储里。
+    本扩展<strong>没有账号体系，不收集浏览历史，不投放广告，不出售任何数据</strong>。它只做一件事：把你<strong>主动在输入框里触发翻译的那段文字</strong>，发给你自己选定（或订阅）的翻译接口，再把译文写回输入框。API Key 与偏好设置只存在你本机的浏览器存储里；订阅码、离线码授权及设备登记信息会按下方说明发送到授权服务器，用于验权、额度计量与设备名额核对。
   </div>
 
   <nav class="toc" aria-label="隐私政策目录">
@@ -231,10 +231,10 @@
         </tr>
         <tr>
           <td>授权信息</td>
-          <td>离线激活码、由码解出的序列号/档位/到期日、本机设备码（随机安装 ID 的哈希，不含硬件指纹）</td>
-          <td>你激活或已激活时</td>
-          <td><code>chrome.storage.local</code> + <code>sync</code></td>
-          <td>判断是否解锁 Pro 语言</td>
+          <td>离线激活码、由码解出的序列号/档位/到期日、本机设备码（随机安装 ID 的哈希，不含硬件指纹）；为防止滥用，限流桶会临时包含 IP 地址</td>
+          <td>你激活、新设备绑定，或每约 6 小时联网复核时</td>
+          <td>授权码与设备码存于 <code>chrome.storage.local</code>；离线码设备绑定记录与 IP 限流桶存于订阅中转服务（Cloudflare Workers + D1），限流桶约 2 小时后过期</td>
+          <td>判断是否解锁 Pro 语言，核对离线码设备名额（1 台码 / 3 台码）并防止滥用</td>
         </tr>
         <tr>
           <td>订阅用量</td>
@@ -254,7 +254,7 @@
           <td>售后联系信息<br><span style="color:var(--muted)">（可选）</span></td>
           <td>你购买时提供的姓名 / 公司、邮箱或微信号、订单号</td>
           <td>你付款后为核对发码、开发票或售后主动提供时；不填也能正常使用</td>
-          <td>授权台账：订阅码记录存于订阅中转服务（Cloudflare D1），离线码记录存于发码方本机台账</td>
+          <td>授权台账：订阅码记录与离线码设备登记记录存于订阅中转服务（Cloudflare D1），离线码签发记录同时保存在发码方本机台账</td>
           <td>客户报码或报微信时能对应到人、续费提醒、退款与发票核对；不用于营销推送</td>
         </tr>
         <tr>
@@ -300,7 +300,8 @@
   <h2 id="keep">三、保存多久</h2>
   <ul>
     <li><strong>待翻译文本</strong>：默认不保存。开启「翻译缓存」时，原文与译文以哈希键存在本机 <code>chrome.storage.local</code>，可点「清空」随时删除，卸载扩展也会一并删除。</li>
-    <li><strong>API Key / 偏好 / 授权信息</strong>：存于浏览器本地，直到你手动清除或卸载扩展。</li>
+    <li><strong>API Key / 偏好 / 本机授权信息</strong>：存于浏览器本地，直到你手动清除或卸载扩展。</li>
+    <li><strong>离线码设备登记信息</strong>：保存在订阅中转服务（Cloudflare D1），直到设备绑定被重置、授权码被停用或你申请删除；含 IP 的限流桶约 2 小时后自动过期。</li>
     <li><strong>订阅用量</strong>：订阅有效期内保存月度字符计数；到期后最长保留 12 个月用于对账与续费，之后删除或匿名化。</li>
     <li><strong>试用验证信息</strong>：验证码只存哈希，10 分钟后失效；试用身份记录（邮箱哈希、设备指纹哈希、IP 哈希、起止时间）保留用于防止同一邮箱或设备重复领取。你可以发邮件申请删除试用记录，删除后该邮箱与设备不能再领取试用。</li>
     <li><strong>售后联系信息</strong>：只保存到你不再需要售后为止；你可以随时发邮件要求删除，删除后不影响已激活的码继续使用。</li>
@@ -309,9 +310,9 @@
   <h2 id="control">四、你的控制权</h2>
   <ol>
     <li><strong>随时查看 / 修改</strong>：设置页所有字段可见可改。</li>
-    <li><strong>随时删除</strong>：「清空缓存」删除翻译记录；「解除本机」解绑激活码；浏览器扩展管理页「移除」清空全部本地数据。</li>
+    <li><strong>随时删除</strong>：「清空缓存」删除翻译记录；「解除本机」只清除本机授权，不释放服务端的离线码设备名额，需要释放名额请联系客服重置设备绑定；浏览器扩展管理页「移除」清空全部本地数据。</li>
     <li><strong>不授权也能用</strong>：除 <code>raw.githubusercontent.com</code>（仅查版本号）外，所有翻译接口域名都是运行时按需申请的可选权限。</li>
-    <li><strong>不想联网就不联网</strong>：除版本检查和试用期内的每日在线校验外，不触发翻译时扩展不会上传待翻译文本；试用校验只发送设备指纹哈希与试用 token。</li>
+    <li><strong>不想联网就不联网</strong>：除版本检查、试用期内的每日在线校验、离线码首次激活/新设备绑定及约每 6 小时设备复核外，不触发翻译时扩展不会上传待翻译文本。离线码登记与复核只发送授权码、设备码及必要网络请求；断网或接口异常时保留本地授权，服务端明确拒绝时才会清除。</li>
     <li><strong>不想留联系方式就不留</strong>：买码时只给码也能用；只留一个邮箱或微信是为了以后你自己忘了码时能查回来。</li>
   </ol>
 
@@ -323,8 +324,8 @@
         <tr><td><code>storage</code></td><td>保存 API Key、语言与语气偏好、授权与订阅镜像</td></tr>
         <tr><td><code>activeTab</code></td><td>你点扩展图标时，才临时获得当前标签页的操作权（诊断用）</td></tr>
         <tr><td><code>scripting</code></td><td>诊断按钮需要在当前页读取输入框结构（注入本地函数，不加载远程代码）</td></tr>
-        <tr><td><code>alarms</code></td><td>每 6 小时检查一次新版本；试用有效期内每 24 小时在线校验一次试用状态</td></tr>
-        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>订阅服务、Waffo 订单状态查询，以及试用验证码发送与每日试用校验</td></tr>
+        <tr><td><code>alarms</code></td><td>每 6 小时检查一次新版本，并复核已激活离线码的设备名额；试用有效期内每 24 小时在线校验一次试用状态</td></tr>
+        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>订阅服务、Waffo 订单状态查询、试用验证码发送与每日试用校验，以及离线码首次激活/设备绑定与约每 6 小时设备复核</td></tr>
         <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>读取版本清单 <code>update.json</code>，仅 GET，不含你的任何内容</td></tr>
         <tr><td><code>optional_host_permissions: https://*/*</code></td><td>你选择的翻译接口域名在保存设置时按需申请，可随时在 Chrome 权限页撤销</td></tr>
         <tr><td>内容脚本 <code>&lt;all_urls&gt;</code> + <code>all_frames</code></td><td>核心功能：任何网站的输入框（含 WhatsApp Web 等 iframe 内聊天框）都能按空格翻译。脚本本地运行，不读取页面内容，除非你在输入框里触发翻译</td></tr>
@@ -337,7 +338,7 @@
     <li>全站 HTTPS；扩展不做任何远程代码加载（无 <code>eval</code>、无远程脚本、无 CDN 依赖）。</li>
     <li>内容安全策略：<code>script-src 'self'; object-src 'self'; base-uri 'self'; form-action 'self'</code>。</li>
     <li>API Key 仅存本机，弹窗内默认掩码显示；订阅中转服务只校验签名与额度，不记录你的 Key。</li>
-    <li>离线激活码使用 Ed25519 签名；设备码为本机随机 ID 的哈希，不含硬件序列号。</li>
+    <li>离线激活码使用 ECDSA P-256 签名；设备码为本机随机 ID 的哈希，不含硬件序列号。</li>
     <li>售后联系信息只存在带管理密钥才能访问的台账里，不开公开接口、不对外提供查询页。</li>
   </ul>
 
@@ -351,7 +352,7 @@
   <p>与数据相关的请求（查询、删除、投诉）请发送至 <a href="mailto:support@boss-translator.online">support@boss-translator.online</a>，我们会在 7 个工作日内回复。</p>
 
   <h2 id="en">English Summary</h2>
-  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>; automatic network calls are limited to a version check to <code>raw.githubusercontent.com</code> (no user content) and, during an active 7-day trial, at most one trial-status check per day to the relay service (hashed device fingerprint and trial token only). To claim the 7-day trial you enter an email address, which is used only to send a 6-digit verification code; the server stores a hash of the email, a masked address, hashed device fingerprint, hashed IP, trial timestamps and hashed verification code to enforce one trial per email and device. Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept only in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
+  <p>Boss Translator is a Chrome/Edge extension that translates text inside web input boxes on user request. It does <strong>not</strong> collect browsing history, does <strong>not</strong> use analytics or ads, and does <strong>not</strong> sell or share personal data. Only the text you explicitly trigger for translation is sent to the translation provider <strong>you</strong> select (DeepSeek, DeepL, Baidu Qianfan, OpenAI, your own gateway, or the built-in relay service). API keys and preferences are stored locally in <code>chrome.storage</code>. Automatic network calls are limited to: a version check to <code>raw.githubusercontent.com</code> (no user content); at most one trial-status check per day during an active trial (hashed device fingerprint and trial token); and offline-code activation or device review (license code, hashed device ID, request metadata such as IP for rate limiting, checked on first activation/new-device binding and about every 6 hours; a network failure keeps the local license, while an explicit server rejection clears it). To claim the 7-day trial you enter an email address, which is used only to send a 6-digit verification code; the server stores a hash of the email, a masked address, hashed device fingerprint, hashed IP, trial timestamps and hashed verification code to enforce one trial per email and device. Offline-code device bindings are stored in Cloudflare D1 (license code, hashed device ID, first/last-seen timestamps) to enforce the per-code device limit (1-device or 3-device codes, up to 3 devices); IP-based rate-limit buckets expire after about 2 hours. Optionally, when you buy a license you may give a name, an email or WeChat ID and an order number so the seller can find your code later and issue invoices; this information is kept in the seller's private licensing ledger, is never used for marketing, and can be deleted on request. “Clear this device” only removes the local license and does not release the server-side device slot; contact support to reset device bindings. Users can delete all local data at any time from the settings popup or by uninstalling the extension.</p>
 </main>
 
 <footer>

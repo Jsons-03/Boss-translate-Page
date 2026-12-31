@@ -90,7 +90,17 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.4</h2><span class="article-tag">Current version</span><span>Per-provider API keys · Auto-restore on switch</span></div>
+        <div class="changelog-head"><h2>v1.22.6</h2><span class="article-tag">Current version</span><span>Offline codes bind up to 3 devices · Unified online registration and review copy · Check for updates button</span></div>
+        <ul>
+          <li>Offline codes (BT1) now allow up to 3 devices: 1-device Lifetime codes remain limited to 1 device, while 3-device codes can bind 3 devices. The Worker, extension and key issuer enforce the same limit.</li>
+          <li>First activation and adding a new device require online device registration, and an online device review runs about every 6 hours. Network or server errors keep the local license; an explicit server rejection (device limit exceeded, revoked, expired or bindings reset) clears it.</li>
+          <li>Added a “Check for updates” button at the bottom right of the License page and fixed the update overlay’s fallback link so online update checks work consistently.</li>
+          <li>Key issuer upgraded to v2.6.2: the device limit is now 3, supporting 1-device, 2-device and 3-device offline codes while keeping device-binding reset for offline codes.</li>
+          <li>Updated the pricing page, buying guide, help center, privacy policy, terms, refund policy and documentation. The privacy policy now covers offline device registration, rate-limit IP records, ECDSA P-256 signatures and online review.</li>
+        </ul>
+      </article>
+      <article class="changelog-item">
+        <div class="changelog-head"><h2>v1.22.4</h2><span class="article-tag">Release</span><span>Per-provider API keys · Auto-restore on switch</span></div>
         <ul>
           <li>Fixed API keys overwriting each other across providers/models: DeepSeek, DeepL, Baidu Qianfan, OpenAI, custom gateways and Subscription now each keep their own API key, and switching providers automatically restores the saved key without re-entry.</li>
           <li>Baidu Qianfan API Key and Secret Key are stored separately; editing or clearing one provider's key, or activating a subscription code, no longer affects keys saved for other providers.</li>
