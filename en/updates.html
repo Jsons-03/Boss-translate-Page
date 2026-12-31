@@ -90,7 +90,17 @@
     </div>
     <div class="changelog">
       <article class="changelog-item">
-        <div class="changelog-head"><h2>v1.22.6</h2><span class="article-tag">Current version</span><span>Offline codes bind up to 3 devices · Unified online registration and review copy · Check for updates button</span></div>
+              <div class="changelog-head"><h2>v1.23.0</h2><span class="article-tag">Current version</span><span>Auto-activated 7-day trial · Built-in DeepSeek quota · Renewal link and refund wording unified</span></div>
+              <ul>
+                <li>New installations automatically switch to Subscription mode and receive a 7-day trial subscription code (once per device, no email verification needed). During the trial, translations use the built-in DeepSeek access for eight languages, with a 50,000-character total quota and up to 20,000 characters per request.</li>
+                <li>When the trial ends, the extension automatically drops to the Free plan (English ↔ Chinese, 30 requests/day, 1,000 characters per request) with no charge and no auto-renewal. Trial status is checked online once per day, with a 48-hour offline grace period.</li>
+                <li>Fixed renewal links for existing clients: the Renew button now opens the self-service renewal page on the website directly.</li>
+                <li>Unified the payment-page refund summary with the official refund policy: subscriptions are fully refundable within 7 days when usage is under 20%, and unactivated Lifetime codes are refundable within 7 days.</li>
+                <li>Fixed hreflang / og:locale:alternate output in the SEO article generators, article language-switch paths and template asset cache versions; updated the privacy policy with auto-trial data and Store vs. unpacked permission differences.</li>
+              </ul>
+            </article>
+            <article class="changelog-item">
+              <div class="changelog-head"><h2>v1.22.6</h2><span class="article-tag">Release</span><span>Offline codes bind up to 3 devices · Unified online registration and review copy · Check for updates button</span></div>
         <ul>
           <li>Offline codes (BT1) now allow up to 3 devices: 1-device Lifetime codes remain limited to 1 device, while 3-device codes can bind 3 devices. The Worker, extension and key issuer enforce the same limit.</li>
           <li>First activation and adding a new device require online device registration, and an online device review runs about every 6 hours. Network or server errors keep the local license; an explicit server rejection (device limit exceeded, revoked, expired or bindings reset) clears it.</li>
@@ -189,7 +199,7 @@
   <div class="cta-band">
     <div>
       <h2>Install it first. Try free for 7 days.</h2>
-      <p>Verify your email in the popup to claim a 7-day full-feature trial (once per email / device), with unlimited eight-language translation. After that you move to the Free plan automatically — no charge and no auto-renewal. Need advice? Reach us on QQ or by email.</p>
+      <p>New installations automatically switch to Subscription mode and activate a 7-day trial subscription code (once per device, no email needed), with eight-language translation and a 50,000-character total quota. After that you move to the Free plan automatically — no charge and no auto-renewal. Need advice? Reach us on QQ or by email.</p>
     </div>
     <div class="cta-acts">
       <a class="btn btn-primary" href="how-to-buy.html#install">Install extension · Free trial</a>

@@ -9,7 +9,7 @@
   /* ---------- legacy extension deep links (#pricing/#pay/#how) -> split pages ---------- */
   function redirectLegacyHash() {
     var hash = String(location.hash || '').toLowerCase();
-    var files = { '#pricing': 'pricing.html', '#pay': 'payment.html', '#how': 'how-to-buy.html' };
+    var files = { '#pricing': 'pricing.html', '#pay': 'payment.html', '#how': 'how-to-buy.html', '#renew': 'payment.html' };
     var file = files[hash];
     if (!file) return;
     var path = location.pathname || '/';
@@ -29,10 +29,22 @@
     var lang = b.getAttribute('data-ui-lang');
     var p = location.pathname;
     var en = isEnPath(p);
+    function altHref(selector) {
+      var l = document.querySelector(selector);
+      return l ? String(l.getAttribute('href') || '') : '';
+    }
     if (lang === 'en' && !en) {
       e.preventDefault();
       e.stopImmediatePropagation();
+      var prefix = p.replace(/\/(en)(\/|$)/, '/');
       if (/\/404\.html$/.test(p)) { location.href = '/en/'; return; }
+      var art = p.match(/^(.*?)\/(guides|updates)\/[^/]+\.html$/);
+      if (art) {
+        var enHref = altHref('link[rel="alternate"][hreflang="en"]');
+        var targetArt = /\/en\//.test(enHref) ? enHref : (art[1] + '/en/' + art[2] + '.html');
+        location.href = targetArt + location.search + location.hash;
+        return;
+      }
       var base = p.replace(/[^/]*$/, '');
       var file = p.slice(base.length);
       var target = base + 'en/' + (file === '' || file === 'index.html' ? '' : file);
@@ -41,10 +53,15 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       if (/\/en\/404\.html$/.test(p)) { location.href = '/'; return; }
-      var prefix = p.replace(/en\/[^/]*$/, '');
-      var file2 = p.slice(prefix.length + 3);
-      var target2 = prefix + (file2 === '' || file2 === 'index.html' ? '' : file2);
-      location.href = target2 + location.search + location.hash;
+      var stripped = p.replace(/\/en(?=\/|$)/, '') || '/';
+      var art2 = stripped.match(/^(.*?)\/(guides|updates)\/[^/]+\.html$/);
+      if (art2) {
+        var zhHref = altHref('link[rel="alternate"][hreflang="zh-CN"]');
+        var targetZh = (zhHref && !/\/en\//.test(zhHref)) ? zhHref : (art2[1] + '/' + art2[2] + '.html');
+        location.href = targetZh + location.search + location.hash;
+        return;
+      }
+      location.href = stripped + location.search + location.hash;
     }
   }, true);
 

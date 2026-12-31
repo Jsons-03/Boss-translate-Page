@@ -12,6 +12,17 @@
   var observer = null;
 
   var EXACT = {
+    "新客户安装后自动开通 7 天全功能试用（每台设备仅限一次，无需邮箱验证），自动切换到订阅模式并获得 7 天内有效的试用订阅码；八语双向、共 50,000 字符额度；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。": "New installations automatically switch to Subscription mode and activate a 7-day trial subscription code (once per device, no email needed), with eight-language translation and a 50,000-character total quota. At trial end you move to the Free plan automatically — no charge and no auto-renewal. Need advice? Reach us on QQ or by email.",
+    "7 天全功能试用（安装自动开通），八语双向、共 50,000 字符额度；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。": "7 days of full-feature access with eight-language translation and a 50,000-character total quota. After that you move to the Free plan automatically — no charge and no auto-renewal. Need advice? Reach us on QQ or by email.",
+    "安装后自动开通 7 天全功能试用（每台设备仅限一次，无需邮箱验证）": "Installing automatically activates a 7-day full-feature trial (once per device, no email needed)",
+    "安装后自动开通 7 天全功能试用": "Install to auto-activate a 7-day full-feature trial",
+    "安装后自动切换到订阅模式，获得 7 天试用订阅码（内置 DeepSeek 接口）": "Install to auto-switch to Subscription mode and activate a 7-day trial subscription code with built-in DeepSeek access",
+    "试用期间使用内置 DeepSeek 接口，单次最高 20,000 字符": "Uses built-in DeepSeek access during the trial, up to 20,000 characters per request",
+    "无需注册账号，安装后自动开通试用订阅码": "No account needed — install to auto-activate the trial subscription code",
+    "7 天八语双向、共 50,000 字符额度": "7 days of eight-language translation with a 50,000-character total quota",
+    "7 天八语双向、共 50,000 字符额度；到期自动降为免费版，不扣费、不自动续费。": "7 days of eight-language translation with a 50,000-character total quota; moves to the Free plan automatically, no charge and no auto-renewal.",
+    "安装后自动开通 7 天全功能试用（每台设备仅限一次，无需邮箱验证），自动切换到订阅模式并获得 7 天内有效的试用订阅码；八语双向、共 50,000 字符额度；到期自动降为免费版，不扣费、不自动续费。": "New installations automatically switch to Subscription mode and activate a 7-day trial subscription code (once per device, no email needed), with eight-language translation and a 50,000-character total quota. After that you move to the Free plan automatically — no charge and no auto-renewal.",
+    "新客户在 Chrome / Edge 安装扩展后，会自动切换到「订阅服务」并开通一个 7 天内有效的试用订阅码（每台设备仅限一次，无需邮箱验证）；试用期间使用内置 DeepSeek 接口，八语双向，共 50,000 字符额度、单次最高 20,000 字符。试用期间每天自动联网校验一次，异常断网有 48 小时宽限；卸载重装不会重置试用，到期自动降为免费版，不扣费、不自动续费。": "After installing in Chrome or Edge, the extension automatically switches to Subscription mode and activates a 7-day trial subscription code (once per device, no email needed). During the trial it uses the built-in DeepSeek access for eight languages, with a 50,000-character total quota and up to 20,000 characters per request. During an active trial the extension checks status online once per day, with a 48-hour offline grace period; reinstalling does not reset the trial, and afterwards it drops to the Free plan automatically — no charge and no auto-renewal.",
     /* ---------- shared / nav ---------- */
     "译": "B",
     "Boss翻译助手": "Boss Translator",

@@ -179,9 +179,9 @@
 
 <main class="wrap" id="main">
   <div class="doc-head">
-    <div class="doc-pill"><i></i>Privacy &amp; data overview · Extension 1.22.6 and later</div>
+    <div class="doc-pill"><i></i>Privacy &amp; data overview · Extension 1.23.0 and later</div>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: December 31, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.22.6 and later</p>
+    <p class="meta">Last updated: December 31, 2026 ｜ Applies to: Boss Translator Chrome / Edge extension 1.23.0 and later</p>
   </div>
 
   <div class="lead">
@@ -242,11 +242,11 @@
           <td>Metering quota, enforcing device limits, renewal reminders</td>
         </tr>
         <tr>
-          <td>Trial verification information</td>
-          <td>Email address entered to claim the trial (used only to send a verification code; the server stores an email hash and masked address), device fingerprint hash (SHA-256 derived from browser platform/language/time zone, not the full User-Agent), hashed IP, hashed 6-digit verification code, trial start/end times and trial token</td>
-          <td>When you claim the 7-day full-feature trial; at most once a day during the trial to validate status, and possibly when the browser starts or the popup opens</td>
-          <td>Email hash, device fingerprint hash, IP hash, trial timestamps and verification-code hash are stored in the subscription relay service (Cloudflare Workers + D1); locally, <code>chrome.storage.local</code> stores only the trial token, expiry time and masked email</td>
-          <td>Verifying that the email is real and ensuring one trial per email and device, preventing repeat trials after uninstall/reinstall</td>
+          <td>Trial activation information</td>
+          <td>Device fingerprint hash generated when the 7-day trial is automatically activated after installation (SHA-256 derived from browser platform/language/time zone, not the full User-Agent), hashed IP, install ID, the 7-day trial subscription code (BTK., 1 device, 50,000-character quota) and trial start/end times</td>
+          <td>When the 7-day full-feature trial is automatically activated after installation; at most once a day during the trial to validate status, and possibly when the browser starts or the popup opens</td>
+          <td>The device fingerprint hash, IP hash, trial subscription code and trial timestamps are stored in the subscription relay service (Cloudflare Workers + D1); locally, <code>chrome.storage.local</code> stores only the trial subscription code (as the subscription provider key), expiry time and trial status</td>
+          <td>Automatically activating the 7-day trial subscription code and ensuring one trial per device, preventing repeat trials after uninstall/reinstall</td>
         </tr>
         <tr>
           <td>After-sales contact information<br><span style="color:var(--muted)">(optional)</span></td>
@@ -301,7 +301,7 @@
     <li><strong>API Key / preferences / local license information</strong>: stored locally in your browser until you clear them or uninstall the extension.</li>
     <li><strong>Offline-code device-registration information</strong>: stored in the subscription relay service (Cloudflare D1) until the device binding is reset, the license is revoked or you request deletion; IP rate-limit buckets expire automatically after about 2 hours.</li>
     <li><strong>Subscription usage</strong>: monthly character counts are kept while the subscription is active; after expiry they are retained for up to 12 months for reconciliation and renewals, then deleted or anonymized.</li>
-    <li><strong>Trial verification information</strong>: verification codes are stored only as hashes and expire after 10 minutes; trial identity records (email hash, device fingerprint hash, IP hash, start/end times) are retained to prevent repeat claims by the same email or device. You may email us to request deletion of your trial record; after deletion, that email and device can no longer claim a trial.</li>
+    <li><strong>Trial activation information</strong>: auto-trial records (device fingerprint hash, IP hash, trial subscription code, start/end times) are retained to prevent repeat claims by the same device; the trial subscription code expires automatically at the end of the 7-day period. You may email us to request deletion of your trial record; after deletion, that device can no longer claim a trial.</li>
     <li><strong>After-sales contact information</strong>: kept only until you no longer need after-sales service. You can email us to request deletion at any time; deletion does not affect continued use of an activated code.</li>
   </ul>
 
@@ -309,7 +309,7 @@
   <ol>
     <li><strong>View / edit anytime</strong>: every field in Settings is visible and editable.</li>
     <li><strong>Delete anytime</strong>: “Clear cache” deletes translation records; “Clear this device” removes only the local license and does not release the server-side offline-code device slot (contact support to reset device bindings); “Remove” in the browser’s extension manager deletes all local data.</li>
-    <li><strong>Usable without granting permissions</strong>: except for  <code>raw.githubusercontent.com</code> (only checks the version number), all translation API domains are optional permissions requested on demand at runtime.</li>
+    <li><strong>Usable without granting permissions</strong>: the Chrome Web Store build always connects only to the subscription relay <code>boss-relay.minyong-business.workers.dev</code>; builds installed from GitHub / unpacked additionally declare <code>raw.githubusercontent.com</code> (GET only, to read <code>update.json</code> for version checks). All translation API domains are optional permissions requested on demand at runtime.</li>
     <li><strong>Stay offline if you want</strong>: apart from version checks, the daily trial-status check during an active trial, and offline-code first activation/new-device binding plus an about-6-hour device review, the extension does not upload text to translate unless you trigger a translation. Offline-code activation and review send only the license code, device code and necessary network requests; a network failure or server error keeps the local license, and it is cleared only on an explicit server rejection.</li>
     <li><strong>Keep contact details private if you want</strong>: a code works without sharing contact details; an email or WeChat is optional and only helps recover your code if you lose it.</li>
   </ol>
@@ -322,9 +322,9 @@
         <tr><td><code>storage</code></td><td>Stores your API Key, language and tone preferences, license and subscription display copy</td></tr>
         <tr><td><code>activeTab</code></td><td>Temporarily grants access to the current tab only when you click the extension icon (for diagnostics)</td></tr>
         <tr><td><code>scripting</code></td><td>The diagnose button needs to read input-box structure on the current page (injects a local function, no remote code)</td></tr>
-        <tr><td><code>alarms</code></td><td>Checks for a new version every 6 hours and reviews the device slots of activated offline codes; checks trial status online once every 24 hours during an active trial</td></tr>
-        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>Subscription service, Waffo order status, trial verification-code delivery and daily trial-status checks, plus offline-code first activation/device binding and about-6-hour device review</td></tr>
-        <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>Reads the version manifest <code>update.json</code>, GET only, and contains none of your content</td></tr>
+        <tr><td><code>alarms</code></td><td>Checks for a new version every 6 hours and reviews the device slots of activated offline codes; checks auto-trial status online once every 24 hours during an active 7-day trial</td></tr>
+        <tr><td><code>host_permissions: boss-relay.minyong-business.workers.dev</code></td><td>Subscription service, Waffo order status, auto-trial activation (BTK. code), built-in DeepSeek cloud translation and daily trial-status checks, plus offline-code first activation/device binding and about-6-hour device review</td></tr>
+        <tr><td><code>host_permissions: raw.githubusercontent.com</code></td><td>Declared only in the GitHub / unpacked build: reads the version manifest <code>update.json</code>, GET only, and contains none of your content; the Chrome Web Store build does not declare this permission and uses the Store’s built-in update check instead</td></tr>
         <tr><td><code>optional_host_permissions: https://*/*</code></td><td>Your chosen translation API domain is requested on demand when saving settings; revoke it anytime in Chrome’s site-permission settings</td></tr>
         <tr><td>Content script <code>&lt;all_urls&gt;</code> + <code>all_frames</code></td><td>Core feature: works with input boxes on any website (including chat boxes inside iframes such as WhatsApp Web). The script runs locally and does not read page content unless you trigger translation in an input box</td></tr>
       </tbody>

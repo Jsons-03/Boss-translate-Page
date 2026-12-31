@@ -222,14 +222,22 @@ function renderArticle(meta, bodyHtml, opt) {
     { '@type': 'ListItem', position: 2, name: typeLabel, item: listUrl(meta, prefix) },
     { '@type': 'ListItem', position: 3, name: meta.title, item: url }
   ]};
-  const alts = [
-    ['x-default', en ? (altZh || url) : url],
-    ['zh-CN', zh ? url : (altZh || url)],
-    ['en', en ? url : (altEn || url)]
-  ];
+  const alts = [];
+  if (en) {
+    alts.push(['x-default', altZh || url]);
+    if (altZh) alts.push(['zh-CN', altZh]);
+    alts.push(['en', url]);
+  } else {
+    alts.push(['x-default', url]);
+    alts.push(['zh-CN', url]);
+    if (altEn) alts.push(['en', altEn]);
+  }
+  const ogAlt = en
+    ? (altZh ? '<meta property="og:locale:alternate" content="zh_CN">' : '')
+    : (altEn ? '<meta property="og:locale:alternate" content="en_US">' : '');
   const cta = en
-    ? `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>Install it first. Try free for 7 days.</h2><p>7 days of full-feature access with unlimited eight-language translation. After that you move to the Free plan automatically — no charge and no auto-renewal.</p></div><div class="cta-acts"><a class="btn btn-primary" href="/en/pricing.html">View pricing</a><a class="btn btn-secondary" href="/en/contact.html">Contact support</a></div></div></section>`
-    : `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>先装好，试 7 天再决定</h2><p>7 天全功能试用，八语双向不限次；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p></div><div class="cta-acts"><a class="btn btn-primary" href="/pricing.html">查看价格方案</a><a class="btn btn-secondary" href="/contact.html">联系客服</a></div></div></section>`;
+    ? `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>Install it first. Try free for 7 days.</h2><p>7 days of full-feature access with eight-language translation with a 50,000-character total quota. After that you move to the Free plan automatically — no charge and no auto-renewal.</p></div><div class="cta-acts"><a class="btn btn-primary" href="/en/pricing.html">View pricing</a><a class="btn btn-secondary" href="/en/contact.html">Contact support</a></div></div></section>`
+    : `<section class="wrap" style="padding-top:0;padding-bottom:12px"><div class="cta-band"><div><h2>先装好，试 7 天再决定</h2><p>7 天全功能试用（安装自动开通），八语双向、共 50,000 字符额度；到期自动降为免费版，不扣费、不自动续费。需要建议时，直接加 QQ 或发邮件。</p></div><div class="cta-acts"><a class="btn btn-primary" href="/pricing.html">查看价格方案</a><a class="btn btn-secondary" href="/contact.html">联系客服</a></div></div></section>`;
   return `<!DOCTYPE html>
 <html lang="${en ? 'en' : 'zh-CN'}">
 <head>
@@ -247,7 +255,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${esc(u)}">`
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${siteName}">
 <meta property="og:locale" content="${en ? 'en_US' : 'zh_CN'}">
-<meta property="og:locale:alternate" content="${en ? 'zh_CN' : 'en_US'}">
+${ogAlt}
 <meta property="og:title" content="${esc(titleTag)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${esc(url)}">
@@ -255,7 +263,7 @@ ${alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${esc(u)}">`
 <meta property="article:published_time" content="${esc(meta.date)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23255A41'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E8%AF%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=5">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script type="application/ld+json">${JSON.stringify(bcLd)}</script>
 </head>
@@ -280,8 +288,8 @@ ${bodyHtml}
 </main>
 ${cta}
 ${footer(lang)}
-<script src="/i18n.js?v=3" defer></script>
-<script src="/site.js?v=3" defer></script>
+<script src="/i18n.js?v=7" defer></script>
+<script src="/site.js?v=6" defer></script>
 </body>
 </html>
 `;
